@@ -2,7 +2,7 @@
 Thank you for visiting. A lot of info here is still under construction. Please be patient as we go through our to do list.
 
 # What is Yandasoft?
-Yandasoft is a suite of processing software developed by the ASKAP computing team to handle the pipeline processing of radio astronomy observations.
+Yandasoft is a suite of software developed by the ASKAP computing team to handle the pipeline processing of radio astronomy observations.
 
 # What can Yandasoft do?
 TODO: list major functionalities here
