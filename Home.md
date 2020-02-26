@@ -10,11 +10,11 @@ This is a summary of Yandasoft's commands and what they do.
 TODO: Consider linking each command to its own page.
 
 ## Measurement Set creation and manipulation
-* `csimulator`: simulation of visibilities.
-* `ccontsubtract`: continuum subtraction.
-* `mslist`: measurement set interogation.
-* `msconcat`: concatenation of measurement sets.
-* `msmerge`: merging of measurement sets.
+* [`csimulator`: simulation of visibilities.](https://github.com/ATNF/yandasoft/wiki/csimulator)
+* [`ccontsubtract`: continuum subtraction.](https://github.com/ATNF/yandasoft/wiki/ccontsubtract)
+* [`mslist`: measurement set interogation.](https://github.com/ATNF/yandasoft/wiki/mslist)
+* [`msconcat`: concatenation of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msconcat)
+* [`msmerge`: merging of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msmerge)
 
 ## Calibration tools
 * `cbpcalibrator`: bandpass calibrator.
