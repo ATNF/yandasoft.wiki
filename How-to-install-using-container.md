@@ -144,7 +144,15 @@ module load singularity
 Note that, in case this takes a long time, it's better to perform this on compute node rather than login node (using "salloc").
 ```
 salloc -t 60
-singularity pull docker://csirocass/yandasoft:release
+```
+Note that a number of Docker images with specific MPI implementation are available. Please pull the the one that matches your machine.
+| MPI | Pull command | Note |
+|-----|--------------|------|
+| Generic MPICH | `singularity pull docker://csirocass/yandasoft-mpich` | |
+| OpenMPI-4.0.2 | singularity pull docker://csirocass/yandasoft-openmpi-4.0.2 | |
+| OpenMPI-3.1.4 | singularity pull docker://csirocass/yandasoft-openmpi-3.1.4 | |
+| OpenMPI-2.1.6 | singularity pull docker://csirocass/yandasoft-openmpi-2.1.6 | |
+| Cray MPICH    | singularity pull docker://csirocass/yandasoft-galaxy | Only for Galaxy |
 ```
 A local Singularity image will then be created. Singularity version 3 and beyond will create file with "sif" extension:
 ```
