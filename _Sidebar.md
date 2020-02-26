@@ -6,4 +6,5 @@
 * [How to contribute](https://github.com/ATNF/yandasoft/wiki/How-to-contribute)
 * [Gallery](https://github.com/ATNF/yandasoft/wiki/Gallery)
 * [Publications](https://github.com/ATNF/yandasoft/wiki/Publications)
+* [Our team](https://github.com/ATNF/yandasoft/wiki/Our-team)
 * [FAQ](https://github.com/ATNF/yandasoft/wiki/FAQ)
