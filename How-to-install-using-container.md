@@ -170,7 +170,7 @@ From users' point of view, there is no difference between the two formats.
 ## Step 3. Execute Yandasoft commands
 Running the image as interactive shell is even simpler than equivalent Docker's command. Again, it's better to do this on compute node rather than login node (using "salloc").
 ```
-singularity shell yandasoft_release.sif
+singularity shell yandasoft-mpich_latest.sif
 ```
 Note that local directory is automatically mounted, whereas in Docker, this must be explicitly stated in "-v" option. 
 
