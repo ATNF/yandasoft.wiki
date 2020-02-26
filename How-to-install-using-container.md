@@ -155,7 +155,7 @@ Note that a number of Docker images with specific MPI implementation are availab
 | OpenMPI-2.1.6 | `singularity pull docker://csirocass/yandasoft-openmpi-2.1.6` | |
 | Cray MPICH    | `singularity pull docker://csirocass/yandasoft-galaxy`        | Only for Galaxy |
 
-A local Singularity image will then be created. Singularity version 3 and beyond will create file with `sif` extension. If the image is for MPICH, then the file will look like this:
+A local Singularity image will then be created. Singularity version 3 and beyond will create file with `sif` extension. For example, if the image is for MPICH, then the file will look like this:
 ```
 yandasoft-mpich_latest.sif
 ```
