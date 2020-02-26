@@ -157,11 +157,11 @@ Note that a number of Docker images with specific MPI implementation are availab
 
 A local Singularity image will then be created. Singularity version 3 and beyond will create file with `sif` extension. If the image is for MPICH, then the file will look like this:
 ```
-yandasoft_mpich-latest.sif
+yandasoft-mpich_latest.sif
 ```
 whereas previous versions will create file with `simg` extension:
 ```
-yandasoft_mpich-latest.simg
+yandasoft-mpich_latest.simg
 ```
 From users' point of view, there is no difference between the two formats.
 
