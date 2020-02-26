@@ -17,8 +17,7 @@ This is a summary of Yandasoft's commands and what they do.
 ## Calibration tools
 * [`cbpcalibrator`: bandpass calibrator.](https://github.com/ATNF/yandasoft/wiki/cbpcalibrator)
 * [`ccalibrator`: for performing gain calibration](https://github.com/ATNF/yandasoft/wiki/ccalibrator)
-* [`ccalapply`: for the application of calibration solutions.](https://github.com/ATNF/yandasoft/wiki/ccalibrator
-https://github.com/ATNF/yandasoft/wiki/ccalapply)
+* [`ccalapply`: for the application of calibration solutions.](https://github.com/ATNF/yandasoft/wiki/ccalapply)
 
 ## Imaging tasks
 * `cimager`: Original ASKAP imager.
