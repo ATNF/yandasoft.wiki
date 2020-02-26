@@ -203,10 +203,10 @@ mpirun -n 5 singularity exec yandasoft_release.sif cimager -c dirty.in
 ```
 
 ## Two major MPI implementations
-The two major MPI implementations that concern us are MPICH and OpenMPI. One of the most important difference between the two as far as our deployment is concerned is that MPICH has uniform Application Binary Interface (ABI) that ensures compatibility across vendors and versions. This makes its adoption particularly attractive. On the other hand, compatibility in OpenMP is more complicated (see this page). A more through comparison can be found in this StackOverflow page.
+The two major MPI implementations that concern us are [MPICH](https://www.mpich.org/) and [OpenMPI](https://www.open-mpi.org/). One of the most important difference between the two as far as our deployment is concerned is that MPICH has uniform Application Binary Interface (ABI) that ensures compatibility across vendors and versions. This makes its adoption particularly attractive. On the other hand, compatibility in OpenMP is more complicated ([see this page](https://www.open-mpi.org/software/ompi/versions/)). A more through comparison can be found in [this StackOverflow page](https://stackoverflow.com/questions/2427399/mpich-vs-openmpi).
 
 ## Relationship between MPI implementation and job scheduling
-This leads to a rather lengthy discussion, so please see this SLURM webpage if you are interested. As a short summary, in order to connect the two, most modern MPI implementations use an API called PMIx (Process Management Interface – Exascale). Note its use in "srun" in Galaxy by means of the option: "–mpi=pmi2" to explicitly engage the API. Available options can be seen by typing this command:
+This leads to a rather lengthy discussion, so please see [this SLURM webpage](https://slurm.schedmd.com/mpi_guide.html) if you are interested. As a short summary, in order to connect the two, most modern MPI implementations use an API called [PMIx (Process Management Interface – Exascale](https://pmix.org/). Note its use in "srun" in Galaxy by means of the option: "–mpi=pmi2" to explicitly engage the API. Available options can be seen by typing this command:
 ```
 srun --mpi=list
 ```
