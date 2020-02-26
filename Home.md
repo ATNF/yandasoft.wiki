@@ -25,9 +25,9 @@ This is a summary of Yandasoft's commands and what they do.
 * [`linmos`: Linear mosaicking of images](https://github.com/ATNF/yandasoft/wiki/linmos)
 
 ## Pipeline and Analysis tasks
-* `msplit`: Manipulate measurement sets
-* `cmodel`: Generate model images from component lists
-* `selavy`: Source detection tools
+* [`mssplit`: Manipulate measurement sets](https://github.com/ATNF/yandasoft/wiki/mssplit)
+* [`cmodel`: Generate model images from component lists](https://github.com/ATNF/yandasoft/wiki/cmodel)
+* [`selavy`: Source detection tools](https://github.com/ATNF/yandasoft/wiki/selavy)
 
 # License
 TODO: Add license info here
