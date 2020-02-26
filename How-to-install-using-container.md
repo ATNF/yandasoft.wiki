@@ -54,8 +54,9 @@ docker pull csirocass/yandasoft:release
 The image will be now pulled to our computer. This takes a while, but it's still faster than building everything from scratch. When it's finished, we can see that the image now resides locally by typing this:
 ```
 docker images
+```
 The output will be something like this:
-
+```
 REPOSITORY           TAG      IMAGE ID      CREATED     SIZE
 ...
 csirocass/yandasoft  release  3ea2ce3f5de4  4 days ago  1.33GB
