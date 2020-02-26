@@ -199,7 +199,7 @@ module load mpich
 
 mpirun -n 305 singularity exec yandasoft-mpich_release.sif cimager -c dirty.in
 ```
-When OpenMPI-4.0.2 is used, the batch file looks like this:
+When OpenMPI-4.0.2 is used on the same machine instead of MPICH, the batch file looks like this:
 ```
 #!/bin/bash -l
 #SBATCH --ntasks=305
