@@ -1,12 +1,19 @@
 # UNDER CONSTRUCTION
 
 # Introduction
-Container is a software packaging method that allows the software to run on various OS. Yandasoft is built and packaged using Docker, and can be downloaded from DockerHub.
+
+Container is a software packaging method that allows the software to run on various OS. Yandasoft is built and packaged using Docker, and can be downloaded from DockerHub. The packaged Yandasoft can be installed on your computer using either Docker or Singularity. If you are installing Yandasoft on your own computer, you can use either Docker or Singularity. 
+
+If you are installing on shared computer (supercomputer), please us Singularity. Using container on HPC is a rather complicated matter, because of these reasons:
+* User privilege. This is directly related to security. Running Docker daemon requires root privilege, whereas Singularity can be used as an ordinary user.
+* Job scheduling
+* Parallel computation, in particular MPI implementation. 
+
+Singularity was designed for this purpose.
 
 # Docker
-Steps
-The steps in this manual have been tested on the following host systems running on personal machines (ie. non HPC):
 
+The steps in this manual have been tested on the following host systems running on personal machines (ie. non HPC):
 * Linux (Ubuntu18.04)
 * MacOS 10.15 "Catalina"
 * Windows 10
@@ -124,4 +131,84 @@ where the options have the same meaning as in the "docker run" command that we u
 Note that the directory that was mounted at the beginning (by "docker run" command) is still mounted, so there is no need to repeat the mounting process.
 
 # Singularity
-TODO: Add info ...
+
+Note that Singularity uses the same Docker image hosted in DockerHub.
+
+## Step 1. Make sure Singularity is loaded
+Note that, Singularity and its ecosystem must be installed and set by administrator of HPC. Usually the only prerequisite that a user needs to do is to load Singularity module.
+```
+module load singularity
+```
+
+## Step 2. Pull Docker image from DockerHub
+Note that, in case this takes a long time, it's better to perform this on compute node rather than login node (using "salloc").
+```
+salloc -t 60
+singularity pull docker://csirocass/yandasoft:release
+```
+A local Singularity image will then be created. Singularity version 3 and beyond will create file with "sif" extension:
+```
+yandasoft_release.sif
+```
+whereas previous versions will create file with "simg" extension:
+```
+yandasoft_release.simg
+```
+From users' point of view, there is no difference between the two formats.
+
+## Step 3. Execute Yandasoft commands
+Running the image as interactive shell is even simpler than equivalent Docker's command. Again, it's better to do this on compute node rather than login node (using "salloc").
+```
+singularity shell yandasoft_release.sif
+```
+Note that local directory is automatically mounted, whereas in Docker, this must be explicitly stated in "-v" option. 
+
+Complexity when running executable within Singularity container arises due to job scheduler (eg. SLURM) and MPI implementation for parallel computation (eg. MPICH). Each HPC system has its own job scheduler and MPI implementation. For example, to run this basic tutorial on HPC called Galaxy, we would need the following batch file (called "dirty.sbatch" in the tutorial). 
+```
+#!/bin/bash -l
+#SBATCH --nodes=1
+#SBATCH --ntasks=5
+#SBATCH --time=01:00:00
+#SBATCH --partition=workq
+#SBATCH --export=NONE
+
+module load singularity
+module load cray-mpich
+
+export OMP_NUM_THREADS=1
+export SINGULARITY_CACHE_DIR=/group/askap/my_account/singularity/cache
+
+srun --export=all --mpi=pmi2 -N 1 -n 5 singularity exec yandasoft_release.sif cimager -c dirty.in
+```
+On another machine, called Pearcey, the batch file looks like this:
+```
+#!/bin/bash -l
+#SBATCH --ntasks=5
+#SBATCH --time=01:00:00
+#SBATCH --export=NONE
+
+module load singularity
+module load mpich
+
+mpirun -n 5 singularity exec yandasoft_release.sif cimager -c dirty.in
+```
+Note that the tutorial can be found in this [Tutorial Page](https://www.atnf.csiro.au/computing/software/askapsoft/sdp/docs/nightly/tutorials/intro.html).
+
+## Two major MPI implementations
+The two major MPI implementations that concern us are MPICH and OpenMPI. One of the most important difference between the two as far as our deployment is concerned is that MPICH has uniform Application Binary Interface (ABI) that ensures compatibility across vendors and versions. This makes its adoption particularly attractive. On the other hand, compatibility in OpenMP is more complicated (see this page). A more through comparison can be found in this StackOverflow page.
+
+## Relationship between MPI implementation and job scheduling
+This leads to a rather lengthy discussion, so please see this SLURM webpage if you are interested. As a short summary, in order to connect the two, most modern MPI implementations use an API called PMIx (Process Management Interface – Exascale). Note its use in "srun" in Galaxy by means of the option: "–mpi=pmi2" to explicitly engage the API. Available options can be seen by typing this command:
+```
+srun --mpi=list
+```
+which gives:
+```
+srun: MPI types are...
+srun: none
+srun: openmpi
+srun: pmi2
+```
+Note that "none" is the default.
+
+In Pearcey, "mpirun" already takes care of this.
