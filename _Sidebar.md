@@ -3,3 +3,4 @@
 * [How to install from source code](https://github.com/ATNF/yandasoft/wiki/How-to-install-from-source-code)
 * [How to use](https://github.com/ATNF/yandasoft/wiki/How-to-use)
 * [How to contribute](https://github.com/ATNF/yandasoft/wiki/How-to-contribute)
+* [FAQ](https://github.com/ATNF/yandasoft/wiki/FAQ)
