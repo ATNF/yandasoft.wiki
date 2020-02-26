@@ -7,7 +7,7 @@ If you are installing on shared computer (supercomputer), please us Singularity.
 * Job scheduling
 * Parallel computation, in particular MPI implementation. 
 
-Singularity was designed for this purpose.
+Singularity was designed to tackle these issues.
 
 # Docker
 
