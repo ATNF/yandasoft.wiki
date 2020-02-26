@@ -1,4 +1,4 @@
-TODO: This page is going to be very big. Consider into one page per command.
+TODO: This page is going to be very big. Consider breaking it up into one page per command.
 
 ## Measurement Set creation and manipulation
 * `csimulator`: simulation of visibilities.
