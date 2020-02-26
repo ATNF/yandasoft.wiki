@@ -190,14 +190,14 @@ srun --export=all --mpi=pmi2 -N 1 -n 5 singularity exec yandasoft_release.sif ci
 On another machine, called Pearcey, the batch file looks like this:
 ```
 #!/bin/bash -l
-#SBATCH --ntasks=5
+#SBATCH --ntasks=305
 #SBATCH --time=01:00:00
 #SBATCH --export=NONE
 
 module load singularity
 module load mpich
 
-mpirun -n 5 singularity exec yandasoft_release.sif cimager -c dirty.in
+mpirun -n 305 singularity exec yandasoft-mpich_release.sif cimager -c dirty.in
 ```
 
 # About MPI
