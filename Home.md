@@ -37,6 +37,6 @@ TODO: Add disclaimer here
 If you just want to use Yandasoft, the simplest and quickest way is to avoid the building process altogether and use container technology, either [Docker](https://www.docker.com/) or [Singularity](https://sylabs.io/docs/). Detailed info can be found on the page ["How to install using container"](https://github.com/ATNF/yandasoft/wiki/How-to-install-using-container). You can also build the source code, but expect a lot of bumps along the road.
 
 # About us
-ASKAP (Australian Square Kilometre Array Pathfinder) is one of the telescopes managed by ATNF (Australia Telescope National Facility), which is part of CSIRO (The Commonwealth Scientific and Industrial Research Organisation), an Australian federal government agency responsible for scientific research.
+[ASKAP (Australian Square Kilometre Array Pathfinder)](https://www.csiro.au/en/Research/Facilities/ATNF/ASKAP) is one of the telescopes managed by [ATNF (Australia Telescope National Facility)](https://www.csiro.au/en/Research/Facilities/ATNF/About-ATNF), which is part of [CSIRO (The Commonwealth Scientific and Industrial Research Organisation)](https://www.csiro.au/), an Australian federal government agency responsible for scientific research.
 
 More info can be found in [ASKAP web page](https://www.csiro.au/en/Research/Facilities/ATNF/ASKAP).
