@@ -7,7 +7,7 @@ Container is a software packaging method that allows the software to run on vari
 * Job scheduling
 * Parallel computation, in particular MPI implementation. 
 
-Singularity was designed to tackle these issues.
+Singularity was designed to tackle these issues. Jump to [Singularity section using this link](https://github.com/ATNF/yandasoft/wiki/How-to-install-using-container#singularity).
 
 # Docker
 
