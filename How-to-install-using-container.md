@@ -18,10 +18,10 @@ The steps for installation using Docker have been tested on the following host s
 * MacOS 10.15 "Catalina"
 * Windows 10
 
-It should work from other platforms that can run docker.
+It should work from other platforms that can run Docker.
 
-## Step 1. Install docker
-This step is necessary only if you have not installed docker in your computer.
+## Step 1. Install Docker
+This step is necessary only if you have not installed Docker in your computer.
 
 ### Step 1.1. Basic installation
 The centrepiece of this virtualisation method. An overview can be found here: https://docs.docker.com/install/overview/. Procedure for a particular platform can be found in the sub-directories. Installation instruction for specific OS can be found here: 
@@ -30,23 +30,23 @@ The centrepiece of this virtualisation method. An overview can be found here: ht
 * Windows: https://docs.docker.com/v17.09/docker-for-windows/install/
 
 ### Step 1.2. Avoiding sudo (Linux only)
-To avoid using sudo all the time, we need to add docker group if it does not already exist, and then add the current user to the group.
+To avoid using sudo all the time, we need to add Docker group if it does not already exist, and then add the current user to the group.
 ```
 sudo groupadd docker
 sudo gpasswd -a $USER docker
 newgrp docker
 ```
 
-## Step 2. Run Yandasoft docker container
-Note that docker will first automatically download the image, which in turn will be run as container inside your system. You will run Yandasoft from inside that container.
+## Step 2. Run Yandasoft Docker container
+Note that Docker will first automatically download the image, which in turn will be run as container inside your system. You will run Yandasoft from inside that container.
 
-### Step 2.1. Make local yandasoft directory
-For convenience, make local directory for yandasoft. Later, this directory will be linked to the container, so that executables inside the container can "see" files in this directory.
+### Step 2.1. Make local Yandasoft directory
+For convenience, make local directory for Yandasoft. Later, this directory will be linked to the container, so that executables inside the container can "see" files in this directory.
 ```
 mkdir yandasoft
 ```
 
-### Step 2.2. Pull pre-built docker image from DockerHub
+### Step 2.2. Pull pre-built Docker image from DockerHub
 A pre-built image is already stored in DockerHub. Simply pull this image to our computer using this command:
 ```
 docker pull csirocass/yandasoft:release
@@ -63,12 +63,12 @@ csirocass/yandasoft  release  3ea2ce3f5de4  4 days ago  1.33GB
 ...
 ```
 
-### Step 2.3. Make docker container based on the image
-We want interactive docker session for the container (hence "-it" directive). To be able to access files in the host file system from within the container, we do bind-mounting using the "-v" directive, which maps host directory to container directory. So to map "/my_path/yandasoft" (replace this with your path) in the host to "/home" in the container, do the following.
+### Step 2.3. Make Docker container based on the image
+We want interactive Docker session for the container (hence "-it" directive). To be able to access files in the host file system from within the container, we do bind-mounting using the "-v" directive, which maps host directory to container directory. So to map "/my_path/yandasoft" (replace this with your path) in the host to "/home" in the container, do the following.
 ```
 docker run -it -v /my_path/yandasoft:/home csirocass/yandasoft:release /bin/bash
 ```
-This command will create docker container based on the image mentioned above, and we will be taken into the docker environment (in this case it's Linux). A bash session from the container will replace our current local session. The meaning of the command options "-it v" is explained below.
+This command will create Docker container based on the image mentioned above, and we will be taken into the Docker environment (in this case it's Linux). A bash session from the container will replace our current local session. The meaning of the command options "-it v" is explained below.
 ```
 --interactive , -i  Keep STDIN open even if not attached
 --tty         , -t  Allocate a pseudo-TTY
@@ -92,7 +92,7 @@ To end the session, simply type:
 ```
 exit
 ```
-This will take us out of docker environment and back to the host OS. Note that after we exit the session, the container is no longer running, but it still exists. To list all the containers (including those that are no longer running), execute this:
+This will take us out of Docker environment and back to the host OS. Note that after we exit the session, the container is no longer running, but it still exists. To list all the containers (including those that are no longer running), execute this:
 ```
 docker ps -a
 ```
@@ -103,7 +103,7 @@ CONTAINER ID  IMAGE                        COMMAND      CREATED       STATUS   
 5d13369bb11f  csirocass/yandasoft:release  "/bin/bash"  27 hours ago  Exited (127) 33 seconds ago        romantic_spence
 ...
 ```
-After running (and exiting) docker for a number of times, we might end up with too many containers. For ease of management, we can remove the containers using the following command (replace "container_id" with appropriate number):
+After running (and exiting) Docker for a number of times, we might end up with too many containers. For ease of management, we can remove the containers using the following command (replace "container_id" with appropriate number):
 ```
 docker rm container_id
 ```
