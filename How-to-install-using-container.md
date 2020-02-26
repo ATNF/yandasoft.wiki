@@ -173,21 +173,21 @@ Note that local directory is automatically mounted, whereas in Docker, this must
 Complexity when running executable within Singularity container arises due to job scheduler (eg. SLURM) and MPI implementation for parallel computation (eg. MPICH). Each HPC system has its own job scheduler and MPI implementation. For example, to run [this basic Yandasoft tutorial](https://www.atnf.csiro.au/computing/software/askapsoft/sdp/docs/nightly/tutorials/intro.html) on HPC called Galaxy, we would need the following batch file (called "dirty.sbatch" in the tutorial). 
 ```
 #!/bin/bash -l
-#SBATCH --nodes=1
-#SBATCH --ntasks=5
+## Batch file for Galaxy
+#SBATCH --ntasks=305
 #SBATCH --time=01:00:00
 #SBATCH --partition=workq
 #SBATCH --export=NONE
-
+ 
 module load singularity
 module load cray-mpich
-
+ 
 export OMP_NUM_THREADS=1
 export SINGULARITY_CACHE_DIR=/group/askap/my_account/singularity/cache
-
-srun --export=all --mpi=pmi2 -N 1 -n 5 singularity exec yandasoft_release.sif cimager -c dirty.in
+ 
+srun --export=all -n 305 singularity exec yandasoft-galaxy_latest.sif cimager -c dirty.in
 ```
-On another machine, called Pearcey, the batch file looks like this:
+On another machine, called Pearcey, when MPICH module is loaded, the batch file looks like this:
 ```
 #!/bin/bash -l
 #SBATCH --ntasks=305
@@ -196,6 +196,18 @@ On another machine, called Pearcey, the batch file looks like this:
 
 module load singularity
 module load mpich
+
+mpirun -n 305 singularity exec yandasoft-mpich_release.sif cimager -c dirty.in
+```
+When OpenMPI-4.0.2 is used, the batch file looks like this:
+```
+#!/bin/bash -l
+#SBATCH --ntasks=305
+#SBATCH --time=01:00:00
+#SBATCH --export=NONE
+
+module load singularity
+module load openmpi/4.0.2
 
 mpirun -n 305 singularity exec yandasoft-mpich_release.sif cimager -c dirty.in
 ```
