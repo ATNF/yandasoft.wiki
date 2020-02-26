@@ -202,6 +202,8 @@ module load mpich
 mpirun -n 5 singularity exec yandasoft_release.sif cimager -c dirty.in
 ```
 
+# About MPI
+
 ## Two major MPI implementations
 The two major MPI implementations that concern us are [MPICH](https://www.mpich.org/) and [OpenMPI](https://www.open-mpi.org/). One of the most important difference between the two as far as our deployment is concerned is that MPICH has uniform Application Binary Interface (ABI) that ensures compatibility across vendors and versions. This makes its adoption particularly attractive. On the other hand, compatibility in OpenMP is more complicated ([see this page](https://www.open-mpi.org/software/ompi/versions/)). A more through comparison can be found in [this StackOverflow page](https://stackoverflow.com/questions/2427399/mpich-vs-openmpi).
 
