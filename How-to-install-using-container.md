@@ -163,7 +163,7 @@ singularity shell yandasoft_release.sif
 ```
 Note that local directory is automatically mounted, whereas in Docker, this must be explicitly stated in "-v" option. 
 
-Complexity when running executable within Singularity container arises due to job scheduler (eg. SLURM) and MPI implementation for parallel computation (eg. MPICH). Each HPC system has its own job scheduler and MPI implementation. For example, to run this basic tutorial on HPC called Galaxy, we would need the following batch file (called "dirty.sbatch" in the tutorial). 
+Complexity when running executable within Singularity container arises due to job scheduler (eg. SLURM) and MPI implementation for parallel computation (eg. MPICH). Each HPC system has its own job scheduler and MPI implementation. For example, to run [this basic Yandasoft tutorial](https://www.atnf.csiro.au/computing/software/askapsoft/sdp/docs/nightly/tutorials/intro.html) on HPC called Galaxy, we would need the following batch file (called "dirty.sbatch" in the tutorial). 
 ```
 #!/bin/bash -l
 #SBATCH --nodes=1
@@ -192,7 +192,6 @@ module load mpich
 
 mpirun -n 5 singularity exec yandasoft_release.sif cimager -c dirty.in
 ```
-Note that the tutorial can be found in this [Tutorial Page](https://www.atnf.csiro.au/computing/software/askapsoft/sdp/docs/nightly/tutorials/intro.html).
 
 ## Two major MPI implementations
 The two major MPI implementations that concern us are MPICH and OpenMPI. One of the most important difference between the two as far as our deployment is concerned is that MPICH has uniform Application Binary Interface (ABI) that ensures compatibility across vendors and versions. This makes its adoption particularly attractive. On the other hand, compatibility in OpenMP is more complicated (see this page). A more through comparison can be found in this StackOverflow page.
