@@ -6,6 +6,7 @@ Yandasoft is a suite of software developed by the ASKAP computing team to handle
 
 # What can Yandasoft do?
 This is a summary of Yandasoft's commands and what they do.
+TODO: Consider linking each command to its own page.
 
 ## Measurement Set creation and manipulation
 * `csimulator`: simulation of visibilities.
