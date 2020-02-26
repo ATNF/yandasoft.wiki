@@ -20,9 +20,9 @@ This is a summary of Yandasoft's commands and what they do.
 * [`ccalapply`: for the application of calibration solutions.](https://github.com/ATNF/yandasoft/wiki/ccalapply)
 
 ## Imaging tasks
-* `cimager`: Original ASKAP imager.
-* `imager`: New imager - permits more parallelisation options.
-* `linmos`: Linear mosaicking of images
+* [`cimager`: Original ASKAP imager.](https://github.com/ATNF/yandasoft/wiki/cimager)
+* [`imager`: New imager - permits more parallelisation options.](https://github.com/ATNF/yandasoft/wiki/imager)
+* [`linmos`: Linear mosaicking of images](https://github.com/ATNF/yandasoft/wiki/linmos)
 
 ## Pipeline and Analysis tasks
 * `msplit`: Manipulate measurement sets
