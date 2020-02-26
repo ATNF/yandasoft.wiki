@@ -1,5 +1,3 @@
-# UNDER CONSTRUCTION
-
 # Introduction
 
 Container is a software packaging method that allows the software to run on various OS. Yandasoft is built and packaged using Docker, and can be downloaded from DockerHub. The packaged Yandasoft can be installed on your computer using either Docker or Singularity. If you are installing Yandasoft on your own computer, you can use either Docker or Singularity. 
