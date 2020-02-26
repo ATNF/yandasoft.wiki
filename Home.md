@@ -7,8 +7,6 @@ Yandasoft is a suite of applications and software developed by CSIRO for the cal
 # What can Yandasoft do?
 This is a summary of Yandasoft's commands and what they do.
 
-TODO: Consider linking each command to its own page.
-
 ## Measurement Set creation and manipulation
 * [`csimulator`: simulation of visibilities.](https://github.com/ATNF/yandasoft/wiki/csimulator)
 * [`ccontsubtract`: continuum subtraction.](https://github.com/ATNF/yandasoft/wiki/ccontsubtract)
@@ -17,9 +15,10 @@ TODO: Consider linking each command to its own page.
 * [`msmerge`: merging of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msmerge)
 
 ## Calibration tools
-* `cbpcalibrator`: bandpass calibrator.
-* `ccalibrator`: for performing gain calibration
-* `ccalapply`: for the application of calibration solutions.
+* [`cbpcalibrator`: bandpass calibrator.](https://github.com/ATNF/yandasoft/wiki/cbpcalibrator)
+* [`ccalibrator`: for performing gain calibration](https://github.com/ATNF/yandasoft/wiki/ccalibrator)
+* [`ccalapply`: for the application of calibration solutions.](https://github.com/ATNF/yandasoft/wiki/ccalibrator
+https://github.com/ATNF/yandasoft/wiki/ccalapply)
 
 ## Imaging tasks
 * `cimager`: Original ASKAP imager.
