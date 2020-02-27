@@ -14,6 +14,7 @@ It can be run with the following command, where “config.in” is a file contai
 ```
 $ <MPI wrapper> cimager -c config.in
 ```
+[Jump to top](#)
 
 # Parallel/Distributed Execution
 
@@ -37,6 +38,7 @@ Example 2: If rather than having a single measurement set, you had 304 measureme
 ```
 Cimager.dataset     = coarse_chan_%w.ms
 ```
+[Jump to top](#)
 
 # Configuration Parameters
 
