@@ -80,7 +80,7 @@ A number of other parameters allowing to narrow down the data selection are unde
 | sensitivityimage.cutoff | float | 0.01 | Desired cutoff in the sensitivity image. |
 | freqframe | string | topo | Frequency frame to work in (the frame is converted when the dataset is read). Either lsrk or topo is supported. |
 
-[Jump to top](https://github.com/ATNF/yandasoft/wiki/cimager)
+[Jump to top](#)
 
 # Parameters of images
 
@@ -105,7 +105,7 @@ This section describes parameters used to define images, i.e. what area of the s
 | ImageName.nterms | int32 | 1 | Number of Taylor terms for the given image. If greater than one, a given number of Taylor terms is generated for the given image which are named ImageName.taylor.x, where x is the 0-based Taylor order (note, it can be combined with faceting causing the names to be more complex). This name substitution happens behind the scene (as for faceting) and a number of images (representing Taylor terms) is created instead of a single one. This option should be used in conjunction with visweights (see above) to utilize multi-scale multi-frequency algorithm. With visweights=”MFS” the code recognizes different Taylor terms (using _taylor.x_ name suffix) and applies the appropriate order-dependent weight. |
 | ImageName.facetstep | int32 | min(shape(0), shape(1)) | Offset in tangent plane pixels between facet centres (assumed the same for both dimensions). The default value is the image size, which means no overlap between facets (no overlap on the shortest axis for rectangular images). Overlap may be required to achieve a reasonable dynamic range with faceting (aliasing from the sources located beyond the facet edge). The alternative way to address the same problem is the padding option of the gridder (see Gridders for details). |
 
-[Jump to top](https://github.com/ATNF/yandasoft/wiki/cimager)
+[Jump to top](#)
 
 # Example
 
@@ -154,4 +154,4 @@ Cimager.preconditioner.Names                    = [Wiener, GaussianTaper]
 Cimager.preconditioner.Wiener.noisepower        = 100.0
 Cimager.preconditioner.GaussianTaper            = [20arcsec, 20arcsec, 0deg]
 ```
-[Jump to top](https://github.com/ATNF/yandasoft/wiki/cimager)
+[Jump to top](#)
