@@ -1,5 +1,5 @@
 # Contents
-* [Home]()
+* [Home](/)
 * [How to install using container](How-to-install-using-container)
 * [How to install from source code](How-to-install-from-source-code)
 * [How to use](How-to-use)
