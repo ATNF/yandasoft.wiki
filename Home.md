@@ -1,5 +1,9 @@
-# Under Construction
-Thank you for visiting. A lot of info here is still under construction. Please be patient as we go through our to do list.
+# Announcement
+Thank you for visiting. A lot of info here is still **under construction**. Please be patient as we go through our to do list.
+
+TODO: Put release announcement here.
+
+***
 
 # What is Yandasoft?
 Yandasoft is a suite of applications and software developed by CSIRO for the calibration and imaging of Interferometric Radio Telescope data.
