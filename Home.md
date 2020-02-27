@@ -5,29 +5,29 @@ Thank you for visiting. A lot of info here is still under construction. Please b
 Yandasoft is a suite of applications and software developed by CSIRO for the calibration and imaging of Interferometric Radio Telescope data.
 
 # What can Yandasoft do?
-Its main functionalities are listed below. Please click the link to read more about how to use a functionality.
+Its main functionalities are listed below. Please click the link to read more about how to use a functionality. Note that, at this time, many of them are still empty or incomplete.
 
 ## Measurement Set creation and manipulation
-* [`csimulator`: simulation of visibilities.](https://github.com/ATNF/yandasoft/wiki/csimulator)
-* [`ccontsubtract`: continuum subtraction.](https://github.com/ATNF/yandasoft/wiki/ccontsubtract)
-* [`mslist`: measurement set interogation.](https://github.com/ATNF/yandasoft/wiki/mslist)
-* [`msconcat`: concatenation of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msconcat)
-* [`msmerge`: merging of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msmerge)
+* [`csimulator`: simulation of visibilities.](https://github.com/ATNF/yandasoft/wiki/csimulator) (empty)
+* [`ccontsubtract`: continuum subtraction.](https://github.com/ATNF/yandasoft/wiki/ccontsubtract) (empty)
+* [`mslist`: measurement set interogation.](https://github.com/ATNF/yandasoft/wiki/mslist) (empty)
+* [`msconcat`: concatenation of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msconcat) (empty)
+* [`msmerge`: merging of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msmerge) (empty)
 
 ## Calibration tools
-* [`cbpcalibrator`: bandpass calibrator.](https://github.com/ATNF/yandasoft/wiki/cbpcalibrator)
-* [`ccalibrator`: for performing gain calibration](https://github.com/ATNF/yandasoft/wiki/ccalibrator)
-* [`ccalapply`: for the application of calibration solutions.](https://github.com/ATNF/yandasoft/wiki/ccalapply)
+* [`cbpcalibrator`: bandpass calibrator.](https://github.com/ATNF/yandasoft/wiki/cbpcalibrator) (empty)
+* [`ccalibrator`: for performing gain calibration.](https://github.com/ATNF/yandasoft/wiki/ccalibrator) (empty)
+* [`ccalapply`: for the application of calibration solutions.](https://github.com/ATNF/yandasoft/wiki/ccalapply) (empty)
 
 ## Imaging tasks
-* [`cimager`: Original ASKAP imager.](https://github.com/ATNF/yandasoft/wiki/cimager)
-* [`imager`: New imager - permits more parallelisation options.](https://github.com/ATNF/yandasoft/wiki/imager)
-* [`linmos`: Linear mosaicking of images](https://github.com/ATNF/yandasoft/wiki/linmos)
+* [`cimager`: Original ASKAP imager.](https://github.com/ATNF/yandasoft/wiki/cimager) (empty)
+* [`imager`: New imager - permits more parallelisation options.](https://github.com/ATNF/yandasoft/wiki/imager) (empty)
+* [`linmos`: Linear mosaicking of images.](https://github.com/ATNF/yandasoft/wiki/linmos) (empty)
 
 ## Pipeline and Analysis tasks
-* [`mssplit`: Manipulate measurement sets](https://github.com/ATNF/yandasoft/wiki/mssplit)
-* [`cmodel`: Generate model images from component lists](https://github.com/ATNF/yandasoft/wiki/cmodel)
-* [`selavy`: Source detection tools](https://github.com/ATNF/yandasoft/wiki/selavy)
+* [`mssplit`: Manipulate measurement sets.](https://github.com/ATNF/yandasoft/wiki/mssplit) (empty)
+* [`cmodel`: Generate model images from component lists.](https://github.com/ATNF/yandasoft/wiki/cmodel) (empty)
+* [`selavy`: Source detection tools.](https://github.com/ATNF/yandasoft/wiki/selavy) (empty)
 
 # License
 TODO: Add license info here
