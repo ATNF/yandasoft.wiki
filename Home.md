@@ -1,6 +1,6 @@
-> # Notice
-> Thank you for visiting. A lot of info here is still **under construction**. Please be patient as we go through our to do list.
-
+***
+# Notice
+Thank you for visiting. A lot of info here is still **under construction**. Please be patient as we go through our to do list.
 ***
 
 # What is Yandasoft?
