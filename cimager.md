@@ -1,5 +1,13 @@
 This is the original ASKAP imager. The purpose of this software is to perform imaging in a parallel/distributed environment or on a single computer system. The software leverages MPI, however can be run on a simple laptop or a large supercomputer.
 
+# Contents
+
+* [Running the program](https://github.com/ATNF/yandasoft/wiki/cimager#running-the-program)
+* [Parallel/distributed execution](https://github.com/ATNF/yandasoft/wiki/cimager#paralleldistributed-execution)
+* [Configuration parameters](https://github.com/ATNF/yandasoft/wiki/cimager#configuration-parameters)
+* [Parameters of images](https://github.com/ATNF/yandasoft/wiki/cimager#parameters-of-images)
+* [Example](#example)
+
 # Running the program
 
 It can be run with the following command, where “config.in” is a file containing the configuration parameters described in the next section.
@@ -96,3 +104,51 @@ This section describes parameters used to define images, i.e. what area of the s
 | ImageName.facetstep | int32 | min(shape(0), shape(1)) | Offset in tangent plane pixels between facet centres (assumed the same for both dimensions). The default value is the image size, which means no overlap between facets (no overlap on the shortest axis for rectangular images). Overlap may be required to achieve a reasonable dynamic range with faceting (aliasing from the sources located beyond the facet edge). The alternative way to address the same problem is the padding option of the gridder (see Gridders for details). |
 
 [Jump to top](https://github.com/ATNF/yandasoft/wiki/cimager)
+
+# Example
+
+```
+#
+# Input measurement set
+#
+Cimager.dataset                                 = 10uJy_stdtest.ms
+
+#
+# Define the image(s) to write
+#
+Cimager.Images.Names                            = [image.i.10uJy_clean_stdtest]
+Cimager.Images.shape                            = [2048,2048]
+Cimager.Images.cellsize                         = [6.0arcsec, 6.0arcsec]
+Cimager.Images.image.i.10uJy_clean_stdtest.frequency    = [1.420e9,1.420e9]
+Cimager.Images.image.i.10uJy_clean_stdtest.nchan        = 1
+Cimager.Images.image.i.10uJy_clean_stdtest.direction    = [12h30m00.00, -45.00.00.00, J2000]
+
+#
+# Use a multiscale Clean solver
+#
+Cimager.solver                                  = Clean
+Cimager.solver.Clean.algorithm                  = MultiScale
+Cimager.solver.Clean.scales                     = [0, 3, 10, 30]
+Cimager.solver.Clean.niter                      = 10000
+Cimager.solver.Clean.gain                       = 0.1
+Cimager.solver.Clean.tolerance                  = 0.1
+Cimager.solver.Clean.verbose                    = True
+
+Cimager.threshold.minorcycle                    = [0.27mJy, 10%]
+Cimager.threshold.majorcycle                    = 0.3mJy
+
+Cimager.ncycles                                 = 10
+
+#
+# Restore the image at the end
+#
+Cimager.restore                                 = True
+Cimager.restore.beam                            = [30arcsec, 30arcsec, 0deg]
+
+#
+# Use preconditioning for deconvolution
+#
+Cimager.preconditioner.Names                    = [Wiener, GaussianTaper]
+Cimager.preconditioner.Wiener.noisepower        = 100.0
+Cimager.preconditioner.GaussianTaper            = [20arcsec, 20arcsec, 0deg]
+```
