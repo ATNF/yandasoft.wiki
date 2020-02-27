@@ -1,7 +1,5 @@
-# Announcement
-Thank you for visiting. A lot of info here is still **under construction**. Please be patient as we go through our to do list.
-
-TODO: Put release announcement here.
+> # Notice
+> Thank you for visiting. A lot of info here is still **under construction**. Please be patient as we go through our to do list.
 
 ***
 
