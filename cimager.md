@@ -2,10 +2,10 @@ This is the original ASKAP imager. The purpose of this software is to perform im
 
 # Contents
 
-* [Running the program](https://github.com/ATNF/yandasoft/wiki/cimager#running-the-program)
-* [Parallel/distributed execution](https://github.com/ATNF/yandasoft/wiki/cimager#paralleldistributed-execution)
-* [Configuration parameters](https://github.com/ATNF/yandasoft/wiki/cimager#configuration-parameters)
-* [Parameters of images](https://github.com/ATNF/yandasoft/wiki/cimager#parameters-of-images)
+* [Running the program](#running-the-program)
+* [Parallel/distributed execution](#paralleldistributed-execution)
+* [Configuration parameters](#configuration-parameters)
+* [Parameters of images](#parameters-of-images)
 * [Example](#example)
 
 # Running the program
@@ -152,3 +152,4 @@ Cimager.preconditioner.Names                    = [Wiener, GaussianTaper]
 Cimager.preconditioner.Wiener.noisepower        = 100.0
 Cimager.preconditioner.GaussianTaper            = [20arcsec, 20arcsec, 0deg]
 ```
+[Jump to top](https://github.com/ATNF/yandasoft/wiki/cimager)
