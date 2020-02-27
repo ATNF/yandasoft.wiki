@@ -196,26 +196,26 @@ srun --export=all -n 305 singularity exec yandasoft-galaxy_latest.sif cimager -c
 On another machine, called Pearcey, when MPICH module is loaded, the batch file looks like this:
 ```
 #!/bin/bash -l
-#SBATCH --ntasks=305
+#SBATCH --ntasks=5
 #SBATCH --time=01:00:00
 #SBATCH --export=NONE
 
 module load singularity
 module load mpich
 
-mpirun -n 305 singularity exec yandasoft-mpich_release.sif cimager -c dirty.in
+mpirun -n 5 singularity exec yandasoft-mpich_release.sif cimager -c dirty.in
 ```
 When OpenMPI-4.0.2 is used on the same machine instead of MPICH, the batch file looks like this:
 ```
 #!/bin/bash -l
-#SBATCH --ntasks=305
+#SBATCH --ntasks=5
 #SBATCH --time=01:00:00
 #SBATCH --export=NONE
 
 module load singularity
 module load openmpi/4.0.2
 
-mpirun -n 305 singularity exec yandasoft-mpich_release.sif cimager -c dirty.in
+mpirun -n 5 singularity exec yandasoft-mpich_release.sif cimager -c dirty.in
 ```
 
 # About MPI
