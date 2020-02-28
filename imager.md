@@ -36,11 +36,11 @@ It should be noted that imager can be run in exactly the manner as cimager if re
 
 Typically we are processing a single measurement set with 304 spectral channels, using 304 workers (as described above) the following configuration parameter can be used to restrict each worker to a single spectral channel:
 ```
-Cimager.nchanpercore    = 1
+Cimager.nchanpercore = 1
 ```
 You will need 305 cores to run. However if you decide that a core will process 4 channels. Then you would use:
 ```
-Cimager.nchanpercore    = 4
+Cimager.nchanpercore = 4
 ```
 Now you would only need to invoke:
 ```
@@ -74,15 +74,15 @@ You can now choose a default frequency frame for the spectral cube as either, to
 
 The current (beta) version of this imager cannot determine a reference frequency synthesis so you must add it yourself:
 ```
-Cimager.visweights                              = MFS
-Cimager.visweights.MFS.reffreq                  = 1.10697e+09
+Cimager.visweights             = MFS
+Cimager.visweights.MFS.reffreq = 1.10697e+09
 ```
 ### Example 2: The Temporary Storage
 
 This optional feature, that is only really useful for continuum imaging where the number of stored channels is low is achieved by allowing the cores to store the raw visibilities from the allocated channels. These are stored as complete measurement sets:
 ```
-Cimager.usetmpfs    = True
-Cimager.tmpfs       = /dev/shm
+Cimager.usetmpfs = True
+Cimager.tmpfs    = /dev/shm
 ```
 In the above example each channel (and selected beam) is split out of the original measurement set and stored as a file on the ramfs file system mounted on /dev/shm - this places the entire file in memory. As a result access to the visibilities is very efficient. It also allows imaging with only one pass through the measurement set.
 
@@ -90,7 +90,7 @@ In the above example each channel (and selected beam) is split out of the origin
 
 This imager has built in splitting of the input measurement set. At the moment on a single beam is split out but it can be any one and is determined by the first entry int the following vector:
 ```
-Cimager.beams       =[0]
+Cimager.beams =[0]
 ```
 
 ## Note: The Local Merge
