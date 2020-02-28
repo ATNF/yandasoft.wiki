@@ -24,7 +24,7 @@ As with cimager the imager has no implicit parallelism, rather the configuration
 
 It should be noted that imager can be run in exactly the manner as cimager if required, but its primary benefit is that you do not have to.
 
-Example 1: Multiple Channels Per Core
+### Example 1: Multiple Channels Per Core
 
 Typically we are processing a single measurement set with 304 spectral channels, using 304 workers (as described above) the following configuration parameter can be used to restrict each worker to a single spectral channel:
 ```
@@ -48,7 +48,7 @@ Cimager.Channels = [<num>,<start>]
 ```
 You can specify the number of channels and the start channel. This will be taken from the complete list of channels as determined by the input measurement sets.
 
-## Update Added the Frequencies keyword
+## Update: Added the Frequencies keyword
 
 There is now a Frequencies keyword that allows you to specify the dimensions of the spectral cube in frequency space:
 ```
@@ -56,7 +56,7 @@ Cimager.Frequencies = [<num>,<start>,<width>] - all in Hz
 ```
 This is in under test at the moment - it has also been introduced at the same time as a change to the way the barycentric corrections are performed.
 
-## Update Specifying the Frequency frame
+## Update: Specifying the Frequency frame
 ```
 Cimager.freqframe = topo | bary | lsrk
 ```
@@ -68,8 +68,9 @@ The current (beta) version of this imager cannot determine a reference frequency
 ```
 Cimager.visweights                              = MFS
 Cimager.visweights.MFS.reffreq                  = 1.10697e+09
-Example 2: The Temporary Storage
 ```
+### Example 2: The Temporary Storage
+
 This optional feature, that is only really useful for continuum imaging where the number of stored channels is low is achieved by allowing the cores to store the raw visibilities from the allocated channels. These are stored as complete measurement sets:
 ```
 Cimager.usetmpfs    = True
@@ -77,38 +78,49 @@ Cimager.tmpfs       = /dev/shm
 ```
 In the above example each channel (and selected beam) is split out of the original measurement set and stored as a file on the ramfs file system mounted on /dev/shm - this places the entire file in memory. As a result access to the visibilities is very efficient. It also allows imaging with only one pass through the measurement set.
 
-Example 3: Beam Selection
+### Example 3: Beam Selection
 
 This imager has built in splitting of the input measurement set. At the moment on a single beam is split out but it can be any one and is determined by the first entry int the following vector:
 ```
 Cimager.beams       =[0]
 ```
+
 ## Note: The Local Merge
+
 The minor cycle of clean is currently still performed on a single master core. But the individual channel allocations are merged locally to the worker core.
+
+[Jump to top](#)
 
 # Spectral-line processing (Replacing Simager)
 
 This imager can also be used for spectral line processing - essentially mimicking the performance of Simager. The each channel is processed independently and written to an output cube. There are some differences between imager and simager. The two most notable being:
-
+```
 Cimager.solverpercore = true
-Example 4: Multiple writers
+```
+
+### Example 4: Multiple writers
 
 When writing CASA images this imager can write to mode than one output image cube to improve disk throughput. This has been implemented to remove a serious bottle neck in the spectral line processing. For FITS imagetypes a single cube can be written - but multiple writers are used - once again to improve write performance:
-
+```
 Cimager.nwriters = X
 Cimager.singleoutputfile = true
-Example 5:barycentreing
+```
+### Example 5:barycentreing
 
 This imager can process multiple epochs and generate output cubes in a barycentric reference frame:
-
+```
 Cimager.dataset = [epoch1.ms,epoch2.ms]
 Cimager.barycentre = true
-Example 6:True per beam processing <WARNING still under test>
+```
+### Example 6:True per beam processing <WARNING still under test>
 
 This imager can be instructed to process each measurement set independently and to merge the subimage into a larger image for the minor cycles. Note this is different to facetting - which processes the sub images entirely independently. This scheme grids and images the fields indvidually but cleans them jointly as in Cornwell 1989:
-
+```
 Cimager.updatedirection = true
-Configuration Parameters
+```
+
+# Configuration Parameters
+
 Parset parameters understood by imager are given in the following table (all parameters must have Cimager prefix, i.e. Cimager.dataset). For a number of parameters certain keywords are substituted, i.e. %w is replaced by the worker number (rank-1, if there is only one pool of workers) and %n by the number of nodes in the parallel case. In the serial case, these special strings are substituted by 0 and 1, respectively. This substitution allows to reuse the same parameter file on all nodes of the cluster if the difference between jobs assigned to individual nodes can be coded by using these keywords (e.g. using specially crafted file names). Note, if there is more than 1 group of workers (e.g. parallel calculation of Taylor terms), %w index spans the workers in one group rather than the global pool of workers. This is done to allow the same file name to be used for corresponding worker in different groups (i.e. all Taylor terms are build from the same file). If a parameter supports substitution, it is clearly stated in the description.
 
 A number of other parameters allowing to narrow down the data selection are understood. They are given in a separate table (see Data Selection) and should also have the Cimager prefix. Note that option Cimager.CorrelationType will be ignored and default to “cross”.
@@ -116,16 +128,19 @@ A number of other parameters allowing to narrow down the data selection are unde
 To record the individual channel beams when run in spectral-line mode, the imager will produce an ASCII text file listing the beam parameters for each channel. This is known as the “beam log”. If the image cube name is “image.i.blah”, then the beam log will be called “beamlog.image.i.blah.txt”. The file has columns: index | major axis[arcsec] | minor axis [arcsec] | position angle [deg] Should the imaging of a channel fail for some reason, the beam for that channel will be recorded as having zero for all three parameters. This beam log is compatible with other askapsoft tasks, specfically the spectral extraction in Selavy (see Extraction of Spectra, Images and Cubelets).
 
 Here is an example of the start of a beam log:
-
+```
 #Channel BMAJ[arcsec] BMIN[arcsec] BPA[deg]
 0 64.4269 59.2985 -70.8055
 1 64.4313 59.299 -70.8831
 2 64.4333 59.3018 -70.9345
 3 64.4338 59.2996 -70.9256
 4 64.4349 59.2982 -70.9108
-Parameter	Type	Default	Description
-imagetype	string	“casa”	Type of the image handler (determines the format of the images, both which are written to or read from the disk). The default is to create casa images but “fits” can also be chosen.
-dataset	string or vector<string>	None	Measurement set file name to read from. Usual substitution rules apply if the parameter is a single string. If the parameter is given as a vector then the sets can be different frequencies of the same observation or different epochs
+```
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| imagetype | string | “casa” | Type of the image handler (determines the format of the images, both which are written to or read from the disk). The default is to create casa images but “fits” can also be chosen. |
+| dataset | string or vector<string> | None | Measurement set file name to read from. Usual substitution rules apply if the parameter is a single string. If the parameter is given as a vector then the sets can be different frequencies of the same observation or different epochs. |
 nworkergroups	int	1	Number of worker groups. This option can only be used in the parallel mode. If it is greater than 1, the model parameters are distributed (as evenly as possible) between the given number of groups of workers (e.g. if one calculates a Taylor term expansion of the order of 1 for one image, setting this parameter to 3 will allow parallel computation of the Taylor terms for this image). This is on top of the normal parallelism within the group (the %w index spans from 0 to the number of workers per group - 1). Essentially, this option allows to throw several workers on the same problem if the model allows partitioning.Taylor terms, faceting and multiple images in the model are the typical use cases.
 nchanpercore	int	1	Number of channels allocated to each worker core
  	 	 	 
