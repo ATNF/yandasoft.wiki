@@ -17,7 +17,7 @@ Its main functionalities are listed below. Please click the link to read more ab
 * [`msmerge`: merging of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msmerge) (empty)
 
 ## Calibration tools
-* [`cbpcalibrator`: bandpass calibrator.](https://github.com/ATNF/yandasoft/wiki/cbpcalibrator) (empty)
+* [`cbpcalibrator`: bandpass calibrator.](https://github.com/ATNF/yandasoft/wiki/cbpcalibrator)
 * [`ccalibrator`: for performing gain calibration.](https://github.com/ATNF/yandasoft/wiki/ccalibrator)
 * [`ccalapply`: for the application of calibration solutions.](https://github.com/ATNF/yandasoft/wiki/ccalapply) (empty)
 
