@@ -27,7 +27,7 @@ Its main functionalities are listed below. Please click the link to read more ab
 * [`linmos`: Linear mosaicking of images.](https://github.com/ATNF/yandasoft/wiki/linmos) (empty)
 
 ## Pipeline and Analysis tasks
-* [`mssplit`: Manipulate measurement sets.](https://github.com/ATNF/yandasoft/wiki/mssplit) (empty)
+* [`mssplit`: Manipulate measurement sets.](https://github.com/ATNF/yandasoft/wiki/mssplit)
 * [`cmodel`: Generate model images from component lists.](https://github.com/ATNF/yandasoft/wiki/cmodel) (empty)
 * [`selavy`: Source detection tools.](https://github.com/ATNF/yandasoft/wiki/selavy) (empty)
 
