@@ -3,6 +3,7 @@ This page provides some details about the imager program. The purpose of this so
 # Page contents
 * [Running the program](#running-the-program)
 * [Parallel/distributed execution](#paralleldistributed-execution)
+* [Spectral line processing (replacing simager)](#spectral-line-processing-replacing-simager)
 
 # Running the program
 
