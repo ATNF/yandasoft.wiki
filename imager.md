@@ -1,13 +1,15 @@
 This page provides some details about the imager program. The purpose of this software is to perform imaging in a parallel/distributed environment or on a single computer system. The software leverages MPI, however can be run on a simple laptop or a large supercomputer. It provides all the functionality of the cimager program but permits a more flexible distribution of data and has a smaller aggregated memory footprint.
 
-h1. Running the program
+# Running the program
+
 It can be run with the following command, where “config.in” is a file containing the configuration parameters described in the next section.
 ```
 $ <MPI wrapper> imager -c config.in
 ```
 The config file is the same format as that required by the cimager this has been done to accentuate the similarity between the two imagers. As cimager is much more accepted by the development team a decision has been made that the config files be interchangeable - thereby allowing simple testing.
 
-h1. Parallel/Distributed Execution
+# Parallel/Distributed Execution
+
 The program is distributed and used a master/worker pattern to distribute and manage work. The program requires at least two processes to execute, and failure to either execute imager as an MPI process or specifying only one MPI process will result in an error.
 
 On the Cray XC30 platform executing with the MPI wrapper takes the form:
@@ -18,7 +20,7 @@ The -n and -N parameters to the aprun application launcher specify 305 MPI proce
 
 As with cimager the imager has no implicit parallelism, rather the configuration parameters allow the user to specify what subset of the total task each worker will carry out. This is controlled by the nchanpercore and usetmpfs keywords.
 
-h2. Allocation of work and temporary files
+## Allocation of work and temporary files
 
 It should be noted that imager can be run in exactly the manner as cimager if required, but its primary benefit is that you do not have to.
 
@@ -38,7 +40,7 @@ $ aprun -n 77 -N 20 imager -c config.in
 ```
 This would only require 4 nodes.
 
-h2. Change to the behaviour of the Channels keyword:
+## Change to the behaviour of the Channels keyword:
 
 The Channels keyword behaviour has been changed. It now behaves in a simialr way to cimager:
 ```
@@ -46,7 +48,7 @@ Cimager.Channels = [<num>,<start>]
 ```
 You can specify the number of channels and the start channel. This will be taken from the complete list of channels as determined by the input measurement sets.
 
-h2. Update Added the Frequencies keyword
+## Update Added the Frequencies keyword
 
 There is now a Frequencies keyword that allows you to specify the dimensions of the spectral cube in frequency space:
 ```
@@ -54,13 +56,13 @@ Cimager.Frequencies = [<num>,<start>,<width>] - all in Hz
 ```
 This is in under test at the moment - it has also been introduced at the same time as a change to the way the barycentric corrections are performed.
 
-h2. Update Specifying the Frequency frame
+## Update Specifying the Frequency frame
 ```
 Cimager.freqframe = topo | bary | lsrk
 ```
 You can now choose a default frequency frame for the spectral cube as either, topocentric (the default), barycentric or the kinematic local standard of rest. Other frames can be added on request.
 
-Note: The Reference Frequency
+## Note: The Reference Frequency
 
 The current (beta) version of this imager cannot determine a reference frequency synthesis so you must add it yourself:
 ```
@@ -69,21 +71,23 @@ Cimager.visweights.MFS.reffreq                  = 1.10697e+09
 Example 2: The Temporary Storage
 ```
 This optional feature, that is only really useful for continuum imaging where the number of stored channels is low is achieved by allowing the cores to store the raw visibilities from the allocated channels. These are stored as complete measurement sets:
-
+```
 Cimager.usetmpfs    = True
 Cimager.tmpfs       = /dev/shm
+```
 In the above example each channel (and selected beam) is split out of the original measurement set and stored as a file on the ramfs file system mounted on /dev/shm - this places the entire file in memory. As a result access to the visibilities is very efficient. It also allows imaging with only one pass through the measurement set.
 
 Example 3: Beam Selection
 
 This imager has built in splitting of the input measurement set. At the moment on a single beam is split out but it can be any one and is determined by the first entry int the following vector:
-
+```
 Cimager.beams       =[0]
-Note: The Local Merge
-
+```
+## Note: The Local Merge
 The minor cycle of clean is currently still performed on a single master core. But the individual channel allocations are merged locally to the worker core.
 
-Spectral-line processing (Replacing Simager)
+# Spectral-line processing (Replacing Simager)
+
 This imager can also be used for spectral line processing - essentially mimicking the performance of Simager. The each channel is processed independently and written to an output cube. There are some differences between imager and simager. The two most notable being:
 
 Cimager.solverpercore = true
