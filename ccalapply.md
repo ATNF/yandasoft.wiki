@@ -1,8 +1,9 @@
 This page provides instruction for using the ccalapply program. The purpose of this software is to apply calibration parameters to Measurement Sets.
 
 # Page contents
-
-* 
+* [Running the program](#running-the-program)
+* [Configuration parameters](#configuration-parameters)
+* [Example](#example)
 
 # Running the program
 It can be run with the following command, where “config.in” is a file containing the configuration parameters described in the next section.
