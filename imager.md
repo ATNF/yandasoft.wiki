@@ -2,7 +2,7 @@ This page provides some details about the imager program. The purpose of this so
 
 # Page contents
 * [Running the program](#running-the-program)
-* [Parallel/distributed execution](#parallel/distributed-execution)
+* [Parallel/distributed execution](#paralleldistributed-execution)
 
 # Running the program
 
