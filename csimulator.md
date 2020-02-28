@@ -5,6 +5,10 @@ The csimulator program is used to generate a measurement set from a model sky.
 * [Configuration parameters](#configuration-parameters)
 * [Parameters of the sources (or fields)](#parameters-of-the-sources-or-fields)
 * [Definition of the feed configuration](#definition-of-the-feed-configuration)
+* [Definition of the spectral windows](#definition-of-the-spectral-windows)
+* [Additional parameters of simulation](#additional-parameters-of-simulation)
+* [Parameters of simulated observations](#parameters-of-simulated-observations)
+* [Example](#examples)
 
 # Running the program
 
@@ -15,7 +19,7 @@ $ csimulator -c config.in
 
 # Configuration Parameters
 
-Available parameters for simulator are given in the following table (all parameters must have Csimulator prefix, i.e. Csimulator.dataset). For a number of parameters certain keywords are substituted, i.e. %w is replaced by the rank and %n by the number of nodes in the parallel case. In the serial case, these special strings are substituted by 0 and 1, respectively.
+Available parameters for simulator are given in the following table (all parameters must have `Csimulator` prefix, i.e. `Csimulator.dataset`). For a number of parameters certain keywords are substituted, i.e. %w is replaced by the rank and %n by the number of nodes in the parallel case. In the serial case, these special strings are substituted by 0 and 1, respectively.
 
 This substitution allows to reuse the same parameter file on all nodes of the cluster if the difference between jobs assigned to individual nodes can be coded in using these keywords (i.e. using specially crafted file names). If a parameter allows substitution, it is clearly stated in the description.
 
@@ -52,7 +56,7 @@ This substitution allows to reuse the same parameter file on all nodes of the cl
 
 # Parameters of the sources (or fields)
 
-This section describes how the sky model is specified. The parameters can be given either in the main parset file or in a separate one pointed by sources.definition (see above). All parameters below have Csimulator prefix, if given in the main parset file. The sky model is specified by either a model image (using `sources.nameOfSource.model`) or components (using `sources.nameOfSource.components`), but not both. If both options are provided in the parset, the task will abort.
+This section describes how the sky model is specified. The parameters can be given either in the main parset file or in a separate one pointed by sources.definition (see above). All parameters below have `Csimulator` prefix, if given in the main parset file. The sky model is specified by either a model image (using `sources.nameOfSource.model`) or components (using `sources.nameOfSource.components`), but not both. If both options are provided in the parset, the task will abort.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
