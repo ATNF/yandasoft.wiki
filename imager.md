@@ -5,6 +5,8 @@ This page provides some details about the imager program. The purpose of this so
 * [Parallel/distributed execution](#paralleldistributed-execution)
 * [Spectral line processing (replacing simager)](#spectral-line-processing-replacing-simager)
 * [Configuration parameters](#configuration-parameters)
+* [Parameters of images](#parameters-of-images)
+* [Example](#example)
 
 # Running the program
 
