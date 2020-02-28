@@ -100,7 +100,7 @@ This section describes how the array layout is defined. The parameters can be gi
 
 # Definition of the feed configuration
 
-This section describes how the feed (strictly speaking should call it a synthetic beam) layout is defined. The parameters can be given either in the main parset file or in a separate parset file pointed by feeds.definition (see above). All parameters below have `Csimulator` prefix, if given in the main parset file.
+This section describes how the feed (strictly speaking should call it a synthetic beam) layout is defined. The parameters can be given either in the main parset file or in a separate parset file pointed by `feeds.definition` (see above). All parameters below have `Csimulator` prefix, if given in the main parset file.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
