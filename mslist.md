@@ -43,12 +43,12 @@ Note: There appears to be an error with `--uvrange`.
 | `--field=str` | | | Restrict fields. |
 | `--spw=str` | All | ‘0:5~10’ | Restrict spectral windows. |
 | `--antenna=str` | All | ‘3&&4;1’ | Restrict antennas. |
-| `--timerange=str | All | ‘<2014/09/14/10:48:50.0’ | Restrict the time range. |
+| `--timerange=str` | All | ‘<2014/09/14/10:48:50.0’ | Restrict the time range. |
 | `--correlation=str` | All | XX | Restrict polarisations. 
 | `--scan=str` | All | 8 | Restrict scans. |
 | `--uvrange=str` | All | ‘0.1~1klambda’ | Restrict uv range. Seems to compare against u only. Use with care! |
-| `--pagerows=int | 50 | | | Set the number of lines to print per page. |
-| `--listfile=str | stdout | | | Set an output file. |
+| `--pagerows=int` | 50 | | Set the number of lines to print per page. |
+| `--listfile=str` | stdout | | Set an output file. |
 
 [Jump to top](#)
 
