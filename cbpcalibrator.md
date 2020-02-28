@@ -28,11 +28,11 @@ $ <MPI wrapper> cbpcalibrator -c config.in
 The program is distributed and used a master/worker pattern to distribute and manage work. Unlike cimager and ccalibrator, this program manages distribution of workload implicitly (c.f. with the section entitled Parallel/Distributed Execution in the cimager, where the user is responsible for explicit workload distribution). If executed in a parallel environment (i.e. two or more MPI ranks are available), the program will automatically distribute beams and channels across all available workers is uniformly as possible (i.e. it pays to have nbeam x nchan / integer_number + 1 MPI ranks available) and the master will be responsible for collating and storing the results. The dataset(s) will be read multiple times. It is possible to give a separate dataset for each beam. In this case, each dataset will be read nchan times.
 
 # Configuration Parameters
-Parset parameters understood by cbpcalibrator are given in the following table (all parameters must have Cbpcalibrator prefix, i.e. `Cbpcalibrator.dataset`). Although the substitution rules (e.g. see %w and %n in ccalibrator) are supported, their use is not intended.
+Parset parameters understood by cbpcalibrator are given in the following table (all parameters must have `Cbpcalibrator` prefix, i.e. `Cbpcalibrator.dataset`). Although the substitution rules (e.g. see %w and %n in ccalibrator) are supported, their use is not intended.
 
 The results are stored via calibaccess interface (see Access to calibrator solutions), however only casa table option currently supports bandpass products.
 
-A number of other parameters allowing to narrow down the data selection are understood. They are given in [Data Selection] and should also have the Cbpcalibrator prefix.
+A number of other parameters allowing to narrow down the data selection are understood. They are given in [Data Selection] and should also have the `Cbpcalibrator` prefix.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
