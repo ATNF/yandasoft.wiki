@@ -14,7 +14,7 @@ Its main functionalities are listed below. Please click the link to read more ab
 * [`ccontsubtract`: continuum subtraction.](https://github.com/ATNF/yandasoft/wiki/ccontsubtract)
 * [`mslist`: measurement set interogation.](https://github.com/ATNF/yandasoft/wiki/mslist)
 * [`msconcat`: concatenation of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msconcat)
-* [`msmerge`: merging of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msmerge) (empty)
+* [`msmerge`: merging of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msmerge)
 
 ## Calibration tools
 * [`cbpcalibrator`: bandpass calibrator.](https://github.com/ATNF/yandasoft/wiki/cbpcalibrator)
