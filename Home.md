@@ -13,7 +13,7 @@ Its main functionalities are listed below. Please click the link to read more ab
 * [`csimulator`: simulation of visibilities.](https://github.com/ATNF/yandasoft/wiki/csimulator)
 * [`ccontsubtract`: continuum subtraction.](https://github.com/ATNF/yandasoft/wiki/ccontsubtract)
 * [`mslist`: measurement set interogation.](https://github.com/ATNF/yandasoft/wiki/mslist)
-* [`msconcat`: concatenation of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msconcat) (empty)
+* [`msconcat`: concatenation of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msconcat)
 * [`msmerge`: merging of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msmerge) (empty)
 
 ## Calibration tools
