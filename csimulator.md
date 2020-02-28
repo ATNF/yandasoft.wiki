@@ -4,6 +4,7 @@ The csimulator program is used to generate a measurement set from a model sky.
 * [Running the program](#running-the-program)
 * [Configuration parameters](#configuration-parameters)
 * [Parameters of the sources (or fields)](#parameters-of-the-sources-or-fields)
+* [Definition of the feed configuration](#definition-of-the-feed-configuration)
 
 # Running the program
 
@@ -90,40 +91,59 @@ This section describes how the array layout is defined. The parameters can be gi
 | antennas.nameOfArray.antennaName | vector<float> | None | Coordinates (in the form [x,y,z], the values are in metres) for antenna with name antennaName. There should be one such parameter for each antenna listed in `antennas.nameOfArray.names` (parameters for antennas not listed in there are simply ignored). Coordinates are multiplied by the scale before being passed to casacore’s NewMSSimulator, which is responsible for simulation of metadata. |
 | antennas.nameOfArray.location | vector<string> | None | Centre location for the array layout given as a 4-element vector with longitude, latitude, altitude (all given as quantities) and reference frame, i.e. [+115deg, -26deg, 192km, WGS84]. For local coordinates (see above), this is the origin of the coordinate system where antenna positions are defined (axes point to the East, North and to the local zenith). For global coordinates this position is used to determine whether the source is visible (casacore’s NewMSSimulator doesn’t properly support VLBI-scale baselines), although geocentric X,Y,Z define the antenna positions on the ground. |
 
-{Jump to top](#)
+[Jump to top](#)
 
 # Definition of the feed configuration
 
-This section describes how the feed (strictly speaking should call it a synthetic beam) layout is defined. The parameters can be given either in the main parset file or in a separate parset file pointed by feeds.definition (see above). All parameters below have Csimulator prefix, if given in the main parset file.
+This section describes how the feed (strictly speaking should call it a synthetic beam) layout is defined. The parameters can be given either in the main parset file or in a separate parset file pointed by feeds.definition (see above). All parameters below have `Csimulator` prefix, if given in the main parset file.
 
-Parameter	Type	Default	Description
-feeds.names	vector<string>	None	List of beams to define (e.g. [Beam1,Beam2]), at least one should be defined. The names are used to compose the parameter name (in the form feeds.beamName) defining angular offsets from the boresight
-feeds.mode	string	“perfect X Y”	Polarisation properties of each beam (assumed the same for all). Any string understood by casacore is supported. Default is perfect (i.e. not sensitive to circular or orthogonal linear polarisation) linears. Note, that although “perfect L R” is supported here, in some other places the linear receptors are implicitly assumed.
-feeds.beamName	vector<double>	None	Dimensionless offset of the given beam from the boresight direction (given as [x,y]). Values are multiplied by feeds.spacing before being passed to casacore’s NewMSSimulator, which does the actual job of simulating the metadata.This also defines the units (assumed the same for all beams) to get a correct angular quantity.If feeds.spacing is not defined, the values in this parameter are treated as angular offsets in radians. The offsets should be defined for every beam listed in feeds.names. Parameters corresponding to beams which are not listed in there are ignored
-feeds.spacing	quantity string	None	Optional parameter. If present, it determines the dimension and scaling of the beam layout (see above). If not defined, all beam offsets are assumed to be in radians.
-Definition of the spectral windows
-This section describes how the spectral windows (i.e. frequency mapping) is defined. The parameters can be given either in the main parset file or in a separate parset file pointed by spws.definition (see above). All parameters below have Csimulator prefix, if given in the main parset file.
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| feeds.names | vector<string> | None | List of beams to define (e.g. `[Beam1,Beam2]`), at least one should be defined. The names are used to compose the parameter name (in the form `feeds.beamName`) defining angular offsets from the boresight. |
+| feeds.mode | string | “perfect X Y” | Polarisation properties of each beam (assumed the same for all). Any string understood by casacore is supported. Default is perfect (i.e. not sensitive to circular or orthogonal linear polarisation) linears. Note, that although “perfect L R” is supported here, in some other places the linear receptors are implicitly assumed. |
+| feeds.beamName | vector<double> | None | Dimensionless offset of the given beam from the boresight direction (given as [x,y]). Values are multiplied by `feeds.spacing` before being passed to casacore’s `NewMSSimulator`, which does the actual job of simulating the metadata.This also defines the units (assumed the same for all beams) to get a correct angular quantity.If feeds.spacing is not defined, the values in this parameter are treated as angular offsets in radians. The offsets should be defined for every beam listed in feeds.names. Parameters corresponding to beams which are not listed in there are ignored. |
+| feeds.spacing | quantity string | None | Optional parameter. If present, it determines the dimension and scaling of the beam layout (see above). If not defined, all beam offsets are assumed to be in radians. |
 
-Parameter	Type	Default	Description
-spws.names	vector<string>	None	List of names for all spectral windows. Names are used to define parameters for each spectral window (in the form spws.nameOfWindow). Spectral windows defined, but not listed here are ignored.
-spws.nameOfWindow	vector<string>	None	A 4-element vector describing the actual spectral window (or correlator setup) configuration containing the number of channels, frequency of the first channel (quantity), frequency increment (quantity) and polarisation products required (given as [1, 1.420GHz, -16MHz, “XX XY YX YY”]). The current code provides enough flexibility to simulate various polarisation products including mixed ones, i.e “XX RR I”, as long as the inputs are sufficient to make the transformation.
-Additional parameters of simulation
-This section describes how simulations can be fine tuned. The parameters listed below can be given either in the main parset file or in a separate parset file pointed by simulation.definition (see above). All parameters below have Csimulator prefix, if they are defined in the main parset file.
+[Jump to top](#)
 
-Parameter	Type	Default	Description
-simulation.blockage	double	0.0	Fractional blocakge limit to determine whether antenna is shadowed. It is passed directly to casacore’s NewMSSimulator which generates the actual metadata. If the antenna aperture area larger than this fraction from the total area is shadowed, all visibilities including this antenna are flagged. (MV:) It is probably safer to use a very small (like 1e-6 which is a default in casacore, btw) value, rather than 0 to achieve flagging for shadowing of any extent. Because the fractional area is always non-zero. The flagging condition in casacore could be satisfied due to round-off error causing spurious flagging. However, it is worth noting that we haven’t seen such effect in the current simulations.
-simulation.elevationlimit	quantity string	“8deg”	Elevation limit of all antennas. If source elevation is below this value, corresponding visibilities are flagged. Note, casacore’s NewSimulator calculates the source elevation for the reference location only. Therefore, even if the array is sparse enough all baselines will be flagged at the same time.
-simulation.autocorrwt	double	0.0	Relative weight given to autocorrelations (default value of 0.0 means the weight will be 0). Csimulator assumes the same diameter for all antennas. In this case, an equal weight of 1 will be generated for all visibilities. Auto-correlations will be assigned a weight equal to this factor. (MV:) I see no use in this factor given the equal diameter assumption. It should probably be set to 1.0 rather than 0.0 if, in the future, we want to do something with autocorrelations.
-simulation.integrationtime	quantity string	“10s”	Simulated integration time of the correlator.
-simulation.usehourangles	bool	True	if True, the start and stop time are interpreted as hour angles, rather than actual UT times
-simulation.referencetime	epoch string	None	Reference epoch used to specify start and stop time, e.g. [2007Mar07, UTC]
-Parameters of simulated observations
-This section describes how to setup parameters of the observation to be simulated. The parameters listed below can be given either in the main parset file or in a separate parset file pointed by observe.definition (see above). All parameters below have Csimulator prefix, if they are defined in the main parset file.
+# Definition of the spectral windows
 
-Parameter	Type	Default	Description
-observe.number	int	0	Number of scans to simulate (should be non-zero, default value would cause an exception). Parameters describing each scan are given by observe.scanN, where scanN is zero-based number of the scan. An exception is thrown if such a parameter is missing for any of the simulated scans.
-observe.scanN	vector<string>	None	Parameters for the scan N (0..number-1) specified as a 4-element vector (e.g. [10uJy, Wide0, -0.0416667h, 0.0416667h]). Usual substitute rules apply for the first two elements of the vector. The first element is the source name (see definition of sources or fields), the second is the spectral window name (see definition of spectral windows). The last two elements are treated as quantities and represent start and stop time (or hour angle if simulation.usehourangles is True)
-Examples
+This section describes how the spectral windows (i.e. frequency mapping) is defined. The parameters can be given either in the main parset file or in a separate parset file pointed by `spws.definition` (see above). All parameters below have `Csimulator` prefix, if given in the main parset file.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| spws.names | vector<string> | None | List of names for all spectral windows. Names are used to define parameters for each spectral window (in the form `spws.nameOfWindow`). Spectral windows defined, but not listed here are ignored. |
+| spws.nameOfWindow | vector<string> | None | A 4-element vector describing the actual spectral window (or correlator setup) configuration containing the number of channels, frequency of the first channel (quantity), frequency increment (quantity) and polarisation products required (given as `[1, 1.420GHz, -16MHz, “XX XY YX YY”]`). The current code provides enough flexibility to simulate various polarisation products including mixed ones, i.e “XX RR I”, as long as the inputs are sufficient to make the transformation. |
+
+[Jump to top](#)
+
+# Additional parameters of simulation
+This section describes how simulations can be fine tuned. The parameters listed below can be given either in the main parset file or in a separate parset file pointed by simulation.definition (see above). All parameters below have `Csimulator` prefix, if they are defined in the main parset file.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| simulation.blockage | double | 0.0 | Fractional blocakge limit to determine whether antenna is shadowed. It is passed directly to casacore’s `NewMSSimulator` which generates the actual metadata. If the antenna aperture area larger than this fraction from the total area is shadowed, all visibilities including this antenna are flagged. (MV:) It is probably safer to use a very small (like 1e-6 which is a default in casacore, btw) value, rather than 0 to achieve flagging for shadowing of any extent. Because the fractional area is always non-zero. The flagging condition in casacore could be satisfied due to round-off error causing spurious flagging. However, it is worth noting that we haven’t seen such effect in the current simulations. |
+| simulation.elevationlimit | quantity string | “8deg” | Elevation limit of all antennas. If source elevation is below this value, corresponding visibilities are flagged. Note, casacore’s NewSimulator calculates the source elevation for the reference location only. Therefore, even if the array is sparse enough all baselines will be flagged at the same time. |
+| simulation.autocorrwt | double | 0.0 | Relative weight given to autocorrelations (default value of 0.0 means the weight will be 0). Csimulator assumes the same diameter for all antennas. In this case, an equal weight of 1 will be generated for all visibilities. Auto-correlations will be assigned a weight equal to this factor. (MV:) I see no use in this factor given the equal diameter assumption. It should probably be set to 1.0 rather than 0.0 if, in the future, we want to do something with autocorrelations. |
+| simulation.integrationtime | quantity string | “10s” | Simulated integration time of the correlator. |
+| simulation.usehourangles | bool | True | if True, the start and stop time are interpreted as hour angles, rather than actual UT times. |
+| simulation.referencetime | epoch string | None | Reference epoch used to specify start and stop time, e.g. `[2007Mar07, UTC]` |
+
+[Jump to top](#)
+
+# Parameters of simulated observations
+
+This section describes how to setup parameters of the observation to be simulated. The parameters listed below can be given either in the main parset file or in a separate parset file pointed by observe.definition (see above). All parameters below have `Csimulator` prefix, if they are defined in the main parset file.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| observe.number | int | 0 | Number of scans to simulate (should be non-zero, default value would cause an exception). Parameters describing each scan are given by `observe.scanN`, where `scanN` is zero-based number of the scan. An exception is thrown if such a parameter is missing for any of the simulated scans. |
+| observe.scanN | vector<string> | None | Parameters for the scan N (0..number-1) specified as a 4-element vector (e.g. `[10uJy, Wide0, -0.0416667h, 0.0416667h]`). Usual substitute rules apply for the first two elements of the vector. The first element is the source name (see definition of sources or fields), the second is the spectral window name (see definition of spectral windows). The last two elements are treated as quantities and represent start and stop time (or hour angle if `simulation.usehourangles` is True). |
+
+[Jump to top](#)
+
+# Examples
+```
 Csimulator.dataset                              =       10uJy_stdtest.ms
 
 #
@@ -174,3 +194,6 @@ Csimulator.gridder.AWProject.maxfeeds           = 1
 Csimulator.gridder.AWProject.maxsupport         = 1024
 Csimulator.gridder.AWProject.frequencydependent = false
 Csimulator.gridder.AWProject.tablename          = AWProject.tab
+```
+
+[Jump to top](#)
