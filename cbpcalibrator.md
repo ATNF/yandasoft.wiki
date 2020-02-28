@@ -1,14 +1,14 @@
 The ccalibrator program performs calibration in a parallel/distributed environment or on a single computer system. The software leverages MPI, however can be run on a simple laptop or a large supercomputer.
 
-The cbpcalibrator program is a specialised tool for bandpass calibration. It is closely related to ccalibrator (see ccalibrator) and performs one of its functions, bandpass calibration, in an optimised fashion. The program can be run in a parallel/distributed environment or on a single computer system. It automatically distributes the work between multiple MPI ranks, if used on a supercomputer, with no parameter change required for the user. Unlike ccalibrator, this tool
+The cbpcalibrator program is a specialised tool for bandpass calibration. It is closely related to ccalibrator (see ccalibrator) and performs one of its functions, bandpass calibration, in an optimised fashion. The program can be run in a parallel/distributed environment or on a single computer system. It automatically distributes the work between multiple MPI ranks, if used on a supercomputer, with no parameter change required for the user. Unlike ccalibrator, this tool:
+* solves for bandpass only
+* works only with preaveraging calibration approach
+* does not support multiple chunks in time (i.e. only one solution is made for the whole dataset)
+* does not support data distribution except per beam
+* does not support a distributed model (e.g. with individual workers dealing with individual Taylor terms)
+* does not require exact match between number of workers and number of channel chunks, data are dealt with serially by each worker with multiple iterations over data, if required.
+* solves normal equations at the worker level in the parallel case
 
-solves for bandpass only
-works only with preaveraging calibration approach
-does not support multiple chunks in time (i.e. only one solution is made for the whole dataset)
-does not support data distribution except per beam
-does not support a distributed model (e.g. with individual workers dealing with individual Taylor terms)
-does not require exact match between number of workers and number of channel chunks, data are dealt with serially by each worker with multiple iterations over data, if required.
-solves normal equations at the worker level in the parallel case
 This specialised tool matches closely BETA needs and will be used for BETA initially (at least until we converge on the best approach to do bandpass calibration). The lifetime of this tool is uncertain at present. In many instances the code is quick and dirty, just to suit our immediate needs.
 
 # Page contents
@@ -80,3 +80,5 @@ Cbpcalibrator.ncycles                   = 5
 
 Cbpcalibrator.solver                    = LSQR
 ```
+
+[Jump to top](#)
