@@ -10,7 +10,7 @@ Yandasoft is a suite of applications and software developed by CSIRO for the cal
 Its main functionalities are listed below. Please click the link to read more about how to use a functionality. Note that, at this time, many of them are still empty or incomplete.
 
 ## Measurement Set creation and manipulation
-* [`csimulator`: simulation of visibilities.](https://github.com/ATNF/yandasoft/wiki/csimulator) (empty)
+* [`csimulator`: simulation of visibilities.](https://github.com/ATNF/yandasoft/wiki/csimulator)
 * [`ccontsubtract`: continuum subtraction.](https://github.com/ATNF/yandasoft/wiki/ccontsubtract) (empty)
 * [`mslist`: measurement set interogation.](https://github.com/ATNF/yandasoft/wiki/mslist) (empty)
 * [`msconcat`: concatenation of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msconcat) (empty)
