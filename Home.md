@@ -11,7 +11,7 @@ Its main functionalities are listed below. Please click the link to read more ab
 
 ## Measurement Set creation and manipulation
 * [`csimulator`: simulation of visibilities.](https://github.com/ATNF/yandasoft/wiki/csimulator)
-* [`ccontsubtract`: continuum subtraction.](https://github.com/ATNF/yandasoft/wiki/ccontsubtract) (empty)
+* [`ccontsubtract`: continuum subtraction.](https://github.com/ATNF/yandasoft/wiki/ccontsubtract)
 * [`mslist`: measurement set interogation.](https://github.com/ATNF/yandasoft/wiki/mslist) (empty)
 * [`msconcat`: concatenation of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msconcat) (empty)
 * [`msmerge`: merging of measurement sets.](https://github.com/ATNF/yandasoft/wiki/msmerge) (empty)
