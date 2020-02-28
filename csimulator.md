@@ -3,6 +3,7 @@ The csimulator program is used to generate a measurement set from a model sky.
 # Page contents
 * [Running the program](#running-the-program)
 * [Configuration parameters](#configuration-parameters)
+* [Parameters of the sources (or fields)](#parameters-of-the-sources-or-fields)
 
 # Running the program
 
@@ -55,7 +56,7 @@ This section describes how the sky model is specified. The parameters can be giv
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | sources.names | vector<string> | None | List of sources (or fields) to simulate. Each field is definded by an image and/or a number of components. The name is used to reference the details on the corresponding sky model given in separate parameters (see below) and can be arbitrary. |
-| sources.nameOfSource.xxx | | Additional parameters for the source nameOfSource, specifying either image-based model or component-based model (or both). These are described below. |
+| sources.nameOfSource.xxx | | | Additional parameters for the source nameOfSource, specifying either image-based model or component-based model (or both). These are described below. |
 
 All following parameters have `Csimulator.sources.nameOfSource` prefix.
 
@@ -72,19 +73,27 @@ All following parameters have `Csimulator.sources.nameOfSource` prefix.
 | componentName.shape.bmin | double | None | Required only for a gaussian component. Minor axis of the gaussian (in radians) for this component. |
 | componentName.shape.bpa | double | None | Required only for a gaussian component. Position angle of the gaussian (in radians) for this component. |
 
-Definition of the array layout
-This section describes how the array layout is defined. The parameters can be given either in the main parset file or in a separate one pointed by antennas.definition (see above). All parameters below have Csimulator prefix, if given in the main parset file.
+[Jump to top](#)
 
-Parameter	Type	Default	Description
-antennas.telescope	string	None	name of the array, e.g. ASKAP. This name is used to compose other parameter names (see below)
-antennas.nameOfArray.names	vector<string>	None	List of antenna names included into array, e.g. ANT1, ANT2, etc. These names are used to form the parameter name to define the position of each antenna (in the form antennas.nameOfArray.antennaName, see below). For useful operation should contain at least 2 antennas.
-antennas.nameOfArray.mount	string	equatorial	Antenna mount (must be the same for the whole array). Only _equatorial_ (default) or _alt-az_ mounts are allowed. Use _equatorial_ to simulate ASKAP’s 3-axis mount (assumes perfect compensation for the parallactic angle rotation)
-antennas.nameOfArray.diameter	quantity string	“12m”	Diameter of the antennas (assumed the same for the whole array)
-antennas.nameOfArray.coordinates	string	local	Type of the coordinate system used to define antenna position. Allowed values are global and local. This string is passed directly to the casacore’s NewMSSimulator, which is doing the actual job to generate metadata. If local (default) the antenna coordinates are treated as offsets from the reference location. If global they are offsets w.r.t. the Earth Centre and the coordinate axes are aligned with ITRF. Note, this is not the how we normally use the simulator
-antennas.nameOfArray.scale	float	1.0	Optional scaling factor for the antenna layout. Default is no scaling.
-antennas.nameOfArray.antennaName	vector<float>	None	Coordinates (in the form [x,y,z], the values are in metres) for antenna with name antennaName. There should be one such parameter for each antenna listed in antennas.nameOfArray.names (parameters for antennas not listed in there are simply ignored). Coordinates are multiplied by the scale before being passed to casacore’s NewMSSimulator, which is responsible for simulation of metadata.
-antennas.nameOfArray.location	vector<string>	None	Centre location for the array layout given as a 4-element vector with longitude, latitude, altitude (all given as quantities) and reference frame, i.e. [+115deg, -26deg, 192km, WGS84]. For local coordinates (see above), this is the origin of the coordinate system where antenna positions are defined (axes point to the East, North and to the local zenith). For global coordinates this position is used to determine whether the source is visible (casacore’s NewMSSimulator doesn’t properly support VLBI-scale baselines), although geocentric X,Y,Z define the antenna positions on the ground
-Definition of the feed configuration
+# Definition of the array layout
+
+This section describes how the array layout is defined. The parameters can be given either in the main parset file or in a separate one pointed by antennas.definition (see above). All parameters below have `Csimulator` prefix, if given in the main parset file.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| antennas.telescope | string | None | name of the array, e.g. ASKAP. This name is used to compose other parameter names (see below). |
+| antennas.nameOfArray.names | vector<string> | None | List of antenna names included into array, e.g. ANT1, ANT2, etc. These names are used to form the parameter name to define the position of each antenna (in the form antennas.nameOfArray.antennaName, see below). For useful operation should contain at least 2 antennas. |
+| antennas.nameOfArray.mount | string | equatorial | Antenna mount (must be the same for the whole array). Only _equatorial_ (default) or _alt-az_ mounts are allowed. Use _equatorial_ to simulate ASKAP’s 3-axis mount (assumes perfect compensation for the parallactic angle rotation). |
+| antennas.nameOfArray.diameter	quantity | string | “12m” | Diameter of the antennas (assumed the same for the whole array). |
+| antennas.nameOfArray.coordinates | string | local | Type of the coordinate system used to define antenna position. Allowed values are global and local. This string is passed directly to the casacore’s NewMSSimulator, which is doing the actual job to generate metadata. If local (default) the antenna coordinates are treated as offsets from the reference location. If global they are offsets w.r.t. the Earth Centre and the coordinate axes are aligned with ITRF. Note, this is not the how we normally use the simulator. |
+| antennas.nameOfArray.scale | float | 1.0 | Optional scaling factor for the antenna layout. Default is no scaling. |
+| antennas.nameOfArray.antennaName | vector<float> | None | Coordinates (in the form [x,y,z], the values are in metres) for antenna with name antennaName. There should be one such parameter for each antenna listed in `antennas.nameOfArray.names` (parameters for antennas not listed in there are simply ignored). Coordinates are multiplied by the scale before being passed to casacore’s NewMSSimulator, which is responsible for simulation of metadata. |
+| antennas.nameOfArray.location | vector<string> | None | Centre location for the array layout given as a 4-element vector with longitude, latitude, altitude (all given as quantities) and reference frame, i.e. [+115deg, -26deg, 192km, WGS84]. For local coordinates (see above), this is the origin of the coordinate system where antenna positions are defined (axes point to the East, North and to the local zenith). For global coordinates this position is used to determine whether the source is visible (casacore’s NewMSSimulator doesn’t properly support VLBI-scale baselines), although geocentric X,Y,Z define the antenna positions on the ground. |
+
+{Jump to top](#)
+
+# Definition of the feed configuration
+
 This section describes how the feed (strictly speaking should call it a synthetic beam) layout is defined. The parameters can be given either in the main parset file or in a separate parset file pointed by feeds.definition (see above). All parameters below have Csimulator prefix, if given in the main parset file.
 
 Parameter	Type	Default	Description
