@@ -1,7 +1,10 @@
 The ccalibrator program performs calibration in a parallel/distributed environment or on a single computer system. The software leverages MPI, however can be run on a simple laptop or a large supercomputer.
 
 # Page contents
-* 
+* [Running the program](#running-the-program)
+* [Parallel/distributed execution](#paralleldistributed-execution)
+* [Configuration parameters](#configuration-parameters)
+* [Example](#example)
 
 # Running the program
 
