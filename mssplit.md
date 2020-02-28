@@ -8,6 +8,11 @@ Additionally, mssplit can filter based on the following criteria:
 * Scan Number
 * Beam Number
 
+# Page contents
+* [Running the program](#running-the-program)
+* [Configuration parameters](#configuration-parameters)
+* [Configuration examples](#configuration-examples)
+
 # Running the program
 
 It can be run with the following command, where “config.in” is a file containing the configuration parameters described in the next section.
@@ -30,7 +35,7 @@ The mssplit program is not parallel/distributed, it runs in a single process ope
 | timebegin | None | 1996/11/20/5:20 or 20Nov96-5h20m or 1996-11-20T5:20 | Defines a time based filter. Any rows with time earlier than this parameter will be excluded during splitting (i.e. they will not be copied to the output measurement set. This parameter is optional and if not present there will be no later than filter applied. |
 | timeend | None | 1996/11/20/5:20 or 20Nov96-5h20m or 1996-11-20T5:20 | Defines a time based filter. Any rows with time later than this parameter will be excluded during splitting (i.e. they will not be copied to the output measurement set. This parameter is optional and if not present there will be no earlier than filter applied. |
 
-# Additional advanced/optional parameters:
+## Additional advanced/optional parameters:
 
 | Parameter | Default | Example | Description |
 |-----------|---------|---------|-------------|
@@ -39,7 +44,9 @@ The mssplit program is not parallel/distributed, it runs in a single process ope
 | stman.tilenchan | 1 | | Set the number of spectral channels per tile. This affects the way the data is written to and read from disk. If it is expected that a given reader or writer process will read only a single channel then the default value of 1 is fine. If the reader or writer is expected to read many, or even all channels then a larger value would be more optimal. |
 | bufferMB | 4000 | | Set the size of the memory buffer in MB used for I/O. Up to twice this can be needed depending on the tile shapes. Setting this below 250 will makes mssplit run very slow and setting it bigger than the default has little benefit. |
 
-# Configuration Example
+[Jump to top](#)
+
+# Configuration Examples
 ## Example 1
 The following example demonstrates splitting out a single spectral channel, with no averaging:
 ```
