@@ -118,6 +118,7 @@ This imager can be instructed to process each measurement set independently and 
 ```
 Cimager.updatedirection = true
 ```
+[Jump to top]()
 
 # Configuration Parameters
 
@@ -141,45 +142,48 @@ Here is an example of the start of a beam log:
 |-----------|------|---------|-------------|
 | imagetype | string | “casa” | Type of the image handler (determines the format of the images, both which are written to or read from the disk). The default is to create casa images but “fits” can also be chosen. |
 | dataset | string or vector<string> | None | Measurement set file name to read from. Usual substitution rules apply if the parameter is a single string. If the parameter is given as a vector then the sets can be different frequencies of the same observation or different epochs. |
-nworkergroups	int	1	Number of worker groups. This option can only be used in the parallel mode. If it is greater than 1, the model parameters are distributed (as evenly as possible) between the given number of groups of workers (e.g. if one calculates a Taylor term expansion of the order of 1 for one image, setting this parameter to 3 will allow parallel computation of the Taylor terms for this image). This is on top of the normal parallelism within the group (the %w index spans from 0 to the number of workers per group - 1). Essentially, this option allows to throw several workers on the same problem if the model allows partitioning.Taylor terms, faceting and multiple images in the model are the typical use cases.
-nchanpercore	int	1	Number of channels allocated to each worker core
- 	 	 	 
-Channels	vector<int>	[]	Channels to be selected from the measurement set. Syntax is [<number>,<start>]. Defaults to all the channels
-Frequencies	vector<double>	[]	Dimensions of the output cube in freuency space Syntax is [<number>,<start>,<width] all in Hz. Defaults to the same as the input MS
-beams	vector<int>	[0]	Beam number to be selected from the measurement set
-nwriters	int	1	The number of output cubes to generate in spectral cube mode.
-freqframe	string	topo	Generate output cubes in the given frame options are topocentric (topo), barycentric (bary) and kinematic local standard of rest (lsrk)
-singleoutputfile	bool	false	Single output cube. Useful in the case of multiple writers
-solverpercore	bool	false	Turn on distributed solver (simager) mode
-datacolumn	string	“DATA”	The name of the data column in the measurement set which will be the source of visibilities.This can be useful to process real telescope data which were passed through casapy at some stage (e.g. to image calibrated data which are stored in the CORRECTED_DATA column). In the measurement set convention, the DATA column which is used by default contains raw uncalibrated data as received directly from the telescope. Calibration tasks in casapy make a copy when calibration is applied creating a new data column.
-sphfuncforpsf	bool	false	If true, the default spheroidal function gridder is used to compute PSF regardless of the gridder selected for model degridding and residual gridding. This has a potential to produce better behaving PSF by taking out two major factors of position dependence. Note, this doesn’t make the PSF correct or otherwise,it is just a different approximation
-calibrate	bool	false	If true, calibration of visibilities will be performed before imaging. See Access to calibrator solutions for details on calibration parameters used during this application process.
-calibrate.scalenoise	bool	false	If true, the noise estimate will be scaled in accordance with the applied calibrator factor to achieve proper weighting.
-calibrate.allowflag	bool	false	If true, corresponding visibilities are flagged if the inversion of Mueller matrix fails. Otherwise, an exception is thrown should the matrix inversion fail
-calibrate.ignorebeam	bool	false	If true, the calibration solution corresponding to beam 0 will be applied to all beams
-gainsfile	string	“”	This is an obsolete parameter, which is still supported for backwards compatibility defining the file with antenna gains (a parset format, keywords look like gain.g11.0, where g11 or g22 in the middle correspond to different polarisations and the trailing number is the zero-based antenna number. The default value (empty string) means no gain correction is performed. The gain file format is the same as produced by Ccalibrator.
-restore	bool	false	If true, the image will be restored (by convolving with the given 2D gaussian). This is an additional step to normal imaging, which, by default, ends with just a model image. The restored image is written into a separate image file (with the .restore suffix). The convolution is done with the restore solver (see also Solvers) which reuses the same parameters used to setup the image solver (and therefore ensuring the same preconditioning is done). The only additional parameter of the restore solver is the shape of the gaussian representing clean beam (or flag to determine the shape). It is given by the restore.beam parameter, which must be present if restore is set to True
-residuals	bool	true	If true write out the residual image.
-restore.beam	vector<string>	None	Either a single word fit or a quantity string describing the shape of the clean beam (to convolve the model image with). If quantity is given it must have exactly 3 elements, e.g. [30arcsec, 10arcsec, 40deg]. Otherwise an exception is thrown. This parameter is only used if restore is set to True. If restore.beam=fit, the code will fit a 2D gaussian to the PSF image (first encountered if multiple images are solved for) and use the results of this fit.
-restore.beam.cutoff	double	0.05	Cutoff for the support search prior to beam fitting, as a fraction of the PSF peak. This parameter is only used if restore.beam=fit. The code does fitting on a limited support (to speed things up and to avoid sidelobes influencing the fit). The extent of this support is controlled by this parameter representing the level of the PSF which should be included into support. This value should be above the first sidelobe level for meaningful results.
-restore.equalise	bool	false	If true, the final residual is multiplied by the square root of the truncated normalised weight (i.e. additional weight described by Sault et al. (1996), which gives a flat noise). Note, that the source flux densities are likely to have position-dependent errors if this option is used because not all flux is recovered during the clean process. However, the images look aesthetically pleasing with this option.
-restore.updateresiduals	bool	true	The residual image written out by the restore solver can be updated using the latest model. This is now the default behviour. Note the majorcycle outputs do not pass through the restore solver so are not updated so therefore correspond to the residuals at the beginning of the last minor cycle.
-Images.xxx	various	 	A number of parameters given in this form define the images one wants to produce (shapes, positions, etc). The details are given in a separate section (see below)
-nUVWMachines	int32	number of beams	Size of uvw-machines cache. uvw-machines are used to convert uvw from a given phase centre to a common tangent point. To reduce the cost to set the machine up (calculation of the transformation matrix), a number of these machines is cached. The key to the cache is a pair of two directions: the current phase centre and the tangent centre. If the required pair is within the tolerances of that used to setup one of the machines in the cache, this machine is reused. If none of the cache items matches the least accessed one is replaced by the new machine which is set up with the new pair of directions. The code would work faster if this parameter is set to the number of phase centres encountered during imaging. In non-faceting case, the optimal setting would be the number of synthetic beams times the number of fields. For faceting (btw, the performance gain is quite significant in this case), it should be further multiplied by the number of facets. Direction tolerances are given as a separate parameter.
-uvwMachineDirTolerance	quantity string	“1e-6rad”	Direction tolerance for the management of the uvw-machine cache (see nUVWMachines for details). The value should be an angular quantity. The default value corresponds roughly to 0.2 arcsec and seems sufficient for all practical applications within the scope of ASKAPsoft.
-gridder	string	None	Name of the gridder, further parameters are given by gridder.something. See Gridders for details.
-rankstoringcf	int	1	In the parallel mode, only this rank will attempt to export convolution functions if this operation is requested (see tablename option in the Gridders) This option is ignored in the serial mode.
-visweights	string	“MFS” if any nterms>1, “” otherwise	If this parameter is set to “MFS” gridders are setup to grid/degrid with the weight required for multi-frequency synthesis. At the moment, this parameter is decoupled from the image setup, which has to be done separately in a consistent way to use MSMFS (nterms should be set to something greater than 1).
-visweights.MFS.reffreq	double	ave freq (see frequency above)	Reference frequency in Hz for MFS processing (see above)
-solver	string	None	Name of the solver, further parameters are given by solver.something. See Solvers for details
-thershold.xxx	various	 	Thresholds for the minor and major cycle (cycle termination criterion), see Solvers for details.
-preconditioner.xxx	various	 	Preconditioners applied to the normal equations before the solver is called, see Solvers for details.
-ncycles	int32	0	Number of major cycles (and iterations over the dataset)
-sensitivityimage	bool	true	If true, an image with theoretical sensitivity will be created in addition to weights image
-sensitivityimage.cutoff	float	0.01	Desired cutoff in the sensitivity image
-freqframe	string	topo	Frequency frame to work in (the frame is converted when the dataset is read). Either lsrk or topo is supported.
-channeltolerance	double	0	Whether to use the floating-point tolerance in comparing frequencies from different datasets, allowing for small differences in the frequency settings. Default is to require the frequencies to match exactly.
-Parameters of images
+| nworkergroups | int | 1 | Number of worker groups. This option can only be used in the parallel mode. If it is greater than 1, the model parameters are distributed (as evenly as possible) between the given number of groups of workers (e.g. if one calculates a Taylor term expansion of the order of 1 for one image, setting this parameter to 3 will allow parallel computation of the Taylor terms for this image). This is on top of the normal parallelism within the group (the %w index spans from 0 to the number of workers per group - 1). Essentially, this option allows to throw several workers on the same problem if the model allows partitioning.Taylor terms, faceting and multiple images in the model are the typical use cases. |
+| nchanpercore | int | 1 | Number of channels allocated to each worker core. |
+| Channels | vector<int> | [] | Channels to be selected from the measurement set. Syntax is [<number>,<start>]. Defaults to all the channels. |
+| Frequencies | vector<double> | [] | Dimensions of the output cube in freuency space Syntax is [<number>,<start>,<width] all in Hz. Defaults to the same as the input MS. |
+| beams | vector<int> | [0] | Beam number to be selected from the measurement set. |
+| nwriters | int | 1 | The number of output cubes to generate in spectral cube mode. |
+| freqframe | string | topo | Generate output cubes in the given frame options are topocentric (topo), barycentric (bary) and kinematic local standard of rest (lsrk). |
+| singleoutputfile | bool | false | Single output cube. Useful in the case of multiple writers. |
+| solverpercore | bool | false | Turn on distributed solver (simager) mode. |
+| datacolumn | string | “DATA” | The name of the data column in the measurement set which will be the source of visibilities.This can be useful to process real telescope data which were passed through casapy at some stage (e.g. to image calibrated data which are stored in the CORRECTED_DATA column). In the measurement set convention, the DATA column which is used by default contains raw uncalibrated data as received directly from the telescope. Calibration tasks in casapy make a copy when calibration is applied creating a new data column. |
+| sphfuncforpsf | bool | false | If true, the default spheroidal function gridder is used to compute PSF regardless of the gridder selected for model degridding and residual gridding. This has a potential to produce better behaving PSF by taking out two major factors of position dependence. Note, this doesn’t make the PSF correct or otherwise,it is just a different approximation. |
+| calibrate | bool | false | If true, calibration of visibilities will be performed before imaging. See Access to calibrator solutions for details on calibration parameters used during this application process. |
+| calibrate.scalenoise | bool | false | If true, the noise estimate will be scaled in accordance with the applied calibrator factor to achieve proper weighting.|
+| calibrate.allowflag | bool | false | If true, corresponding visibilities are flagged if the inversion of Mueller matrix fails. Otherwise, an exception is thrown should the matrix inversion fail. |
+| calibrate.ignorebeam | bool | false | If true, the calibration solution corresponding to beam 0 will be applied to all beams. |
+| gainsfile | string | “” | This is an obsolete parameter, which is still supported for backwards compatibility defining the file with antenna gains (a parset format, keywords look like gain.g11.0, where g11 or g22 in the middle correspond to different polarisations and the trailing number is the zero-based antenna number. The default value (empty string) means no gain correction is performed. The gain file format is the same as produced by Ccalibrator. |
+| restore | bool | false | If true, the image will be restored (by convolving with the given 2D gaussian). This is an additional step to normal imaging, which, by default, ends with just a model image. The restored image is written into a separate image file (with the .restore suffix). The convolution is done with the restore solver (see also Solvers) which reuses the same parameters used to setup the image solver (and therefore ensuring the same preconditioning is done). The only additional parameter of the restore solver is the shape of the gaussian representing clean beam (or flag to determine the shape). It is given by the restore.beam parameter, which must be present if restore is set to True. |
+| residuals | bool | true | If true write out the residual image.|
+| restore.beam | vector<string> | None | Either a single word fit or a quantity string describing the shape of the clean beam (to convolve the model image with). If quantity is given it must have exactly 3 elements, e.g. [30arcsec, 10arcsec, 40deg]. Otherwise an exception is thrown. This parameter is only used if restore is set to True. If restore.beam=fit, the code will fit a 2D gaussian to the PSF image (first encountered if multiple images are solved for) and use the results of this fit. |
+| restore.beam.cutoff | double | 0.05 | Cutoff for the support search prior to beam fitting, as a fraction of the PSF peak. This parameter is only used if restore.beam=fit. The code does fitting on a limited support (to speed things up and to avoid sidelobes influencing the fit). The extent of this support is controlled by this parameter representing the level of the PSF which should be included into support. This value should be above the first sidelobe level for meaningful results. |
+| restore.equalise | bool | false | If true, the final residual is multiplied by the square root of the truncated normalised weight (i.e. additional weight described by Sault et al. (1996), which gives a flat noise). Note, that the source flux densities are likely to have position-dependent errors if this option is used because not all flux is recovered during the clean process. However, the images look aesthetically pleasing with this option. |
+| restore.updateresiduals | bool | true | The residual image written out by the restore solver can be updated using the latest model. This is now the default behviour. Note the majorcycle outputs do not pass through the restore solver so are not updated so therefore correspond to the residuals at the beginning of the last minor cycle. |
+| Images.xxx | various | | A number of parameters given in this form define the images one wants to produce (shapes, positions, etc). The details are given in a separate section (see below). |
+| nUVWMachines | int32 | number of beams | Size of uvw-machines cache. uvw-machines are used to convert uvw from a given phase centre to a common tangent point. To reduce the cost to set the machine up (calculation of the transformation matrix), a number of these machines is cached. The key to the cache is a pair of two directions: the current phase centre and the tangent centre. If the required pair is within the tolerances of that used to setup one of the machines in the cache, this machine is reused. If none of the cache items matches the least accessed one is replaced by the new machine which is set up with the new pair of directions. The code would work faster if this parameter is set to the number of phase centres encountered during imaging. In non-faceting case, the optimal setting would be the number of synthetic beams times the number of fields. For faceting (btw, the performance gain is quite significant in this case), it should be further multiplied by the number of facets. Direction tolerances are given as a separate parameter. |
+| uvwMachineDirTolerance | quantity string | “1e-6rad” | Direction tolerance for the management of the uvw-machine cache (see nUVWMachines for details). The value should be an angular quantity. The default value corresponds roughly to 0.2 arcsec and seems sufficient for all practical applications within the scope of ASKAPsoft. |
+| gridder | string | None | Name of the gridder, further parameters are given by gridder.something. See Gridders for details. |
+| rankstoringcf | int | 1 | In the parallel mode, only this rank will attempt to export convolution functions if this operation is requested (see tablename option in the Gridders) This option is ignored in the serial mode. |
+| visweights | string | “MFS” if any nterms>1, <br> “” otherwise | If this parameter is set to “MFS” gridders are setup to grid/degrid with the weight required for multi-frequency synthesis. At the moment, this parameter is decoupled from the image setup, which has to be done separately in a consistent way to use MSMFS (nterms should be set to something greater than 1). |
+| visweights.MFS.reffreq | double | ave freq (see frequency above) | Reference frequency in Hz for MFS processing (see above). |
+| solver | string | None | Name of the solver, further parameters are given by solver.something. See Solvers for details. |
+| threshold.xxx | various | | Thresholds for the minor and major cycle (cycle termination criterion), see Solvers for details. |
+| preconditioner.xxx | various | | Preconditioners applied to the normal equations before the solver is called, see Solvers for details. |
+| ncycles | int32 | 0 | Number of major cycles (and iterations over the dataset). |
+| sensitivityimage | bool | true | If true, an image with theoretical sensitivity will be created in addition to weights image. |
+| sensitivityimage.cutoff | float | 0.01 | Desired cutoff in the sensitivity image. |
+| freqframe | string | topo | Frequency frame to work in (the frame is converted when the dataset is read). Either lsrk or topo is supported. |
+| channeltolerance | double | 0 | Whether to use the floating-point tolerance in comparing frequencies from different datasets, allowing for small differences in the frequency settings. Default is to require the frequencies to match exactly. |
+
+[Jump to top](#)
+
+#Parameters of images
+
 This section describes parameters used to define images, i.e. what area of the sky one wants to image and how. All parameters given in the following table have Cimager.Images* prefix, e.g. Cimager.Images.reuse = false
 
 Parameter	Type	Default	Description
@@ -211,7 +215,11 @@ ImageName.nfacets	int32	1	Number of facets for the given image. If greater than 
 ImageName.polarisation	vector<string>	[“I”]	Polarisation planes to be produced for the image (should have at least one). Polarisation conversion is done on-the-fly, so the output polarisation frame may differ from that of the dataset. An exception is thrown if there is insufficient information to obtain the requested polarisation (e.g. there are no cross-pols and full stokes cube is requested). Note, ASKAPsoft uses the correct definition of stokes parameters, i.e. I=XX+YY, which is different from casa and miriad (which imply I=(XX+YY)/2).The code parsing the value of this parameter is quite flexible and allows many ways to define stokes axis, e.g. [“XX YY”] or [“XX”,”YY”] or “XX,YY” are all acceptable
 ImageName.nterms	int32	1	Number of Taylor terms for the given image. If greater than one, a given number of Taylor terms is generated for the given image which are named ImageName.taylor.x, where x is the 0-based Taylor order (note, it can be combined with faceting causing the names to be more complex). This name substitution happens behind the scene (as for faceting) and a number of images (representing Taylor terms) is created instead of a single one. This option should be used in conjunction with visweights (see above) to utilize multi-scale multi-frequency algorithm. With visweights=”MFS” the code recognizes different Taylor terms (using _taylor.x_ name suffix) and applies the appropriate order-dependent weight.
 ImageName.facetstep	int32	min(shape(0),shape(1))	Offset in tangent plane pixels between facet centres (assumed the same for both dimensions). The default value is the image size, which means no overlap between facets (no overlap on the shortest axis for rectangular images). Overlap may be required to achieve a reasonable dynamic range with faceting (aliasing from the sources located beyond the facet edge). The alternative way to address the same problem is the padding option of the gridder (see Gridders for details).
-Example
+
+[Jump to top](#)
+
+# Example
+```
 #
 # Input measurement set
 #
@@ -255,3 +263,6 @@ Cimager.restore.beam                            = [30arcsec, 30arcsec, 0deg]
 Cimager.preconditioner.Names                    = [Wiener, GaussianTaper]
 Cimager.preconditioner.Wiener.noisepower        = 100.0
 Cimager.preconditioner.GaussianTaper            = [20arcsec, 20arcsec, 0deg]
+```
+
+[Jump to top](#)
