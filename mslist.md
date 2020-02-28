@@ -29,7 +29,7 @@ mslist does not accept a configuration parameter file, but does accept a number 
 | `--how` | How was it observed? (antennas, frequencies, etc.) See MSSummary function listHow. |
 | `--tables` | List tables in the measurement set. See MSSummary function listTables. |
 | `--data` | Display correlation data. See MSLister documentation. |
-| `--verbose` | Verbose output. |
+| <nobr>`--verbose`</nobr> | Verbose output. |
 
 ### Additional parameters used with the `--data` option (MSLister parameters)
 
