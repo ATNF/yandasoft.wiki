@@ -4,6 +4,7 @@ The csimulator program is used to generate a measurement set from a model sky.
 * [Running the program](#running-the-program)
 * [Configuration parameters](#configuration-parameters)
 * [Parameters of the sources (or fields)](#parameters-of-the-sources-or-fields)
+* [Definition of the array layout](#definition-of-the-array-layout)
 * [Definition of the feed configuration](#definition-of-the-feed-configuration)
 * [Definition of the spectral windows](#definition-of-the-spectral-windows)
 * [Additional parameters of simulation](#additional-parameters-of-simulation)
