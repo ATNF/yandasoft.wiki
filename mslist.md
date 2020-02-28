@@ -23,13 +23,13 @@ mslist does not accept a configuration parameter file, but does accept a number 
 
 | Parameter | Description |
 |-----------|-------------|
-| `-&#x2011;brief` | Brief listing (default, with verbose). Calls MSSummary function listMain. |
-| `-&#x2011;full` | More extensive listing; where, what and how. |
-| `-&#x2011;what` | What what observed? (fields, times, etc.) See MSSummary function listWhat. |
-| `-&#x2011;how` | How was it observed? (antennas, frequencies, etc.) See MSSummary function listHow. |
-| `-&#x2011;tables` | List tables in the measurement set. See MSSummary function listTables. |
-| `-&#x2011;data` | Display correlation data. See MSLister documentation. |
-| `-&#x2011;verbose` | Verbose output. |
+| `--brief` | Brief listing (default, with verbose). Calls MSSummary function listMain. |
+| `--full` | More extensive listing; where, what and how. |
+| `--what` | What what observed? (fields, times, etc.) See MSSummary function listWhat. |
+| `--how` | How was it observed? (antennas, frequencies, etc.) See MSSummary function listHow. |
+| `--tables` | List tables in the measurement set. See MSSummary function listTables. |
+| `--data` | Display correlation data. See MSLister documentation. |
+| `--verbose` | Verbose output. |
 
 ### Additional parameters used with the `--data` option (MSLister parameters)
 
@@ -39,16 +39,16 @@ Note: There appears to be an error with `--uvrange`.
 
 | Parameter | Default | Example | Description |
 |-----------|---------|---------|-------------|
-| `-&#x2011;datacolumn=str` | data | corrected | Choose the data column to display. |
-| `-&#x2011;field=str` | | | Restrict fields. |
-| `-&#x2011;spw=str` | All | ‘0:5~10’ | Restrict spectral windows. |
-| `-&#x2011;antenna=str` | All | ‘3&&4;1’ | Restrict antennas. |
-| `-&#x2011;timerange=str` | All | ‘<2014/09/14/10:48:50.0’ | Restrict the time range. |
-| `-&#x2011;correlation=str` | All | XX | Restrict polarisations. 
-| `-&#x2011;scan=str` | All | 8 | Restrict scans. |
-| `-&#x2011;uvrange=str` | All | ‘0.1~1klambda’ | Restrict uv range. Seems to compare against u only. Use with care! |
-| `-&#x2011;pagerows=int` | 50 | | Set the number of lines to print per page. |
-| `-&#x2011;listfile=str` | stdout | | Set an output file. |
+| `--datacolumn=str` | data | corrected | Choose the data column to display. |
+| `--field=str` | | | Restrict fields. |
+| `--spw=str` | All | ‘0:5~10’ | Restrict spectral windows. |
+| `--antenna=str` | All | ‘3&&4;1’ | Restrict antennas. |
+| `--timerange=str` | All | ‘<2014/09/14/10:48:50.0’ | Restrict the time range. |
+| `--correlation=str` | All | XX | Restrict polarisations. 
+| `--scan=str` | All | 8 | Restrict scans. |
+| `--uvrange=str` | All | ‘0.1~1klambda’ | Restrict uv range. Seems to compare against u only. Use with care! |
+| `--pagerows=int` | 50 | | Set the number of lines to print per page. |
+| `--listfile=str` | stdout | | Set an output file. |
 
 [Jump to top](#)
 
