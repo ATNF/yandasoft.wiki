@@ -9,7 +9,7 @@ The csimulator program is used to generate a measurement set from a model sky.
 * [Definition of the spectral windows](#definition-of-the-spectral-windows)
 * [Additional parameters of simulation](#additional-parameters-of-simulation)
 * [Parameters of simulated observations](#parameters-of-simulated-observations)
-* [Example](#examples)
+* [Example](#example)
 
 # Running the program
 
@@ -147,7 +147,7 @@ This section describes how to setup parameters of the observation to be simulate
 
 [Jump to top](#)
 
-# Examples
+# Example
 ```
 Csimulator.dataset                              =       10uJy_stdtest.ms
 
