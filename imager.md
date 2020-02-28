@@ -1,5 +1,9 @@
 This page provides some details about the imager program. The purpose of this software is to perform imaging in a parallel/distributed environment or on a single computer system. The software leverages MPI, however can be run on a simple laptop or a large supercomputer. It provides all the functionality of the cimager program but permits a more flexible distribution of data and has a smaller aggregated memory footprint.
 
+# Page contents
+* [Running the program](#running-the-program)
+* [Parallel/distributed execution](#parallel/distributed-execution)
+
 # Running the program
 
 It can be run with the following command, where “config.in” is a file containing the configuration parameters described in the next section.
