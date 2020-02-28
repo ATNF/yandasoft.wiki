@@ -18,7 +18,7 @@ Its main functionalities are listed below. Please click the link to read more ab
 
 ## Calibration tools
 * [`cbpcalibrator`: bandpass calibrator.](https://github.com/ATNF/yandasoft/wiki/cbpcalibrator) (empty)
-* [`ccalibrator`: for performing gain calibration.](https://github.com/ATNF/yandasoft/wiki/ccalibrator) (empty)
+* [`ccalibrator`: for performing gain calibration.](https://github.com/ATNF/yandasoft/wiki/ccalibrator)
 * [`ccalapply`: for the application of calibration solutions.](https://github.com/ATNF/yandasoft/wiki/ccalapply) (empty)
 
 ## Imaging tasks
