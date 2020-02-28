@@ -188,7 +188,7 @@ Here is an example of the start of a beam log:
 
 [Jump to top](#)
 
-#Parameters of images
+# Parameters of images
 
 This section describes parameters used to define images, i.e. what area of the sky one wants to image and how. All parameters given in the following table have Cimager.Images* prefix, e.g. Cimager.Images.reuse = false
 
