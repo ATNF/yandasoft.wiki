@@ -7,7 +7,7 @@ This page provides instruction for using the linmos program. The purpose of this
 * [Configuration parameters](#configuration-parameters)
 * [Definition of beam centres](#definition-of-beam-centres)
 * [Alternate primary beam models](#alternate-primary-beam-models)
-* [Primary beam correction to the Taylor terms](#primary-beam-corrections-to-the-taylor-terms)
+* [Primary beam corrections to the Taylor terms](#primary-beam-corrections-to-the-taylor-terms)
 * [Examples](#examples)
 
 # Running the program
