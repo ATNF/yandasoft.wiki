@@ -1,8 +1,14 @@
 This page provides instruction for using the linmos program. The purpose of this software is to perform a linear mosaic of a set of images.
 
 # Contents
+
 * [Running the program](#running-the-program)
-*
+* [Parallel linmos (linmos-mpi)](#parallel-linmos-linmos-mpi)
+* [Configuration parameters](#configuration-parameters)
+* [Definition of beam centres](#definition-of-beam-centres)
+* [Alternate primary beam models](#alternate-primary-beam-models)
+* [Primary beam correction to the Taylor terms](#primary-beam-corrections-to-the-taylor-terms)
+* [Examples](#examples)
 
 # Running the program
 
