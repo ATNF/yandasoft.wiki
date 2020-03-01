@@ -74,44 +74,60 @@ Note These parameters, specified in the external file, do not require the `linmo
 
 # Alternate Primary Beam Models
 
-It is possible to select the model that is used for the weighting. This is selected in the linmos parset by the key “primarybeam”
+It is possible to select the model that is used for the weighting. This is selected in the linmos parset by the key `primarybeam`.
 
-Parameter	Type	Default	Description
-primarybeam	string	“GaussianPB”	Optional parameter that allows the user to select which primary beam will be used in weighting. The parameters of which can also be altered if required. Also supported are MWA primary beams, via primarybeam = MWA_PB.
-Gaussian Primary Beam Options
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| primarybeam | string | “GaussianPB” | Optional parameter that allows the user to select which primary beam will be used in weighting. The parameters of which can also be altered if required. Also supported are MWA primary beams, via `primarybeam = MWA_PB`. |
 
-You can choose the aperture size and scaling parameters both of the FWHM of the beam and a scaling of the exponent. In the parfile these are sub parameters of the Primary beam type. (e.g linmos.primarybeam.GaussianPB.aperture)
+## Gaussian Primary Beam Options
+
+You can choose the aperture size and scaling parameters both of the FWHM of the beam and a scaling of the exponent. In the parfile these are sub parameters of the Primary beam type. (e.g `linmos.primarybeam.GaussianPB.aperture`)
 
 The default Gaussian Primary beam is now 2 dimensional. But unless the user specifies x and w widths they just get the symmetric beam as defined by the aperture.
 
-Parameter	Type	Default	Description
-aperture	double	12	Aperture size in metres.
-fwhmscaling	double	1.09	Scaling of the full width half max of the Gaussian
-expscaling	double	4 log(2)	Scaling of the primary beam exponent
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| aperture | double | 12 | Aperture size in metres. |
+| fwhmscaling | double | 1.09 | Scaling of the full width half max of the Gaussian. |
+| expscaling | double | 4 log(2) | Scaling of the primary beam exponent. |
+
 The 2 dimensional beam is governed by the following parameters.
 
-2D-Parameters	Type	Default	Description
-(x/y)width	double	0.0	Angular width in rad. of the x (N-S) and y (E-W) Gaussian
-(x/y)off	double	0.0	Angular offset from nominal beamcentre in rad., E, N are +ve
-alpha	double	0.0	PA in rad. measured from North in an +ve RA direction
-MWA Primary Beam Options
+| 2D-Parameters | Type | Default | Description |
+|---------------|------|---------|-------------|
+| (x/y)width | double | 0.0 | Angular width in rad. of the x (N-S) and y (E-W) Gaussian. |
+| (x/y)off | double | 0.0 | Angular offset from nominal beamcentre in rad., E, N are +ve. |
+| alpha | double | 0.0 | PA in rad. measured from North in an +ve RA direction. |
 
-Parameter	Type	Default	Description
-latitude	double	-26.703319 deg	Array latitude in radians
-longitude	double	116.67081 deg	Array longitude in radians
-dipole.separation	double	1.10 metres	Dipole separation
-dipole.height	double	0.30 metres	dipole hheight
-Primary Beam Corrections to the Taylor terms
+## MWA Primary Beam Options
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| latitude | double | -26.703319 deg | Array latitude in radians. |
+| longitude | double | 116.67081 deg | Array longitude in radians. |
+| dipole.separation | double | 1.10 metres | Dipole separation. |
+| dipole.height | double | 0.30 metres | dipole height. |
+
+[Jump to top](#)
+
+# Primary Beam Corrections to the Taylor terms
+
 The primary beam is a function of frequency. Therefore the apparent spectral index of a point source away from beam centre will contain a contribution from the frequency dependence of the primary beam. It is possible to estimate this contribution and remove it by scaling the Taylor term images appropriately.
 
-Note This is an analytic correction assuming a symmetric Gaussian beam
-Parameter	Type	Default	Description
-removebeam	bool	false	Remove beam from the Taylor term images
-Examples
-Example 1:
+Note This is an analytic correction assuming a symmetric Gaussian beam.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| removebeam | bool | false | Remove beam from the Taylor term images. |
+
+[Jump to top](#)
+
+# Examples
+## Example 1:
 
 Example linmos parset to combine individual feed images from a 36-feed simulation. Weights images are used to weight the pixels.
-
+```
 linmos.weighttype = FromWeightImages
 
 linmos.names      = [image_feed00..35_offset.i.dirty.restored]
@@ -119,10 +135,12 @@ linmos.weights    = [weights_feed00..35_offset.i.dirty]
 
 linmos.outname    = image_mosaic.i.dirty.restored
 linmos.outweight  = weights_mosaic.i.dirty
-Example 2:
+```
+
+## Example 2:
 
 Example linmos parset to combine the four inner-most feed images from a 36-feed observation. Gaussian primary-beam models are used to weight the pixels. The primary-beam offsets are provided in an external file.
-
+```
 linmos.weighttype       = FromPrimaryBeamModel
 
 linmos.names            = [image_feed14..15.i.dirty.restored, image_feed20..21.i.dirty.restored]
@@ -137,8 +155,10 @@ linmos.feeds.offsetsfile = linmos_beam_offsets.in
 
 # Specify which feeds from the "offsetsfile" (specified above) are to be used
 linmos.feeds.names       = [PAF36.feed14..15, PAF36.feed20..21]
-Below is the linmos_beam_offsets.in file refered to in the above parameter set:
+```
 
+Below is the `linmos_beam_offsets.in` file refered to in the above parameter set:
+```
 feeds.spacing            = 1deg
 <snip>
 feeds.PAF36.feed14       = [-0.5, -0.5]
@@ -147,10 +167,12 @@ feeds.PAF36.feed15       = [-0.5,  0.5]
 feeds.PAF36.feed20       = [0.5, -0.5]
 feeds.PAF36.feed21       = [0.5,  0.5]
 <snip>
-Example 3:
+```
+
+## Example 3:
 
 Example linmos parset to combine the four inner-most feed images from a 36-feed simulation. The primary-beam offsets directly in the parameter set.
-
+```
 linmos.weighttype       = FromPrimaryBeamModel
 
 linmos.names            = [image_feed14..15.i.dirty.restored, image_feed20..21.i.dirty.restored]
@@ -165,10 +187,12 @@ linmos.feeds.image_feed14.i.dirty.restored = [-0.5, -0.5]
 linmos.feeds.image_feed15.i.dirty.restored = [-0.5,  0.5]
 linmos.feeds.image_feed20.i.dirty.restored = [0.5, -0.5]
 linmos.feeds.image_feed21.i.dirty.restored = [0.5,  0.5]
-Example 4:
+```
 
-Example linmos parset to combine individual feed images from a 36-feed simulation for each of three separate taylor terms 0, 1 and 2. The location of taylor.* in all inputs and outputs is given explicitly.
+## Example 4:
 
+Example linmos parset to combine individual feed images from a 36-feed simulation for each of three separate taylor terms 0, 1 and 2. The location of `taylor.*` in all inputs and outputs is given explicitly.
+```
 linmos.weighttype = FromWeightImages
 
 linmos.names      = [image_feed00..35_offset.i.dirty.taylor.0.restored]
@@ -178,12 +202,17 @@ linmos.outname    = image_mosaic.i.dirty.taylor.0.restored
 linmos.outweight  = weights_mosaic.i.dirty.taylor.0
 
 linmos.nterms = 3
-Example 5:
+```
 
-Example linmos parset to combine individual feed images from a 36-feed simulation. A mosaics is made for each set of 36 images that has one image for each tag (param `names`) but filenames that are otherwise the same. Only the “image” and “residual” prefixes are currently supported. For example, if the outputs produced for Data Challenge 1A were produced for each feed and stored in a single directory, the following mosaics would be made: image_linmos.i.clean.taylor.0, image_linmos.i.clean.taylor.0.restored, image_linmos.i.clean.taylor.1, image_linmos.i.clean.taylor.1.restored, image_linmos.i.dirty.restored, residual_linmos.i.clean.taylor.0 and residual_linmos.i.clean.taylor.1. Associated weights and sensitivity images would also be made, however in situations where multiple mosaics have the same weights or sensitivites (e.g. image_linmos.i.clean.taylor.0, image_linmos.i.clean.taylor.0.restored and residual_linmos.i.clean.taylor.0), only one would be made.
+## Example 5:
 
-Furthermore, since the DC1A does not seem to produce weights.*.taylor.2 and we have specified weighttype FromWeightImages, mosaic image_linmos.clean.taylor.2 would not be made. It would be produced if weighttype were FromPrimaryBeamModel.
+Example linmos parset to combine individual feed images from a 36-feed simulation. A mosaics is made for each set of 36 images that has one image for each tag (param `names`) but filenames that are otherwise the same. Only the `image` and `residual` prefixes are currently supported. For example, if the outputs produced for Data Challenge 1A were produced for each feed and stored in a single directory, the following mosaics would be made: `image_linmos.i.clean.taylor.0`, `image_linmos.i.clean.taylor.0.restored`, `image_linmos.i.clean.taylor.1`, `image_linmos.i.clean.taylor.1.restored`, `image_linmos.i.dirty.restored`, `residual_linmos.i.clean.taylor.0` and `residual_linmos.i.clean.taylor.1`. Associated weights and sensitivity images would also be made, however in situations where multiple mosaics have the same weights or sensitivites (e.g. `image_linmos.i.clean.taylor.0`, `image_linmos.i.clean.taylor.0.restored` and `residual_linmos.i.clean.taylor.0`), only one would be made.
 
+Furthermore, since the DC1A does not seem to produce `weights.*.taylor.2` and we have specified weighttype `FromWeightImages`, mosaic `image_linmos.clean.taylor.2` would not be made. It would be produced if weighttype were `FromPrimaryBeamModel`.
+```
 linmos.weighttype  = FromWeightImages
 linmos.findmosaics = true
 linmos.names       = [feed00..35_offset]
+```
+
+[Jump to top](#)
