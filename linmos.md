@@ -32,18 +32,18 @@ Note During the BETA campaign there is no default option for weighttype. This op
 | cutoff | float | 0.01 | Desired cutoff of the gain function used to form weights, relative to the maximum gain. |
 | psfref | uint | 0 | Which of the input images to extract restoring-beam information from. The default behaviour is to use the first image specified (indices start at 0). |
 | nterms | uint | -1 | Process multiple taylor-term images. The string `taylor.0` must be present in both input and output image names (including weights images), and it will be incremented from 0 to nterms-1. Ignored if `findmosaics=true`. |
-| findmosaics | bool | false | Instead of specifying specific input and output files to mosaic, search the current directory for suitable mosaics. Parameter names is used to specify a vector of tags, and all groups of images that have names that are equal apart from these tags are mosaicked together. Groups must have one image per tag. Currently only groups with prefixes of `image` and `residual` are allowed, with prefixes `weights` and `sensitivity` special cases that are searched for once groups are identified. Parameters `weights`, `outname`, `outweight` and `nterms` are ignored if `findmosaic=true`. |
+| findmosaics | bool | false | Instead of specifying specific input and output files to mosaic, search the current directory for suitable mosaics. Parameter `names` is used to specify a vector of tags, and all groups of images that have names that are equal apart from these tags are mosaicked together. Groups must have one image per tag. Currently only groups with prefixes of `image` and `residual` are allowed, with prefixes `weights` and `sensitivity` special cases that are searched for once groups are identified. Parameters `weights`, `outname`, `outweight` and `nterms` are ignored if `findmosaic=true`. |
 
 If input images need to be regridded, the following ImageRegrid options are available:
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| regrid.method | string | linear | ImageRegrid interpolation method: nearest, linear, cubic or lanczos. |
+| regrid.method | string | linear | ImageRegrid interpolation method: `nearest`, `linear`, `cubic` or `lanczos`. |
 | regrid.decimate | uint | 3 | ImageRegrid decimation factor. In the range 3-10 is likely to provide the best performance/accuracy tradeoff. |
 | regrid.replicate | bool | false | ImageRegrid replicate option. |
 | regrid.force | bool | false | ImageRegrid force option. |
 
-[Jump to top)(#)
+[Jump to top](#)
 
 # Definition of beam centres
 
@@ -58,17 +58,22 @@ The feeds parameters can be given either in the main linmos parset or a separate
 | feeds.spacing | string | none | Optional parameter (required when specifying beam offsets in the main linmos parset). Beam/feed spacing when giving offsets in the main linmos parset. If `feeds.offsetsfile` is given, this parameter will be ignored. |
 | feeds.names[i] (one per input image) | vector\<string\> | none | Optional parameter (required when specifying beam offsets in the main linmos parset). Two-element vector containing the beam offset relative to the feeds.centre parameter. Offsets correspond to hour angle and declination. `names[i]` should match the names of the input images, given in `linmos.names` (see above). If `feeds.offsetsfile` is given, these parameters will be ignored. |
 | feeds.offsetsfile | string | none | Optional parameter. Name of the optional beam/feed offsets parset. If present, any offsets specified in the main linmos parset will be ignored. |
-| feeds.names | vector\<string\> | none | Optional parameter (required either here or below when specifying a beam offsets parset). The beam offsets parset should have one line per input image, with parameter keys (minus the `feeds.` prefix) specified by this parameter. If the offsets parset also contains a names parameter, the main linmos entry will hold, to allow a subset of beams from a general to be chosen. |
+| feeds.names | vector\<string\> | none | Optional parameter (required either here or below when specifying a beam offsets parset). The beam offsets parset should have one line per input image, with parameter keys (minus the `feeds.` prefix) specified by this parameter. If the offsets parset also contains a `names` parameter, the main linmos entry will hold, to allow a subset of beams from a general to be chosen. |
 
 If feed offsets are provided via an additional parset (i.e. not that one passed directly to the linmos program), the file shall have the following format:
 
-Note These parameters, specified in the external file, do not require the “limos.” prefix.
+Note These parameters, specified in the external file, do not require the `linmos.` prefix.
 
-Parameter	Type	Default	Description
-feeds.names	vector<string>	null	Optional parameter (required either here or above when specifying a beam offsets parset). The beam offsets parset should have one line per input image, with parameter keys (minus the feeds. prefix) specified by this parameter. If the offsets parset also contains a names parameter, the main linmos entry will hold, to allow a subset of beams from a general to be chosen.
-feeds.spacing	string	none	Beam/feed spacing. When using this extra offsets parset, the spacing needs to be specified in this parset.
-feeds.beamnames[i] (one per input image)	vector<string>	none	Two-element vector containing the beam offset relative to the feeds.centre parameter. Offsets correspond to hour angle and declination. beamnames[i] should match the names given in feeds.names* (see above).
-Alternate Primary Beam Models
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| feeds.names | vector\<string\> | null | Optional parameter (required either here or above when specifying a beam offsets parset). The beam offsets parset should have one line per input image, with parameter keys (minus the `feeds.` prefix) specified by this parameter. If the offsets parset also contains a `names` parameter, the main linmos entry will hold, to allow a subset of beams from a general to be chosen. |
+| feeds.spacing | string | none | Beam/feed spacing. When using this extra offsets parset, the spacing needs to be specified in this parset. |
+| feeds.beamnames[i] (one per input image) | vector\<string\> | none | Two-element vector containing the beam offset relative to the feeds.centre parameter. Offsets correspond to hour angle and declination. `beamnames[i]` should match the names given in `feeds.names*` (see above). |
+
+[Jump to top](#)
+
+# Alternate Primary Beam Models
+
 It is possible to select the model that is used for the weighting. This is selected in the linmos parset by the key “primarybeam”
 
 Parameter	Type	Default	Description
@@ -175,7 +180,7 @@ linmos.outweight  = weights_mosaic.i.dirty.taylor.0
 linmos.nterms = 3
 Example 5:
 
-Example linmos parset to combine individual feed images from a 36-feed simulation. A mosaics is made for each set of 36 images that has one image for each tag (param “names”) but filenames that are otherwise the same. Only the “image” and “residual” prefixes are currently supported. For example, if the outputs produced for Data Challenge 1A were produced for each feed and stored in a single directory, the following mosaics would be made: image_linmos.i.clean.taylor.0, image_linmos.i.clean.taylor.0.restored, image_linmos.i.clean.taylor.1, image_linmos.i.clean.taylor.1.restored, image_linmos.i.dirty.restored, residual_linmos.i.clean.taylor.0 and residual_linmos.i.clean.taylor.1. Associated weights and sensitivity images would also be made, however in situations where multiple mosaics have the same weights or sensitivites (e.g. image_linmos.i.clean.taylor.0, image_linmos.i.clean.taylor.0.restored and residual_linmos.i.clean.taylor.0), only one would be made.
+Example linmos parset to combine individual feed images from a 36-feed simulation. A mosaics is made for each set of 36 images that has one image for each tag (param `names`) but filenames that are otherwise the same. Only the “image” and “residual” prefixes are currently supported. For example, if the outputs produced for Data Challenge 1A were produced for each feed and stored in a single directory, the following mosaics would be made: image_linmos.i.clean.taylor.0, image_linmos.i.clean.taylor.0.restored, image_linmos.i.clean.taylor.1, image_linmos.i.clean.taylor.1.restored, image_linmos.i.dirty.restored, residual_linmos.i.clean.taylor.0 and residual_linmos.i.clean.taylor.1. Associated weights and sensitivity images would also be made, however in situations where multiple mosaics have the same weights or sensitivites (e.g. image_linmos.i.clean.taylor.0, image_linmos.i.clean.taylor.0.restored and residual_linmos.i.clean.taylor.0), only one would be made.
 
 Furthermore, since the DC1A does not seem to produce weights.*.taylor.2 and we have specified weighttype FromWeightImages, mosaic image_linmos.clean.taylor.2 would not be made. It would be produced if weighttype were FromPrimaryBeamModel.
 
