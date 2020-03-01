@@ -27,8 +27,7 @@ Note During the BETA campaign there is no default option for weighttype. This op
 | weights | vector\<string\> | null | Optional parameter (required if using weight images). Names of input images containing pixel weights. There must be one weight image for each image, and the size must match. Ignored if `weighttype=FromPrimaryBeamModel` or if `findmosaics=true`.
 | outname | string | none | Name of the output image. Ignored if `findmosaics=true`. |
 | outweight | string | none | Name of output image containing pixel weights. Ignored if `findmosaics=true`. |
-| weighttype | string | none | 
-How to determine the pixel weights. Options: * `FromWeightImages`: from weight images. Parameter weights must be present and there must be a one-to-one correspondence with the input images.
+| weighttype | string | none | How to determine the pixel weights. Options: <br> * `FromWeightImages`: from weight images. Parameter weights must be present and there must be a one-to-one correspondence with the input images.
 * `FromPrimaryBeamModel`: using a Gaussian primary-beam model. If beam centres are not specified (see below), the reference pixel of each input image is used.
 * `Combined`: ** linmos-mpi only ** uses both the weight images and the PB model to form the pixel weight |
 | weightstate | string | Corrected | 
