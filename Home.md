@@ -24,7 +24,7 @@ Its main functionalities are listed below. Please click the link to read more ab
 ## Imaging tasks
 * [`cimager`: Original ASKAP imager.](https://github.com/ATNF/yandasoft/wiki/cimager)
 * [`imager`: New imager - permits more parallelisation options.](https://github.com/ATNF/yandasoft/wiki/imager)
-* [`linmos`: Linear mosaicking of images.](https://github.com/ATNF/yandasoft/wiki/linmos) (empty)
+* [`linmos`: Linear mosaicking of images.](https://github.com/ATNF/yandasoft/wiki/linmos)
 
 ## Pipeline and Analysis tasks
 * [`mssplit`: Manipulate measurement sets.](https://github.com/ATNF/yandasoft/wiki/mssplit)
