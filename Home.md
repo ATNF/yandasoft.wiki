@@ -38,7 +38,11 @@ TODO: Add license info here
 TODO: Add disclaimer here
 
 # How to get Yandasoft?
-If you just want to use Yandasoft, the simplest and quickest way is to avoid the building process altogether and use container technology, either [Docker](https://www.docker.com/) or [Singularity](https://sylabs.io/docs/). Detailed info can be found on the page ["How to install using container"](https://github.com/ATNF/yandasoft/wiki/How-to-install-using-container). You can also build the source code, but expect a lot of bumps along the road.
+There are 2 ways to get Yandasoft:
+1. Use Docker container
+2. Build from source
+
+If you just want to use Yandasoft, the simplest and quickest way is to avoid the building process altogether and use container technology, either [Docker](https://www.docker.com/) or [Singularity](https://sylabs.io/docs/). Detailed info can be found on the page ["How to install using container"](https://github.com/ATNF/yandasoft/wiki/How-to-install-using-container). You can also build the source code, but expect a lot of bumps along the road. Detailed info will be available later.
 
 # About us
 [ASKAP (Australian Square Kilometre Array Pathfinder)](https://www.csiro.au/en/Research/Facilities/ATNF/ASKAP) is one of the telescopes managed by [ATNF (Australia Telescope National Facility)](https://www.csiro.au/en/Research/Facilities/ATNF/About-ATNF), which is part of [CSIRO (The Commonwealth Scientific and Industrial Research Organisation)](https://www.csiro.au/), an Australian federal government agency responsible for scientific research.
