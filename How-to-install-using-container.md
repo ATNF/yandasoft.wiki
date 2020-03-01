@@ -1,3 +1,10 @@
+# Page Contents
+
+* [Introduction](#introduction)
+* [Docker](#docker)
+* [Singularity](#singularity)
+* [About MPI](#about-mpi)
+
 # Introduction
 
 Container is a software packaging method that allows the software to run on various OS. Yandasoft comes both as source code in this GitHub project, and as pre-built packages that can be downloaded from [our account in DockerHub](https://hub.docker.com/u/csirocass). The packaging technology that we use is Docker. The package is called an **image**. A **container** is an instance built from the image. The container has Yandasoft inside it, complete with all dependencies that it requires to run. Installing the software this way is far simpler than building it from source code, so this is the method that we recommend.
@@ -131,6 +138,8 @@ where the options have the same meaning as in the "docker run" command that we u
 ```
 Note that the directory that was mounted at the beginning (by "docker run" command) is still mounted, so there is no need to repeat the mounting process.
 
+[Jump to top](#)
+
 # Singularity
 
 The steps in this section have been tested on these HPC:
@@ -218,6 +227,8 @@ module load openmpi/4.0.2
 mpirun -n 5 singularity exec yandasoft-mpich_release.sif cimager -c dirty.in
 ```
 
+[Jump to top](#)
+
 # About MPI
 
 ## Two major MPI implementations
@@ -238,3 +249,5 @@ srun: pmi2
 Note that "none" is the default.
 
 In Pearcey, "mpirun" already takes care of this.
+
+[Jump to top](#)
