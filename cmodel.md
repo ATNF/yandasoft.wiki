@@ -3,7 +3,10 @@ The cmodel (Model Image Generator) pipeline task is responsible for extracting a
 # Page Contents
 
 * [Running the program](#running-the-program)
-*
+* [Parallel/distributed execution](#paralleldistributed-execution)
+* [Configuration parameters](#configuration-parameters)
+* [Configuration examples](#configuration-examples)
+
 
 # Running the program
 
@@ -85,7 +88,7 @@ Note: Neither spectral index or curvature require units.
 
 [Jump to top](#)
 
-# Configuration Example
+# Configuration Examples
 ## Example 1
 
 This first example demonstrates configuration using the Sky Model Data Service as the global sky model source.
