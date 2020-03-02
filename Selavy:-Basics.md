@@ -88,28 +88,40 @@ The primary innovation in the ASKAPsoft implementation has been to allow distrib
 
 Processing is performed under a master-worker framework, where a single master process coordinates the processing, and each worker handles a single subimage. Each of these subimages is searched independently, then the worker sends the list of detected sources to the master process. Once the master has accumulated the full set of detected sources, objects near the overlap regions are merged (if necessary) and have their parameters recalculated. The results are then written out.
 
-Distributed processing parameters
-Parameter	Type	Default	Description
-nsubx	int	1	The number of subdivisions in the x-direction when making the subimages.
-nsuby	int	1	The number of subdivisions in the y-direction when making the subimages.
-nsubz	int	1	The number of subdivisions in the z-direction when making the subimages.
-overlapx	int	0	The number of pixels of overlap between neighbouring subimages in the x-direction
-overlapy	int	0	The number of pixels of overlap between neighbouring subimages in the y-direction
-overlapz	int	0	The number of pixels of overlap between neighbouring subimages in the z-direction
-subimageAnnotationFile	string	selavy-SubimageLocations.ann	The filename of a Karma annotation file that is created to show the boundaries of the subimages (see description below). If empty, no such file is created.
-Output files
-Standard Duchamp output
-Selavy builds on the Duchamp library, and provides the ability to write standard Duchamp output files. Whether these are written is governed by the writeDuchampFiles parameter, which defaults to true. Standard Duchamp provides for flexibility in naming the output files it generates. They are summarised here, listed by the parameter name with the default value in square brackets.:
+[Jump to top](#)
 
-resultsFile [selavy-results.txt] - the list of detected sources and their parameters. Also includes (if flagSeparateHeader=false, the default case) a summary of the input parameters.
-headerFile [selavy-results.hdr] - if flagSeparateHeader=true, this contains just the input parameter summary from the results file.
-karmaFile [selavy-results.ann] - a Karma annotation file, showing the location of detected sources. This is produced when flagKarma=true.
-ds9File [selavy-results.reg] - a DS9 region file, showing the location of detected sources. This is produced when flagDS9=true.
-casaFile [selavy-results.crf] - a CASA region file, showing the location of detected sources. This is produced when flagCASA=true.
-logFile [selavy-Logfile.txt / selavy-Logfile-Master.txt / selavy-Logfile-?.txt] - the logfiles, showing lists of intermediate detections (before the final merging), as well as pixel-level details on the final detection list. The first default listed is the default when running serial processing. The other two come from the distributed-processing case. In this case, the parameter’s value has either ‘-Master’ or ‘-?’ (where ? is replaced by the worker number, starting at 0) inserted before the suffix, or at the end if there is no suffix in the name provided. Only the master file (or the sole logfile in the serial case) has the pixel-level details of the final detections. These files will not be produced unless you set flagLog=true.
-votFile [selavy-results.xml] - a VOTable of the final list of detections. This is produced when flagVOT=true (the default, unlike standard Duchamp).
-binaryCatalogue [selavy-catalogue.dpc] - a binary format catalogue of detected sources that can be re-used by Selavy or Duchamp.
-ASKAP-specific output
+## Distributed processing parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| nsubx | int | 1 | The number of subdivisions in the x-direction when making the subimages. |
+| nsuby | int | 1 | The number of subdivisions in the y-direction when making the subimages. |
+| nsubz | int | 1 | The number of subdivisions in the z-direction when making the subimages. |
+| overlapx | int | 0 | The number of pixels of overlap between neighbouring subimages in the x-direction. |
+| overlapy | int | 0 | The number of pixels of overlap between neighbouring subimages in the y-direction. |
+| overlapz | int | 0 | The number of pixels of overlap between neighbouring subimages in the z-direction. |
+| subimageAnnotationFile | string | selavy-SubimageLocations.ann | The filename of a Karma annotation file that is created to show the boundaries of the subimages (see description below). If empty, no such file is created. |
+
+[Jump to top](#)
+
+# Output files
+## Standard Duchamp output
+
+Selavy builds on the Duchamp library, and provides the ability to write standard Duchamp output files. Whether these are written is governed by the `writeDuchampFiles` parameter, which defaults to `true`. Standard Duchamp provides for flexibility in naming the output files it generates. They are summarised here, listed by the parameter name with the default value in square brackets.
+
+* `resultsFile` [selavy-results.txt] - the list of detected sources and their parameters. Also includes (if `flagSeparateHeader=false`, the default case) a summary of the input parameters.
+* `headerFile` [selavy-results.hdr] - if `flagSeparateHeader=true`, this contains just the input parameter summary from the results file.
+* `karmaFile` [selavy-results.ann] - a Karma annotation file, showing the location of detected sources. This is produced when `flagKarma=true`.
+* `ds9File` [selavy-results.reg] - a DS9 region file, showing the location of detected sources. This is produced when `flagDS9=true`.
+* `casaFile` [selavy-results.crf] - a CASA region file, showing the location of detected sources. This is produced when `flagCASA=true`.
+* `logFile` [selavy-Logfile.txt / selavy-Logfile-Master.txt / selavy-Logfile-?.txt] - the logfiles, showing lists of intermediate detections (before the final merging), as well as pixel-level details on the final detection list. The first default listed is the default when running serial processing. The other two come from the distributed-processing case. In this case, the parameter’s value has either ‘-Master’ or ‘-?’ (where ? is replaced by the worker number, starting at 0) inserted before the suffix, or at the end if there is no suffix in the name provided. Only the master file (or the sole logfile in the serial case) has the pixel-level details of the final detections. These files will not be produced unless you set `flagLog=true`.
+* `votFile` [selavy-results.xml] - a VOTable of the final list of detections. This is produced when `flagVOT=true` (the default, unlike standard Duchamp).
+* `binaryCatalogue` [selavy-catalogue.dpc] - a binary format catalogue of detected sources that can be re-used by Selavy or Duchamp.
+
+[Jump to top](#)
+
+## ASKAP-specific output
+
 The following files are produced as a result of the new features implemented in the ASKAP source finder:
 
 subimageAnnotationFile [selavy-SubimageLocations.ann] - a Karma annotation file showing the locations of the subimages used (see “Distributed Processing” section above). Lines are drawn showing the outer borders of each worker’s subimage, and each subimage is labelled with the worker number (starting at 1).
