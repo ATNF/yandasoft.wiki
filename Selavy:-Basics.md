@@ -21,42 +21,44 @@ One of the aims of Selavy is to provide distributed processing support, and deta
 
 The input image can be a FITS format image or a CASA image (as is produced by the ASKAPsoft imaging pipeline). The code to read CASA images is new: it extracts the flux, WCS and metadata information and stores them in the classes used by the Duchamp code. While the Duchamp software is able to read FITS images, this has issues with very large cubes depending on the memory of the system being used - sometimes even the getMetadata() function would break (e.g. when subsections were being requested) when the number of pixels in the subsection was more than memory could hold. For this reason, the CASA code is default, unless the useCASAforFITS parameter is set to false.
 
-General parameters
-The following table lists the basic parameters governing the searching. All parameters listed here should have a Selavy. prefix (ie. Selavy.image).
+## General parameters
+
+The following table lists the basic parameters governing the searching. All parameters listed here should have a `Selavy`. prefix (ie. `Selavy.image`).
 
 All parameters from Duchamp can be provided in an input parameter set, although some are not implemented in Selavy. A list of these and brief explanations can be found on the Duchamp Exclusions page.
 
-Parameter	Type	Default	Description
-image	string	none	The input image - can also use imageFile for consistency with Duchamp parameters
-useCASAforFITS	bool	true	Whether to use the casacore functionality for FITS images (if false, the native Duchamp code is used - see discussion above)
-searchType	string	spatial	How the searches are done: in 2D channel maps (“spatial”) or in 1D spectra (“spectral”)
-snrCut	float	4.0	Threshold value, in multiples of the rms above the mean noise level
-threshold	float	no default	Threshold value in units of the image (if not given, the signal-to-noise threshold given by snrCut will be used instead.)
-flagGrowth	bool	false	Whether to grow detections to a lower threshold
-growthCut	float	3.0	Signal-to-noise ratio to grow detections down to
-growthThreshold	float	0.0	Threshold value to grow detections down to (takes precedence over growthCut)
-flagNegative	bool	false	Whether to invert the cube and search for negative features
-flagRobustStats	bool	true	Whether to use robust statistics when evaluating image noise statistics.
-minPix	int	2	Minimum number of pixels allowed in a detection
-minChannels	int	3	Minimum number of channels allowed in a detection
-minVoxels	int	minPix + minChannels + 1	Minimum number of voxels allowed in a detection. Will be at least minPix + minChannels + 1, but can be higher.
-maxPix	int	-1	Maximum number of pixels allowed in a detection. No check is made if value is negative.
-maxChannels	int	-1	Maximum number of channels allowed in a detection . No check is made if value is negative.
-maxVoxels	int	-1	Maximum number of voxels allowed in a detection. No check is made if value is negative.
-flagAdjacent	bool	true	When merging sources, whether sources need to be adjacent to be merged
-threshSpatial	float	3.0	When flagAdjacent=false, this is the spatial threshold (in pixels) within which objects are combined
-threshVelocity	float	7.0	When flagAdjacent=false, this is the frequency threshold (in channels) within which objects are combined
-flagRejectBeforeMerge	bool	false	A flag indicating whether to reject sources that fail to meet the minimum size criteria before the merging stage. Default behaviour is to do the rejection last.
-flagTwoStageMerging	bool	true	A flag indicating whether to do an initial merge of newly-detected sources into the source list as they are found. If false, new sources are simply added to the end of the list for later merging.
-flagSubsection	bool	false	Whether to look at just a subsection of the given image
-subsection	string	full image	A subsection string, e.g. [1001:2000, 50:1572, *, *] - only these pixels will be examined
-flagStatSec	bool	false	Whether to use a subsection of the image to calculate the image statistics
-statsec	string	full image	A subsection string indicating the pixel region to be used to calculate statistics (mean, rms,...)
-flaggedChannels	string	no default	A comma-separated list of channels and channel ranges (for instance, 1,2,5-9,13) that should be ignored for the purposes of detecting objects. Replaces the old (for Duchamp versions <1.5) flagMW/minMW/maxMW parameters.
-beamArea	float	10.0	The area of the beam in pixels. This parameter is only used when the image does not provide beam information. When this is used, a circular beam is assumed.
-beamFWHM	float	-1.0	The FWHM of the beam in pixels. This parameter is only used when the image does not provide beam information. When this is used, a circular beam is assumed. This value takes precedence over beamArea but is ignored if negative (the default).
-spectralUnits	string	no default	The units desired for the spectral axis. If no value is given, the units in the image header are used.
-spectralType	string	no default	An alternative WCS type that the spectral axis is to be expressed in. If no value is given, the type held by the image header is used. The specification should conform to the standards described in Greisen et al (2006), although it is possible to provide just the first four letters (the ‘S-type’, e.g. ‘VELO’).
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| image | string | none | The input image - can also use imageFile for consistency with Duchamp parameters. |
+| useCASAforFITS | bool | true | Whether to use the casacore functionality for FITS images (if false, the native Duchamp code is used - see discussion above). |
+| searchType | string | spatial | How the searches are done: in 2D channel maps (“spatial”) or in 1D spectra (“spectral”). |
+| snrCut | float | 4.0 | Threshold value, in multiples of the rms above the mean noise level. |
+| threshold | float | no default | Threshold value in units of the image (if not given, the signal-to-noise threshold given by `snrCut` will be used instead). |
+| flagGrowth | bool | false | Whether to grow detections to a lower threshold. |
+| growthCut | float | 3.0 | Signal-to-noise ratio to grow detections down to. |
+| growthThreshold | float | 0.0 | Threshold value to grow detections down to (takes precedence over growthCut). |
+| flagNegative | bool | false | Whether to invert the cube and search for negative features. |
+| flagRobustStats | bool | true | Whether to use robust statistics when evaluating image noise statistics. |
+| minPix | int | 2 | Minimum number of pixels allowed in a detection. |
+| minChannels | int | 3 | Minimum number of channels allowed in a detection. |
+| minVoxels | int | minPix + minChannels + 1 | Minimum number of voxels allowed in a detection. Will be at least minPix + minChannels + 1, but can be higher. |
+| maxPix | int | -1 | Maximum number of pixels allowed in a detection. No check is made if value is negative. |
+| maxChannels | int | -1 | Maximum number of channels allowed in a detection . No check is made if value is negative. |
+| maxVoxels | int | -1 | Maximum number of voxels allowed in a detection. No check is made if value is negative. |
+| flagAdjacent | bool | true | When merging sources, whether sources need to be adjacent to be merged. |
+| threshSpatial | float | 3.0 | When flagAdjacent=false, this is the spatial threshold (in pixels) within which objects are combined. |
+| threshVelocity | float | 7.0 | When flagAdjacent=false, this is the frequency threshold (in channels) within which objects are combined. |
+| flagRejectBeforeMerge | bool | false | A flag indicating whether to reject sources that fail to meet the minimum size criteria before the merging stage. Default behaviour is to do the rejection last. |
+| flagTwoStageMerging | bool | true | A flag indicating whether to do an initial merge of newly-detected sources into the source list as they are found. If false, new sources are simply added to the end of the list for later merging. |
+| flagSubsection | bool | false | Whether to look at just a subsection of the given image. |
+| subsection | string | full image | A subsection string, e.g. [1001:2000, 50:1572, *, *] - only these pixels will be examined. |
+| flagStatSec | bool | false | Whether to use a subsection of the image to calculate the image statistics. |
+| statsec | string | full image | A subsection string indicating the pixel region to be used to calculate statistics (mean, rms,...). |
+| flaggedChannels | string | no default | A comma-separated list of channels and channel ranges (for instance, 1,2,5-9,13) that should be ignored for the purposes of detecting objects. Replaces the old (for Duchamp versions <1.5) `flagMW`/`minMW`/`maxMW` parameters. |
+| beamArea | float | 10.0 | The area of the beam in pixels. This parameter is only used when the image does not provide beam information. When this is used, a circular beam is assumed. |
+| beamFWHM | float | -1.0 | The FWHM of the beam in pixels. This parameter is only used when the image does not provide beam information. When this is used, a circular beam is assumed. This value takes precedence over beamArea but is ignored if negative (the default). |
+| spectralUnits | string | no default | The units desired for the spectral axis. If no value is given, the units in the image header are used. |
+| spectralType | string | no default | An alternative WCS type that the spectral axis is to be expressed in. If no value is given, the type held by the image header is used. The specification should conform to the standards described in Greisen et al (2006), although it is possible to provide just the first four letters (the ‘S-type’, e.g. ‘VELO’).
 restFrequency	float	-1.0	If provided, this will be used in preference to the rest frequency given in the image header. If not provided, the image header value will be used if required.
 Control switches
 The following table lists parameters that control different modes of Selavy. They are not switched on by default.
