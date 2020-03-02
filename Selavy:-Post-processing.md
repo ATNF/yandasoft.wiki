@@ -25,9 +25,9 @@ The algorithm is implemented in the following way:
 3. An ellipse is then fitted to the moment-0 map of the object. The moment-0 map uses the detected voxels only, so is dependent on the source-detection done prior to the mask optimisation.
 4. If `clobberPrevious=true`, the source is pared back to the single pixel at the centre, which is used as the seed for the optimisation. Otherwise, we keep the existing mask and build on it.
 5. The mask is then grown:
-5.1. For each spatial pixel in the current mask, all neighbouring pixels not already in the mask that lie within the ellipse are included in a new object. This is done for every channel over the spectral range
-5.2. If the flux of this object is positive, each of its pixels are added to the current mask,
-5.3. The size of the ellipse is increased by 1 pixel in the major axis direction, and enough in the minor axis direction to preserve the shape.
+    1. For each spatial pixel in the current mask, all neighbouring pixels not already in the mask that lie within the ellipse are included in a new object. This is done for every channel over the spectral range
+    2. If the flux of this object is positive, each of its pixels are added to the current mask,
+    3. The size of the ellipse is increased by 1 pixel in the major axis direction, and enough in the minor axis direction to preserve the shape.
 6. This continues as long as the flux of the new “object” is positive, and the number of growing iterations is less than `maxIter`.
 7. The parameterisation of the object is redone.
 8. Once all objects have been done, the Duchamp merging process is re-run to cleanup any pairs of objects that may have intersected.
