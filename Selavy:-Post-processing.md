@@ -103,11 +103,12 @@ It is possible to do the fit without calculating the noise level, by setting `us
 
 The `fitGaussian` function requires an initial estimate of the parameters. There are two ways Selavy obtains this initial estimate. The first way (the default) uses the following recursive algorithm to provide a list of sub-components (being distinct peaks within an island):
 
-Using the island pixels, define a set of parameters: peak flux and location are obvious, while the major & minor axes & position angle are obtained from Duchamp algorithms, using a separate detection process at half the peak flux (to get the full width at half maximum).
-Define a set of sub-thresholds (the number of these is given by the `numSubThresholds` parameter) spaced either linearly or logarithmically between the peak flux and the detection threshold (the separation between sub-thresholds is constant in either log or linear space depending on whether the input parameter `logarithmicThresholds` is true or false).
-For each threshold, search the box surrounding the object, and record the number of separate detections.
-If there is more than one separate object, call the `getSubComponentList` function on each of these and add the result to the vector list.
-When you reach the final threshold, add the initial set of parameters to the vector list and return the vector list.
+* Using the island pixels, define a set of parameters: peak flux and location are obvious, while the major & minor axes & position angle are obtained from Duchamp algorithms, using a separate detection process at half the peak flux (to get the full width at half maximum).
+* Define a set of sub-thresholds (the number of these is given by the `numSubThresholds` parameter) spaced either linearly or logarithmically between the peak flux and the detection threshold (the separation between sub-thresholds is constant in either log or linear space depending on whether the input parameter `logarithmicThresholds` is true or false).
+* For each threshold, search the box surrounding the object, and record the number of separate detections.
+    * If there is more than one separate object, call the `getSubComponentList` function on each of these and add the result to the vector list.
+* When you reach the final threshold, add the initial set of parameters to the vector list and return the vector list.
+
 The second approach attempts to replicate the algorithm described in Hancock et al. (2012), MNRAS 422, 1812 (which is used in Paul’s ‘Aegean’ source-finder). This creates a curvature map using a discrete 2D Laplacian kernel. The curvature map, in combination with the mask of detected pixels, is used to locate local maxima within the island. The image is convolved with the 3x3 kernel - note that this means the single row of pixels around the edge will not have a curvature value assigned.
 
 A point source is placed at each local maxima to provide the initial estimate of components. To use this mode, set `useCurvature=true`. The curvature map can be saved to a CASA image by setting the `curvatureImage` parameter.
@@ -117,19 +118,21 @@ If the Gaussian fitting fails to provide a good fit, these initial estimates can
 [Jump to top](#)
 
 ## Fitting
-If numGaussFromGuess=true (the default), the number of Gaussians that are fitted to the island is exactly equal to the number of subcomponents in the initial estimate. If, however, numGaussFromGuess=false, then the number of Gaussians fitted is between 1 and maxNumGauss. The subcomponents are chosen as initial estimates in order of their peak flux. If there are more Gaussians needed than there are subcomponents, we simply cycle through the list.
 
-The fitting is done by casacore’s fitGaussian function. The fit is repeated a further two times, each time using the output of the previous fit as the initial guess. This results in a slight refinement of the fit, usually (but not always!) improving the chi-squared value.
+If `numGaussFromGuess=true` (the default), the number of Gaussians that are fitted to the island is exactly equal to the number of subcomponents in the initial estimate. If, however, `numGaussFromGuess=false`, then the number of Gaussians fitted is between 1 and `maxNumGauss`. The subcomponents are chosen as initial estimates in order of their peak flux. If there are more Gaussians needed than there are subcomponents, we simply cycle through the list.
 
-The parameters that are fitted to the data are defined by the fitType parameter. This can take one of the following values:
+The fitting is done by casacore’s `fitGaussian` function. The fit is repeated a further two times, each time using the output of the previous fit as the initial guess. This results in a slight refinement of the fit, usually (but not always!) improving the chi-squared value.
 
-full: All six parameters of the Gaussian are free to be fitted to the data.
-psf: Only the position and height of the Gaussian are fitted. The size & shape are fixed to match the beam size, taken from the image header (or the beamSize parameter if the image header does not have the beam information).
-shape: Only the position and shape of the Gaussian are fitted. The height is fixed to match the peak pixel flux of the object.
-height: Only the height of the Gaussian is fitted, with the location and shape kept constant.
-All types can be given in vector format to the fitType parameter. In this case, all listed types of fits are done, and the best result (judged by the reduced chi-squared value) is chosen as the best fit. This means that if the best fit for the “full” case is a beam-sized Gaussian, the fit from the “psf” case will be chosen as it has more degrees of freedom and so a lower reduced chi-squared.
+The parameters that are fitted to the data are defined by the `fitType` parameter. This can take one of the following values:
 
-When numGaussFromGuess=true and the fit converges but is poor, we test to see if an additional, confused component is present (that was not picked up by the original initial estimate). The fitted Gaussian is subtracted from the pixels, then the initial estimation algorithm is re-run. The brightest component found is added to the initial estimates provided to the fitting routine, and the fit is re-run with one extra Gaussian. This process continues until the fit does not converge.
+* `full`: All six parameters of the Gaussian are free to be fitted to the data.
+* `psf`: Only the position and height of the Gaussian are fitted. The size & shape are fixed to match the beam size, taken from the image header (or the beamSize parameter if the image header does not have the beam information).
+* `shape`: Only the position and shape of the Gaussian are fitted. The height is fixed to match the peak pixel flux of the object.
+* `height`: Only the height of the Gaussian is fitted, with the location and shape kept constant.
+
+All types can be given in vector format to the `fitType` parameter. In this case, all listed types of fits are done, and the best result (judged by the reduced chi-squared value) is chosen as the best fit. This means that if the best fit for the “full” case is a beam-sized Gaussian, the fit from the `psf` case will be chosen as it has more degrees of freedom and so a lower reduced chi-squared.
+
+When `numGaussFromGuess=true` and the fit converges but is poor, we test to see if an additional, confused component is present (that was not picked up by the original initial estimate). The fitted Gaussian is subtracted from the pixels, then the initial estimation algorithm is re-run. The brightest component found is added to the initial estimates provided to the fitting routine, and the fit is re-run with one extra Gaussian. This process continues until the fit does not converge.
 
 [Jump to top](#)
 
