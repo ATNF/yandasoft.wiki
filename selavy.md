@@ -2,7 +2,7 @@ Selavy, the source-finding and analysis package supports analysis of processed r
 
 # Contents
 
-* Selavy Basics
+* [Basics](https://github.com/ATNF/yandasoft/wiki/Selavy:-Basics)
 * Preprocessing for Selavy
 * Thresholds in Selavy
 * Post-processing of detections
