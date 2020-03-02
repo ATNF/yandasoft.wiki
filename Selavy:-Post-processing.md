@@ -6,7 +6,7 @@
     * [Algorithm details]()
     * [Mask optimisation parameters]()
 * [Source fitting]()
-    * [Setup[()
+    * [Setup]()
     * [Noise determination]()
     * [Initial estimation of parameters]()
     * [Fitting]()
@@ -14,18 +14,18 @@
         * [A note on the reduced chi-squared]()
     * [Output files]()
         * [Component Catalogue]()
-Annotation files & maps of components
-General fit results catalogue
-Component parset
-Parameters for fitting
-Spectral Index & Curvature
-Measuring spectral terms from Taylor-term images
-Measuring spectral terms from a cube
-Thresholding the reporting of spectral terms
-Parameters for spectral term measurement
-Rotation Measure Synthesis
-Description of the algorithm
-Parameters for Rotation Measure Synthesis
+        * [Annotation files & maps of components]()
+        * [General fit results catalogue]()
+        * [Component parset]()
+    * [Parameters for fitting]()
+* [Spectral Index & Curvature]()
+    * [Measuring spectral terms from Taylor-term images]()
+    * [Measuring spectral terms from a cube]()
+    * [Thresholding the reporting of spectral terms]()
+    * [Parameters for spectral term measurement]()
+* [Rotation Measure Synthesis]()
+    * [Description of the algorithm]()
+    * [Parameters for Rotation Measure Synthesis]()
 
 Once the list of detected objects has been obtained, there are several post-processing steps that can be utilised. We describe here mask optimisation, two-dimensional component fitting, and spectral index & curvature measurement.
 
@@ -65,53 +65,54 @@ To aid evaluation of this algorithm, the mask FITS output of Duchamp has been en
 
 ## Mask optimisation parameters
 
-Parameter	Type	Default	Explanation
-optimiseMask	bool	false	Whether to use the mask optimisation algorithm
-optimiseMask.maxIter	int	10	The maximum number of iterations to do. The growing process stops if this is reached, or if the flux of the annulus is negative
-optimiseMask.clobberPrevious	bool	true	If true, the algorithm starts with only the central pixel and grows out from there, after fitting an ellipse to the input detection. If false, the algorithm starts with the input mask already determined by the Duchamp algorithms.
+| Parameter | Type | Default | Explanation |
+|-----------|------|---------|-------------|
+| optimiseMask | bool | false | Whether to use the mask optimisation algorithm. |
+| optimiseMask.maxIter | int | 10 | The maximum number of iterations to do. The growing process stops if this is reached, or if the flux of the annulus is negative. |
+| optimiseMask.clobberPrevious | bool | true | If true, the algorithm starts with only the central pixel and grows out from there, after fitting an ellipse to the input detection. If false, the algorithm starts with the input mask already determined by the Duchamp algorithms. |
 
 [Jump to top](#)
 
 # Source fitting
 
-For continuum images, we have implemented the ability to fit 2D Gaussian components to detected sources. Note that no such facility yet exists for 3D cubes. For the purposes of this section, we adopt the terminology used elsewhere of describing the detected objects (that is, collections of pixels above the detection threshold) as ‘islands’ which have ‘components’ fitted to them. For Selavy, the islands are the result of running the detection algorithms, and it is the islands that are written to the catalogue given by Selavy.outFile (defaulting to selavy-results.txt).
+For continuum images, we have implemented the ability to fit 2D Gaussian components to detected sources. Note that no such facility yet exists for 3D cubes. For the purposes of this section, we adopt the terminology used elsewhere of describing the detected objects (that is, collections of pixels above the detection threshold) as ‘islands’ which have ‘components’ fitted to them. For Selavy, the islands are the result of running the detection algorithms, and it is the islands that are written to the catalogue given by `Selavy.outFile` (defaulting to `selavy-results.txt`).
 
 [Jump to top](#)
 
 ## Setup
 
-The fitting itself is done by the fitGaussian function from the casacore package. This returns a set of parameters for each Gaussian: peak flux, x-pixel centre, y-pixel centre, major axis FWHM, axial ratio, position angle.
+The fitting itself is done by the `fitGaussian` function from the casacore package. This returns a set of parameters for each Gaussian: peak flux, x-pixel centre, y-pixel centre, major axis FWHM, axial ratio, position angle.
 
-The pixels that are used in the fit are chosen in one of two ways. If Selavy.Fitter.fitJustDetection=true, then only the island pixels (ie. those that were detected) are used in the fit - no “background” pixels are used. This avoid confusion with possible neighbouring sources.
+The pixels that are used in the fit are chosen in one of two ways. If `Selavy.Fitter.fitJustDetection=true`, then only the island pixels (ie. those that were detected) are used in the fit - no “background” pixels are used. This avoid confusion with possible neighbouring sources.
 
-Alternatively, if Selavy.Fitter.fitJustDetection=false, the fitting is done using all pixels in a box surrounding the island. This box is defined by padding a border of a minimum number of pixels (defined by the boxPadSize parameter) in all directions around the island pixels (moving out from the extremities of the detected pixels). Only the pixels lying within this box are used in the fit. This approach is more consistent with the approach used in the FIRST survey.
+Alternatively, if `Selavy.Fitter.fitJustDetection=false`, the fitting is done using all pixels in a box surrounding the island. This box is defined by padding a border of a minimum number of pixels (defined by the `boxPadSize` parameter) in all directions around the island pixels (moving out from the extremities of the detected pixels). Only the pixels lying within this box are used in the fit. This approach is more consistent with the approach used in the FIRST survey.
 
-Note that all parameters governing the fitting require a Selavy.Fitter. prefix, but for convenience this is left out in the text that follows.
+Note that all parameters governing the fitting require a `Selavy.Fitter.` prefix, but for convenience this is left out in the text that follows.
 
 [Jump to top](#)
 
 ## Noise determination
 
-The noise level (ie. the standard deviation of the noise background) is used by the fitting function to weight the fitting function and obtain the chi-squared value. This noise level is not that used by the detection algorithm, but rather one obtained by finding the median absolute deviation from the median (MADFM) in a square box centred on the island’s peak pixel. The side length of the box is governed by the noiseBoxSize parameter, which defaults to 101 pixels. Note that it is different to the box mentioned above. The MADFM is converted to an equivalent rms for a Gaussian noise distribution (by dividing by 0.674888).
+The noise level (ie. the standard deviation of the noise background) is used by the fitting function to weight the fitting function and obtain the chi-squared value. This noise level is not that used by the detection algorithm, but rather one obtained by finding the median absolute deviation from the median (MADFM) in a square box centred on the island’s peak pixel. The side length of the box is governed by the `noiseBoxSize` parameter, which defaults to 101 pixels. Note that it is different to the box mentioned above. The MADFM is converted to an equivalent rms for a Gaussian noise distribution (by dividing by 0.674888).
 
-It is possible to do the fit without calculating the noise level, by seeting useNoise = false. This sets the pixel sigma value to 1 for each pixel, effectively removing the noise from the chi-squared calculation.
+It is possible to do the fit without calculating the noise level, by setting `useNoise = false`. This sets the pixel sigma value to 1 for each pixel, effectively removing the noise from the chi-squared calculation.
 
 [Jump to top](#)
 
 ## Initial estimation of parameters
 
-The fitGaussian function requires an initial estimate of the parameters. There are two ways Selavy obtains this initial estimate. The first way (the default) uses the following recursive algorithm to provide a list of sub-components (being distinct peaks within an island):
+The `fitGaussian` function requires an initial estimate of the parameters. There are two ways Selavy obtains this initial estimate. The first way (the default) uses the following recursive algorithm to provide a list of sub-components (being distinct peaks within an island):
 
 Using the island pixels, define a set of parameters: peak flux and location are obvious, while the major & minor axes & position angle are obtained from Duchamp algorithms, using a separate detection process at half the peak flux (to get the full width at half maximum).
-Define a set of sub-thresholds (the number of these is given by the numSubThresholds parameter) spaced either linearly or logarithmically between the peak flux and the detection threshold (the separation between sub-thresholds is constant in either log or linear space depending on whether the input parameter logarithmicThresholds is true or false).
+Define a set of sub-thresholds (the number of these is given by the `numSubThresholds` parameter) spaced either linearly or logarithmically between the peak flux and the detection threshold (the separation between sub-thresholds is constant in either log or linear space depending on whether the input parameter `logarithmicThresholds` is true or false).
 For each threshold, search the box surrounding the object, and record the number of separate detections.
-If there is more than one separate object, call the getSubComponentList function on each of these and add the result to the vector list.
+If there is more than one separate object, call the `getSubComponentList` function on each of these and add the result to the vector list.
 When you reach the final threshold, add the initial set of parameters to the vector list and return the vector list.
 The second approach attempts to replicate the algorithm described in Hancock et al. (2012), MNRAS 422, 1812 (which is used in Paul’s ‘Aegean’ source-finder). This creates a curvature map using a discrete 2D Laplacian kernel. The curvature map, in combination with the mask of detected pixels, is used to locate local maxima within the island. The image is convolved with the 3x3 kernel - note that this means the single row of pixels around the edge will not have a curvature value assigned.
 
-A point source is placed at each local maxima to provide the initial estimate of components. To use this mode, set useCurvature=true. The curvature map can be saved to a CASA image by setting the curvatureImage parameter.
+A point source is placed at each local maxima to provide the initial estimate of components. To use this mode, set `useCurvature=true`. The curvature map can be saved to a CASA image by setting the `curvatureImage` parameter.
 
-If the Gaussian fitting fails to provide a good fit, these initial estimates can be returned as the results, with a flag indicating they are only estimates. Whether this is done is governed by the parameter useGuessIfBad, which defaults to true. If an estimate is reported in the results output, the final column Guess? will take the value 1, else it will be 0.
+If the Gaussian fitting fails to provide a good fit, these initial estimates can be returned as the results, with a flag indicating they are only estimates. Whether this is done is governed by the parameter `useGuessIfBad`, which defaults to true. If an estimate is reported in the results output, the final column Guess? will take the value 1, else it will be 0.
 
 [Jump to top](#)
 
