@@ -135,7 +135,7 @@ These are written in both ASCII (.txt) and VOTable (.xml) formats. These take th
 * Fitting results - when Gaussian fitting is done for the continuum sources, several files can be written: a catalogue in ASCII & VOTable format (differing from the CASDA-format components catalogue), and annotation files showing the location of fitted components. These will be called selavy-results.fitResults.txt etc. To produce these files, set `writeFitResults=true` (default is false). See Post-processing of detections (TODO: put link here) for details of the content of these files.
 * Images: when the variable-threshold option is used, the user can opt to write out relevant maps to CASA images. These include the noise map, detection threshold, and signal-to-noise ratio. These are described in more detail in Preprocessing for Selavy (TODO: put link here). Additionally, when the curvature-map option in the Gaussian fitting is used, the curvature map can be written to a CASA image - consult Post-processing of detections (TODO: put link here) for information. Finally, whenever Gaussian fitting is used, maps of the fitted components and the residuals after subtracting them from the input image are always created.
 * Extracted spectra and images: Extraction of Spectra, Images and Cubelets (TODO: put link here) describes various ways to extract data from the input image relating to individual detections. These can include integrated spectra, moment maps, cutout images or cubelets. All are saved to CASA-format images.
-* There will also be a log file produced by Selavy that contains the stdout logging information - this is described in Logging (note the difference with the Duchamp log file described in the previous section).
+* There will also be a log file produced by Selavy that contains the stdout logging information - this is described in Logging (TODO: put link here) (note the difference with the Duchamp log file described in the previous section).
 
 The island catalogue will look something like the following:
 ```
@@ -152,48 +152,54 @@ The island catalogue will look something like the following:
 ```
 
 The columns used are:
-* island_id is the unique identifier for the island. When an SBID is provided, the form is “SB<SBID>_island_<NUM>”, where <NUM> is a unique numerical counter. If no SBID has been provided, the ID string is simply “island_<NUM>”.
-island_name is the “IAU-format” name taken from the J2000 position of the island’s centroid.
-n_components indicates how many components were fitted to this island.
-The position of the island is indicated by both HMS/DMS-formatted strings and decimal degrees for RA and DEC.
+* `island_id` is the unique identifier for the island. When an SBID is provided, the form is `SB<SBID>_island_<NUM>`, where <NUM> is a unique numerical counter. If no SBID has been provided, the ID string is simply `island_<NUM>`.
+* `island_name` is the `IAU-format` name taken from the J2000 position of the island’s centroid.
+* `n_components` indicates how many components were fitted to this island.
+* The position of the island is indicated by both HMS/DMS-formatted strings and decimal degrees for RA and DEC.
 freq indicates the frequency of the image.
-Estimates of the size and orientation of the island are provided with maj_axis, min_axis and pos_ang – these are not fitted values, but calculated by the Duchamp code based on detected pixels.
-The integrated and peak fluxes are given by flux_int (with an error) and flux_peak.
-The background level and noise in the vicinity of the island are indicated by the mean_background and the background_noise.
-The effectiveness of the Gaussian fits can be seen by the residual statistics - these are the residuals from subtracting the fitted Gaussians of the island from the image, and the statistics are evaluated using only the pixels within the island.
-The pixel ranges are shown by x_min, x_max, y_min and y_max, with n_pix giving the total number of detected pixels.
+* Estimates of the size and orientation of the island are provided with maj_axis, min_axis and pos_ang – these are not fitted values, but calculated by the Duchamp code based on detected pixels.
+* The integrated and peak fluxes are given by flux_int (with an error) and flux_peak.
+* The background level and noise in the vicinity of the island are indicated by the mean_background and the background_noise.
+* The effectiveness of the Gaussian fits can be seen by the residual statistics - these are the residuals from subtracting the fitted Gaussians of the island from the image, and the statistics are evaluated using only the pixels within the island.
+* The pixel ranges are shown by x_min, x_max, y_min and y_max, with n_pix giving the total number of detected pixels.
 The size of the island is also indicated by the solid_angle (in square-arcmin), with the comparable size of the restoring beam in beam_area.
-Three estimates of the “centre” of the island are shown: x_ave & y_ave give the average pixel in each axis; x_cen & y_cen give the centroid, or flux-weighted-average; and x_peak & y_peak give the location of the peak pixel.
-There are placeholders for four flags, but these are not yet used.
-Output-related parameters
-Parameter	Type	Default	Description
-sbid	string	None	The Scheduling block ID. Currently this is only used for the ID strings for the islands and components.
-verbose	bool	false	Controls the verbosity for the Duchamp-specific code. verbose=true means more information about the Duchamp functions
-pixelCentre	string	centroid	How the central pixel value is defined in the output catalogues (can take values of ‘centroid’, ‘average’ or ‘peak’).
-resultsFile	string	selavy-results.txt	The text file holding the catalogue of results. Can also use outFile for compatbility with Duchamp.
-flagSeparateHeader	bool	false	Whether the “header” containing the summary of input parameters should be written to a separate file from the table of results. If produced, it will be called selavy-results.hdr.
-subimageAnnotationFile	string	“”	The filename of a Karma annotation file that is created to show the boundaries of the subimages (see description below). If empty, no such file is created.
-writeDuchampFiles	bool	true	Whether to write out the standard Duchamp output files.
-flagLog	bool	false	Produce a Duchamp-style log file, recording intermediate detections (see above). The workers will produce selavy-Logfile.%w.txt, (where %w is the worker number, in the usual fashion) and the master will produce selavy-Logfile.Master.txt.
-flagVOT	bool	true	Produce a VOTable of the results.
-votFile	string	selavy-results.txt	The VOTable containing the catalogue of detections.
-flagWriteBinaryCatalogue	bool	false	Produce a binary catalogue compatible with Duchamp (that can be loaded into Duchamp along with the image to produce plots of the detections).
-binaryCatalogue	string	selavy-catalogue.dpc	The binary catalogue.
-HiEmissionCatalogue	bool	false	Whether to write out the HI emission-line catalogue for detected sources.
-flagTextSpectra	bool	false	Produce a file with text-based values of the spectra of each detection.
-spectraTextFile	string	selavy-spectra.txt	The file containing ascii spectra of each detection.
-objectList	string	no default	A comma-separated list of objects that will be used for the post-processing. This is inherited from Duchamp, where it can be used to only plot a selection of sources. This is most useful for re-running with a previously-obtained catalogue. In Selavy, this will only be applied to the spectraTextFile and spectral extraction options (see the Extraction of Spectra, Images and Cubelets page for details on the latter).
-flagKarma	bool	false	Produce a Karma annotation plot.
-karmaFile	string	selavy-results.ann	The Karma annoation file showing the location of detected objects.
-flagDS9	bool	false	Produce a DS9 region file.
-ds9File	string	selavy-results.reg	The DS9 region file showing the location of detected objects.
-flagCasa	bool	false	Produce a CASA region file.
-casaFile	string	selavy-results.crf	The CASA region format file showing the location of detected objects.
-drawBorders	bool	true	Whether to draw the object borders in the annotation file. If false, only draw a circle with radius proportional to the object’s size.
-fitResultsFile	string	selavy-fitResults.txt	The ASCII file containing the results of the Guassian fitting
-fitAnnotationFile	string	selavy-fitResults.ann	A Karma annotation file showing the location, size & shape of fitted components.
-fitBoxAnnotationFile	string	selavy-fitResults.boxes.ann	A Karma annotation file showing the location and size of boxes used in the Gaussian fitting (only produced if Fitter.fitJustDetection = false).
-precFlux	int	3	Precision for the flux values in the output files
-precVel	int	3	Precision for the velocity values in the output files
-precSNR	int	2	Precision for the SNR values in the output files
-sortingParam	string	vel	The parameter with which to sort the output list: xvalue, yvalue, zvalue, ra, dec, vel, w50, iflux, pflux, snr. A - prepended to the parameter reverses the order of the sort (so giving -iflux means the source with the largest integrated flux is listed first).
+* Three estimates of the “centre” of the island are shown: x_ave & y_ave give the average pixel in each axis; x_cen & y_cen give the centroid, or flux-weighted-average; and x_peak & y_peak give the location of the peak pixel.
+* There are placeholders for four flags, but these are not yet used.
+
+[Jump to top](#)
+
+## Output-related parameters
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| sbid | string | None | The Scheduling block ID. Currently this is only used for the ID strings for the islands and components. |
+| verbose | bool | false | Controls the verbosity for the Duchamp-specific code. `verbose=true` means more information about the Duchamp functions. |
+| pixelCentre | string | centroid | How the central pixel value is defined in the output catalogues (can take values of `centroid`, `average` or `peak`). |
+| resultsFile | string | selavy-results.txt | The text file holding the catalogue of results. Can also use `outFile` for compatibility with Duchamp. |
+| flagSeparateHeader | bool | false | Whether the “header” containing the summary of input parameters should be written to a separate file from the table of results. If produced, it will be called `selavy-results.hdr`. |
+| subimageAnnotationFile | string | “” | The filename of a Karma annotation file that is created to show the boundaries of the subimages (see description below). If empty, no such file is created. |
+| writeDuchampFiles | bool | true | Whether to write out the standard Duchamp output files. |
+| flagLog | bool | false | Produce a Duchamp-style log file, recording intermediate detections (see above). The workers will produce `selavy-Logfile.%w.txt`, (where %w is the worker number, in the usual fashion) and the master will produce `selavy-Logfile.Master.txt`. |
+| flagVOT | bool | true | Produce a VOTable of the results. |
+| votFile | string | selavy-results.txt | The VOTable containing the catalogue of detections. |
+| flagWriteBinaryCatalogue | bool | false | Produce a binary catalogue compatible with Duchamp (that can be loaded into Duchamp along with the image to produce plots of the detections). |
+| binaryCatalogue | string | selavy-catalogue.dpc | The binary catalogue. |
+| HiEmissionCatalogue | bool | false | Whether to write out the HI emission-line catalogue for detected sources. |
+| flagTextSpectra | bool | false | Produce a file with text-based values of the spectra of each detection. |
+| spectraTextFile | string | selavy-spectra.txt | The file containing ascii spectra of each detection. |
+| objectList | string | no default | A comma-separated list of objects that will be used for the post-processing. This is inherited from Duchamp, where it can be used to only plot a selection of sources. This is most useful for re-running with a previously-obtained catalogue. In Selavy, this will only be applied to the spectraTextFile and spectral extraction options (see the Extraction of Spectra, Images and Cubelets page for details on the latter). |
+| flagKarma | bool | false | Produce a Karma annotation plot. |
+| karmaFile | string | selavy-results.ann | The Karma annoation file showing the location of detected objects. |
+| flagDS9 | bool | false | Produce a DS9 region file. |
+| ds9File | string | selavy-results.reg | The DS9 region file showing the location of detected objects. |
+| flagCasa | bool | false | Produce a CASA region file. |
+| casaFile | string | selavy-results.crf | The CASA region format file showing the location of detected objects. |
+| drawBorders | bool | true | Whether to draw the object borders in the annotation file. If false, only draw a circle with radius proportional to the object’s size. |
+| fitResultsFile | string | selavy-fitResults.txt | The ASCII file containing the results of the Guassian fitting. |
+| fitAnnotationFile | string | selavy-fitResults.ann | A Karma annotation file showing the location, size & shape of fitted components. |
+| fitBoxAnnotationFile | string | selavy-fitResults.boxes.ann | A Karma annotation file showing the location and size of boxes used in the Gaussian fitting (only produced if Fitter.fitJustDetection = false). |
+| precFlux | int | 3 | Precision for the flux values in the output files. |
+| precVel | int | 3 | Precision for the velocity values in the output files. |
+| precSNR | int | 2 | Precision for the SNR values in the output files. |
+| sortingParam | string | vel | The parameter with which to sort the output list: `xvalue`, `yvalue`, `zvalue`, `ra`, `dec`, `vel`, `w50`, `iflux`, `pflux`, `snr`. A - prepended to the parameter reverses the order of the sort (so giving -iflux means the source with the largest integrated flux is listed first). |
+
+[Jump to top](#)
