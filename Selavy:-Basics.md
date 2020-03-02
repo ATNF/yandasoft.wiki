@@ -1,6 +1,6 @@
 # [> Selavy](https://github.com/ATNF/yandasoft/wiki/Selavy)
 
-# Contents
+# Page contents
 
 * [Summary](#summary)
 * [Basic Execution and Control Parameters](#basic-execution-and-control-parameters)
