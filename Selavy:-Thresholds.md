@@ -1,5 +1,12 @@
 [> Selavy](https://github.com/ATNF/yandasoft/wiki/selavy)
 
+# Page contents
+
+* [Global thresholds](#global-thresholds)
+* [Varying the threshold](#varying-the-threshold)
+* [Threshold-related parameters](#threshold-related-parameters)
+* [Saving threshold maps](#saving-threshold-maps)
+
 # Global thresholds
 
 The Duchamp package uses a single detection threshold for the entire image being searched. This can be either specified as a flux threshold `Selavy.threshold`, or as a signal-to-noise threshold via `Selavy.snrCut`. In the latter case, the noise is calculated from the image statistics over either the entire dataset or a subsection given by `Selavy.StatSec`.
