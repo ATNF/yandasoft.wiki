@@ -5,6 +5,6 @@ Selavy, the source-finding and analysis package supports analysis of processed r
 * [Basics](https://github.com/ATNF/yandasoft/wiki/Selavy:-Basics)
 * [Preprocessing](https://github.com/ATNF/yandasoft/wiki/Selavy:-Preprocessing)
 * [Thresholds](https://github.com/ATNF/yandasoft/wiki/Selavy:-Thresholds)
-* [Post-processing]()
+* [Post processing](https://github.com/ATNF/yandasoft/wiki/Selavy:-Post-processing)
 * [Extraction]()
 * [Exclusions from Duchamp]()
