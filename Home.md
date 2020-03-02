@@ -29,7 +29,7 @@ Its main functionalities are listed below. Please click the link to read more ab
 ## Pipeline and Analysis tasks
 * [`mssplit`: Manipulate measurement sets.](https://github.com/ATNF/yandasoft/wiki/mssplit)
 * [`cmodel`: Generate model images from component lists.](https://github.com/ATNF/yandasoft/wiki/cmodel)
-* [`selavy`: Source detection tools.](https://github.com/ATNF/yandasoft/wiki/selavy) (empty)
+* [`selavy`: Source detection tools.](https://github.com/ATNF/yandasoft/wiki/selavy)
 
 # License
 TODO: Add license info here
