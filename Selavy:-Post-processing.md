@@ -2,7 +2,30 @@
 
 # Page contents
 
-*
+* [Mask optimisation]()
+    * [Algorithm details]()
+    * [Mask optimisation parameters]()
+* [Source fitting]()
+    * [Setup[()
+    * [Noise determination]()
+    * [Initial estimation of parameters]()
+    * [Fitting]()
+        * [Accepting the fit]()
+        * [A note on the reduced chi-squared]()
+    * [Output files]()
+        * [Component Catalogue]()
+Annotation files & maps of components
+General fit results catalogue
+Component parset
+Parameters for fitting
+Spectral Index & Curvature
+Measuring spectral terms from Taylor-term images
+Measuring spectral terms from a cube
+Thresholding the reporting of spectral terms
+Parameters for spectral term measurement
+Rotation Measure Synthesis
+Description of the algorithm
+Parameters for Rotation Measure Synthesis
 
 Once the list of detected objects has been obtained, there are several post-processing steps that can be utilised. We describe here mask optimisation, two-dimensional component fitting, and spectral index & curvature measurement.
 
