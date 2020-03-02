@@ -1,4 +1,4 @@
-[> Selavy](https://github.com/ATNF/yandasoft/wiki/selavy)
+# [> Selavy](https://github.com/ATNF/yandasoft/wiki/selavy)
 
 # Page contents
 
