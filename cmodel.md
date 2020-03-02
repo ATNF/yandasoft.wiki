@@ -50,37 +50,46 @@ The -n and -N parameters to the aprun application launcher specify 40 MPI proces
 
 If `Cmodel.gsm.database` is set to `dataservice` then the Sky Model Data Service is used as the global sky model source. In this case the following three options are used.
 
-Parameter	Default	Example	Description
-Cmodel.gsm.locator_host	None	localhost	Host or IP address of the ICE locator service
-Cmodel.gsm.locator_port	None	4061	IP port the ICE locator service is listening on
-Cmodel.gsm.service_name	None	SkyModelService	Identity of the sky model service in the ICE locator service (registry)
-If Cmodel.gsm.database is set to votable then a VOTable is used as the global sky model source. In this case the following option is used to specify the name of the file to read in.
+| Parameter | Default | Example | Description |
+|-----------|---------|---------|-------------|
+| Cmodel.gsm.locator_host | None | localhost | Host or IP address of the ICE locator service. |
+| Cmodel.gsm.locator_port | None | 4061 | IP port the ICE locator service is listening on. |
+| Cmodel.gsm.service_name | None | SkyModelService | Identity of the sky model service in the ICE locator service (registry). |
 
-Parameter	Default	Example	Description
-Cmodel.gsm.file	None	inputfile.xml	File to read
-If Cmodel.gsm.database is set to asciitable then a row/column (space separated) file is used as the global sky model source. In this case the following option is used to specify the name of the file to read in.
+If `Cmodel.gsm.database` is set to `votable` then a VOTable is used as the global sky model source. In this case the following option is used to specify the name of the file to read in.
 
-Parameter	Default	Example	Description
-Cmodel.tablespec.ra.col	None	3	Column (zero based) containing the RA
-Cmodel.tablespec.ra.units	None	deg	RA units (Must confirm to degrees)
-Cmodel.tablespec.dec.col	None	4	Column (zero based) containing the Declination
-Cmodel.tablespec.dec.units	None	deg	Declination units (Must confirm to degrees)
-Cmodel.tablespec.flux.col	None	10	Column (zero based) containing the flux
-Cmodel.tablespec.flux.units	None	Jy	Flux units (Must conform to Jy)
-Cmodel.tablespec.majoraxis.col	None	6	Column (zero based) containing the major axis
-Cmodel.tablespec.majoraxis.units	None	arcsec	Major axis units (must confirm to degrees)
-Cmodel.tablespec.minoraxis.col	None	7	Column (zero based) containing the minor axis
-Cmodel.tablespec.minoraxis.units	None	arcsec	Major axis units (must conform to degrees)
-Cmodel.tablespec.posangle.col	None	5	Column (zero based) containing the position angle
-Cmodel.tablespec.posangle.units	None	rad	Position angle units (must confirm to degrees)
-Cmodel.tablespec.spectralindex.col	None	12	Column (zero based) containing the spectral index
-Cmodel.tablespec.spectralcurvature.col	None	13	Column (zero based) containing the spectral curvature
+| Parameter | Default | Example | Description |
+|-----------|---------|---------|-------------|
+| Cmodel.gsm.file | None | inputfile.xml | File to read. |
+
+If `Cmodel.gsm.database` is set to `asciitable` then a row/column (space separated) file is used as the global sky model source. In this case the following option is used to specify the name of the file to read in.
+
+| Parameter | Default | Example | Description |
+|-----------|---------|---------|-------------|
+| Cmodel.tablespec.ra.col | None | 3 | Column (zero based) containing the RA. |
+| Cmodel.tablespec.ra.units | None | deg | RA units (Must confirm to degrees). |
+| Cmodel.tablespec.dec.col | None | 4 | Column (zero based) containing the Declination. |
+| Cmodel.tablespec.dec.units | None | deg | Declination units (Must confirm to degrees). |
+| Cmodel.tablespec.flux.col | None | 10 | Column (zero based) containing the flux. |
+| Cmodel.tablespec.flux.units | None | Jy | Flux units (Must conform to Jy). |
+| Cmodel.tablespec.majoraxis.col | None | 6 | Column (zero based) containing the major axis. |
+| Cmodel.tablespec.majoraxis.units | None | arcsec | Major axis units (must confirm to degrees). |
+| Cmodel.tablespec.minoraxis.col | None | 7 | Column (zero based) containing the minor axis. |
+| Cmodel.tablespec.minoraxis.units | None | arcsec | Major axis units (must conform to degrees). |
+| Cmodel.tablespec.posangle.col | None | 5 | Column (zero based) containing the position angle. |
+| Cmodel.tablespec.posangle.units | None | rad | Position angle units (must confirm to degrees). |
+| Cmodel.tablespec.spectralindex.col | None | 12 | Column (zero based) containing the spectral index. |
+| Cmodel.tablespec.spectralcurvature.col | None | 13 | Column (zero based) containing the spectral curvature. |
+
 Note: Neither spectral index or curvature require units.
 
-Configuration Example
-Example 1
-This first example demonstrates configuration using the Sky Model Data Service as the global sky model source.
+[Jump to top](#)
 
+# Configuration Example
+## Example 1
+
+This first example demonstrates configuration using the Sky Model Data Service as the global sky model source.
+```
 # The below specifies the GSM source is the Sky Model Service
 Cmodel.gsm.database       = dataservice
 Cmodel.gsm.locator_host   = localhost
@@ -102,9 +111,12 @@ Cmodel.nterms             = 3
 # Output specific parameters
 Cmodel.output             = casa
 Cmodel.filename           = image_10uJy.skymodel
-Example 2
-This second example demonstrates configuration using an output file from the VOTable source finder as the global sky model source.
+```
 
+## Example 2
+
+This second example demonstrates configuration using an output file from the VOTable source finder as the global sky model source.
+```
 # The below specifies the GSM source is a duchamp output file
 Cmodel.gsm.database       = votable
 Cmodel.gsm.file           = duchamp-fitResults.xml
@@ -124,3 +136,6 @@ Cmodel.nterms             = 3
 # Output specific parameters
 Cmodel.output             = casa
 Cmodel.filename           = image_10mJy.skymodel
+```
+
+[Jump to top](#)
