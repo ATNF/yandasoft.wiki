@@ -1,12 +1,15 @@
 # [> Selavy](https://github.com/ATNF/yandasoft/wiki/Selavy)
 
-A summary of the different types of preprocessing available to Selavy. This refers to work done on the image prior to source-finding, to enhance the detectability of objects. Some of these algorithms are from the Duchamp source-finder, and are described in the [Duchamp User’s Guide](https://www.atnf.csiro.au/people/Matthew.Whiting/Duchamp/DuchampUserGuide.pdf) and [Whiting (2012), MNRAS 421, 3242](https://onlinelibrary.wiley.com/doi/full/10.1111/j.1365-2966.2012.20548.x).
-
 # Page contents
 
+* [Summary](#summary)
 * [À trous wavelet reconstruction](#%C3%80-trous-wavelet-reconstruction)
 * [Smoothing](#smoothing)
 * [2D1D Wavelet reconstruction](#2d1d-wavelet-reconstruction)
+
+# Summary
+
+A summary of the different types of preprocessing available to Selavy. This refers to work done on the image prior to source-finding, to enhance the detectability of objects. Some of these algorithms are from the Duchamp source-finder, and are described in the [Duchamp User’s Guide](https://www.atnf.csiro.au/people/Matthew.Whiting/Duchamp/DuchampUserGuide.pdf) and [Whiting (2012), MNRAS 421, 3242](https://onlinelibrary.wiley.com/doi/full/10.1111/j.1365-2966.2012.20548.x).
 
 # À trous wavelet reconstruction
 ## Algorithm details
