@@ -1,5 +1,9 @@
 [Link to parent]()
 
+# Contents
+
+*
+
 A summary of the different types of preprocessing available to Selavy. This refers to work done on the image prior to source-finding, to enhance the detectability of objects. Some of these algorithms are from the Duchamp source-finder, and are described in the [Duchamp User’s Guide](https://www.atnf.csiro.au/people/Matthew.Whiting/Duchamp/DuchampUserGuide.pdf) and [Whiting (2012), MNRAS 421, 3242](https://onlinelibrary.wiley.com/doi/full/10.1111/j.1365-2966.2012.20548.x).
 
 # À trous wavelet reconstruction
@@ -53,12 +57,14 @@ The version of the algorithm being used is a specially-constructed version provi
 
 | Parameter | Type | Default | Explanation |
 |-----------|------|---------|-------------|
-recon2D1D	bool	false	Whether to use the 2D1D algorithm
-recon2D1D.snrRecon	float	3.0	The signal-to-noise threshold applied to the wavelet coefficients
-recon2D1D.useDuchampStats	bool	false	Whether to find the stats in the same way as the Duchamp algorithms.If false, the rms of the wavelet array is used in combination with snrRecon
-recon2D1D.minXYscale	int	1	The minimum spatial scale to be considered in the reconstruction
-recon2D1D.maxXYscale	int	-1	The maximum spatial scale to be considered in the reconstruction. If negative, the maximum possible is used - ln_2(min(xdim,ydim))
-recon2D1D.minZscale	int	1	The minimum spectral scale to be considered in the reconstruction
-recon2D1D.maxZscale	int	-1	The maximum spectral scale to be considered in the reconstruction. If negative, the maximum possible is used - ln_2(zdim)
-recon2D1D.enforcePositivity	bool	true	Whether to set negative values in the output result to zero.
-recon2D1D.maxIter	int	1	The maximum number of iterations of the algorithm
+| recon2D1D | bool | false | Whether to use the 2D1D algorithm. |
+| recon2D1D.snrRecon | float | 3.0 | The signal-to-noise threshold applied to the wavelet coefficients. |
+| recon2D1D.useDuchampStats | bool | false | Whether to find the stats in the same way as the Duchamp algorithms.If false, the rms of the wavelet array is used in combination with snrRecon. |
+| recon2D1D.minXYscale | int | 1 | The minimum spatial scale to be considered in the reconstruction. |
+| recon2D1D.maxXYscale | int | -1 | The maximum spatial scale to be considered in the reconstruction. If negative, the maximum possible is used - `ln_2(min(xdim,ydim))`. |
+| recon2D1D.minZscale | int | 1 | The minimum spectral scale to be considered in the reconstruction. |
+| recon2D1D.maxZscale | int | -1 | The maximum spectral scale to be considered in the reconstruction. If negative, the maximum possible is used - `ln_2(zdim)`. |
+| recon2D1D.enforcePositivity | bool | true | Whether to set negative values in the output result to zero. |
+| recon2D1D.maxIter | int | 1 | The maximum number of iterations of the algorithm. |
+
+[Jump to top](#)
