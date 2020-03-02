@@ -58,23 +58,32 @@ All parameters from Duchamp can be provided in an input parameter set, although 
 | beamArea | float | 10.0 | The area of the beam in pixels. This parameter is only used when the image does not provide beam information. When this is used, a circular beam is assumed. |
 | beamFWHM | float | -1.0 | The FWHM of the beam in pixels. This parameter is only used when the image does not provide beam information. When this is used, a circular beam is assumed. This value takes precedence over beamArea but is ignored if negative (the default). |
 | spectralUnits | string | no default | The units desired for the spectral axis. If no value is given, the units in the image header are used. |
-| spectralType | string | no default | An alternative WCS type that the spectral axis is to be expressed in. If no value is given, the type held by the image header is used. The specification should conform to the standards described in Greisen et al (2006), although it is possible to provide just the first four letters (the ‘S-type’, e.g. ‘VELO’).
-restFrequency	float	-1.0	If provided, this will be used in preference to the rest frequency given in the image header. If not provided, the image header value will be used if required.
-Control switches
+| spectralType | string | no default | An alternative WCS type that the spectral axis is to be expressed in. If no value is given, the type held by the image header is used. The specification should conform to the standards described in [Greisen et al (2006)](https://ui.adsabs.harvard.edu/abs/2006A&A...446..747G/abstract), although it is possible to provide just the first four letters (the ‘S-type’, e.g. ‘VELO’). |
+| restFrequency | float | -1.0 | If provided, this will be used in preference to the rest frequency given in the image header. If not provided, the image header value will be used if required. |
+
+[Jump to top](#)
+
+## Control switches
+
 The following table lists parameters that control different modes of Selavy. They are not switched on by default.
 
-Parameter	Type	Default	Description
-flagATrous	bool	false	Use the à trous wavelet reconstruction algorithm prior to source-finding. See the Preprocessing page for details.
-flagSmooth	bool	false	Use spectral or spatial smoothing prior to source-finding. See the Preprocessing page for details.
-recon2D1D	bool	false	Use the 2D1D wavelet reconstruction algorithm (provided by WALLABY). See the Preprocessing page for details.
-Weights	bool	false	If true, scale the fluxes in the image by the normalised weights, to remove sensitivity varations. See the Thresholds page for details.
-VariableThreshold	bool	false	If true, use a sliding box to find the noise local to a pixel and set the (spatially-varying) detection threshold accordingly. See the Thresholds page for details.
-optimiseMask	bool	false	Whether to use the mask optimisation algorithm to optimally increase the size of each object. See the Postprocessing page for details.
-extractSpectra	bool	false	Extract a spectrum (to a CASA image) for each detected source. See the Extraction page for details.
-extractNoiseSpectra	bool	false	Extract a noise spectrum (to a CASA image) for each detected source. See the Extraction page for details.
-Fitter.doFit	bool	false	Fit Gaussian components to objects detected in a two-dimensional image. See the Postprocessing page for details.
-Distributed processing
-Description
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| flagATrous | bool | false | Use the à trous wavelet reconstruction algorithm prior to source-finding. See the Preprocessing page (TODO: put link here) for details. |
+| flagSmooth | bool | false | Use spectral or spatial smoothing prior to source-finding. See the Preprocessing page (TODO: put link here) for details. |
+| recon2D1D | bool | false | Use the 2D1D wavelet reconstruction algorithm (provided by WALLABY). See the Preprocessing page (TODO: put link here) for details. |
+| Weights | bool | false | If true, scale the fluxes in the image by the normalised weights, to remove sensitivity varations. See the Thresholds (TODO: put link here) page for details. |
+| VariableThreshold | bool | false | If true, use a sliding box to find the noise local to a pixel and set the (spatially-varying) detection threshold accordingly. See the Thresholds page (TODO: put link here) for details. |
+| optimiseMask | bool | false | Whether to use the mask optimisation algorithm to optimally increase the size of each object. See the Postprocessing page (TODO: put link here) for details. |
+| extractSpectra | bool | false | Extract a spectrum (to a CASA image) for each detected source. See the Extraction page (TODO: put link here) for details. |
+| extractNoiseSpectra | bool | false | Extract a noise spectrum (to a CASA image) for each detected source. See the Extraction page (TODO: put link here) for details. |
+| Fitter.doFit | bool | false | Fit Gaussian components to objects detected in a two-dimensional image. See the Postprocessing page (TODO: put link here) for details. |
+
+[Jump to top](#)
+
+# Distributed processing
+## Description
+
 The primary innovation in the ASKAPsoft implementation has been to allow distributed processing of images, to test the likely functionality of pipeline processing. The image is split up into subimages according to a user-specified scheme (the user provides the number of subdivisions in the x-, y- and z-directions). Neighbouring subimages can be overlapped by a certain amount (which may be desirable, particularly in the case of variable thresholds - see below).
 
 Processing is performed under a master-worker framework, where a single master process coordinates the processing, and each worker handles a single subimage. Each of these subimages is searched independently, then the worker sends the list of detected sources to the master process. Once the master has accumulated the full set of detected sources, objects near the overlap regions are merged (if necessary) and have their parameters recalculated. The results are then written out.
