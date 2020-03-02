@@ -19,13 +19,13 @@
         * [Component parset](#component-parset)
     * [Parameters for fitting](#parameters-for-fitting)
 * [Spectral index & curvature](#spectral-index--curvature)
-    * [Measuring spectral terms from Taylor-term images]()
-    * [Measuring spectral terms from a cube]()
-    * [Thresholding the reporting of spectral terms]()
-    * [Parameters for spectral term measurement]()
-* [Rotation Measure Synthesis]()
-    * [Description of the algorithm]()
-    * [Parameters for Rotation Measure Synthesis]()
+    * [Measuring spectral terms from Taylor-term images](#measuring-spectral-terms-from-taylor-term-images)
+    * [Measuring spectral terms from a cube](#measuring-spectral-terms-from-a-cube)
+    * [Thresholding the reporting of spectral terms](#thresholding-the-reporting-of-spectral-terms)
+    * [Parameters for spectral term measurement](#parameters-for-spectral-term-measurement)
+* [Rotation measure synthesis](#rotation-measure-synthesis)
+    * [Description of the algorithm](#description-of-the-algorithm)
+    * [Parameters for rotation measure synthesis](#parameters-for-rotation-measure-synthesis)
 
 Once the list of detected objects has been obtained, there are several post-processing steps that can be utilised. We describe here mask optimisation, two-dimensional component fitting, and spectral index & curvature measurement.
 
