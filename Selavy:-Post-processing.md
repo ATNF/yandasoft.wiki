@@ -302,7 +302,7 @@ The user can request that a component parset be created, showing the fitted comp
 | Selavy.outputComponentParset | bool | false | Whether to write out a component parset. |
 | Selavy.outputComponentParset.filename | string | \<No default\> | The name of the file to which the component parset should be written. |
 | Selavy.outputComponentParset.maxNumComponents | int | -1 | The maximum number of components to be written to the parset. If negative (the default), all will be written. |
-| Selavy.outputComponentParset.referenceDirection | vector\<string\> | “” | The direction that is used as the reference (tangent point), from which the positions are calculated as l & m coordinates. If left blank, the image centre position will be used. This should be in the same format as given for the direction parameters in (cimager) (ie. a 3-element vector). |
+| Selavy.outputComponentParset.<br>referenceDirection | vector\<string\> | “” | The direction that is used as the reference (tangent point), from which the positions are calculated as l & m coordinates. If left blank, the image centre position will be used. This should be in the same format as given for the direction parameters in (cimager) (ie. a 3-element vector). |
 | Selavy.outputComponentParset.reportSize | bool | true | If true, the fitted shape of the components is written to the parset. If false, they are written as point sources. |
 
 [Jump to top](#)
