@@ -92,25 +92,31 @@ The `objectList` parameter applies to the noise spectra as well.
 
 # Moment-map extraction
 
-Similar facilities exist for creating and extracting moment maps for spectral-line detections. This is capable of creating the total intensity (moment-0) map, the intensity-weighted mean velocity field (moment-1 map) and the intensity-weighted velocity dispersion (moment-2 map). The default behaviour is to produce all three, although one may use the moments parameter to select individual maps (e.g. moments=[0,1] to select just the total intensity and mean velocity field maps).
+Similar facilities exist for creating and extracting moment maps for spectral-line detections. This is capable of creating the total intensity (moment-0) map, the intensity-weighted mean velocity field (moment-1 map) and the intensity-weighted velocity dispersion (moment-2 map). The default behaviour is to produce all three, although one may use the `moments` parameter to select individual maps (e.g. `moments=[0,1]` to select just the total intensity and mean velocity field maps).
 
-There is one key choice to be made that affects the appearance of these maps, and that is what voxels to include in the calculations. By setting useDetectedPixels=true, the only pixels included in the calculations will be those that actually form part of the detected object. Pixels that do not form part of the object are masked in the final images. If useDetectedPixels=false, then the moment maps will be made with all pixels within the channel range of the detected object, whether or now they formed part of that object.
+There is one key choice to be made that affects the appearance of these maps, and that is what voxels to include in the calculations. By setting `useDetectedPixels=true`, the only pixels included in the calculations will be those that actually form part of the detected object. Pixels that do not form part of the object are masked in the final images. If `useDetectedPixels=false`, then the moment maps will be made with all pixels within the channel range of the detected object, whether or now they formed part of that object.
 
-The spatial size of the maps is determined in one of two ways. If spatialMethod=box, then the spatial size is at least the size of the detected object, padded out on each side by a given number of pixels if desired (by using the padSize parameter). If spatialMethod=fullfield, then the full spatial size of the input cube is used.
+The spatial size of the maps is determined in one of two ways. If `spatialMethod=box`, then the spatial size is at least the size of the detected object, padded out on each side by a given number of pixels if desired (by using the `padSize` parameter). If `spatialMethod=fullfield`, then the full spatial size of the input cube is used.
 
-The output filenames can be specified using a special wildcard: ‘%m’ will be replaced with the moment number, so that if one provides momentOutputBase=myImage_mom%m, then the first object’s moment-0 map will go into myImage_mom0_1 and its moment-1 map will go to myImage_mom1_1. As above, the object ID is appended to the base name in the form “_ID”.
+The output filenames can be specified using a special wildcard: `%m` will be replaced with the moment number, so that if one provides `momentOutputBase=myImage_mom%m`, then the first object’s moment-0 map will go into myImage_mom0_1 and its moment-1 map will go to myImage_mom1_1. As above, the object ID is appended to the base name in the form `_ID`.
 
-Parameters for moment-map extraction
-Parameter	Type	Default	Explanation
-extractMomentMap	bool	false	Whether to extract moment maps.
-extractMomentMap.imagetype	string	casa	Type of image to create when extracting. Can be either “casa” or “fits” - anything else will throw an error
-extractMomentMap.spectralCube	vector<string>	[]	As above. If more than one cube is given, only the first is used.
-extractMomentMap.momentOutputBase	string	“”	Base name for the moment maps. If more than one moment is being used, use ‘%m’ to represent the moment number. The name is appended with “_ID”, where ID is the object ID number.
-extractMomentMap.moments	vector<int>	[0]	Which moment maps to create.
-extractMomentMap.spatialMethod	string	box	Either “box” (cutout is restricted to the immediate vicinity of the detection, padded by padSize), or “fullfield” (the entire spatial size of the input cube).
-extractMomentMap.padSize	int	5	When using spatialMethod=box, a border of this many pixels is added to the edges of the image, surrounding the spatial extent of the detection.
-extractMomentMap.useDetectedPixels	bool	true	Whether to just use the detected pixels in calculating the moment maps (true) or to use all pixels within the detected object’s spectral range.
-Cubelet extraction
+## Parameters for moment-map extraction
+
+| Parameter | Type | Default | Explanation |
+|-----------|------|---------|-------------|
+| extractMomentMap | bool | false | Whether to extract moment maps. |
+| extractMomentMap.<br>imagetype | string | casa | Type of image to create when extracting. Can be either `casa` or `fits` - anything else will throw an error. |
+| extractMomentMap.<br>spectralCube | vector<br>\<string\> | [] | As above. If more than one cube is given, only the first is used. |
+| extractMomentMap.<br>momentOutputBase | string | “” | Base name for the moment maps. If more than one moment is being used, use `%m` to represent the moment number. The name is appended with `_ID`, where ID is the object ID number. |
+| extractMomentMap.<br>moments | vector<int> | [0] | Which moment maps to create. |
+| extractMomentMap.<br>spatialMethod | string | box | Either `box` (cutout is restricted to the immediate vicinity of the detection, padded by `padSize`), or `fullfield` (the entire spatial size of the input cube). |
+| extractMomentMap.<br>padSize | int | 5 | When using `spatialMethod=box`, a border of this many pixels is added to the edges of the image, surrounding the spatial extent of the detection. |
+| extractMomentMap.<br>useDetectedPixels | bool | true | Whether to just use the detected pixels in calculating the moment maps (true) or to use all pixels within the detected object’s spectral range. |
+
+[Jump to top](#)
+
+# Cubelet extraction
+
 The final form of data product extraction is to extract ‘cubelets’ - cutout cubes surrounding the detected object. These have no processing applied to them other than the trimming, and so provide a way of looking at the data directly relevant to the detected object without having to load the entire input image cube.
 
 The cubelet size is taken from the outer dimensions of the detected object, and can be padded by a certain number of pixels in the spatial and spectral directions. To specify the padding amount, use the padSize parameter, giving a vector with two elements. The first is the pad size used in the spatial direction, the second is for the spectral direction. If only one value is given it is applied to both directions.
