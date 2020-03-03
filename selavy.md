@@ -7,4 +7,4 @@ Selavy, the source-finding and analysis package supports analysis of processed r
 * [Thresholds](https://github.com/ATNF/yandasoft/wiki/Selavy:-Thresholds)
 * [Post processing](https://github.com/ATNF/yandasoft/wiki/Selavy:-Post-processing)
 * [Extraction of spectra, images and cubelets](https://github.com/ATNF/yandasoft/wiki/Selavy:-Extraction-of-spectra,-images-and-cubelets)
-* [Exclusions from Duchamp]()
+* [Exclusions from Duchamp](https://github.com/ATNF/yandasoft/wiki/Selavy:-Exclusions-from-Duchamp)
