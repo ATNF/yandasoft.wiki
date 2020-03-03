@@ -32,7 +32,7 @@ Its main functionalities are listed below. Please click the link to read more ab
 * [`selavy`: Source detection tools.](https://github.com/ATNF/yandasoft/wiki/selavy)
 
 # License
-TODO: Add license info here
+[CSIRO Open Source Software Licence Agreement]()
 
 # Disclaimer
 TODO: Add disclaimer here
