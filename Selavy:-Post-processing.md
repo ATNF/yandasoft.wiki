@@ -246,27 +246,28 @@ The columns provided are:
 
 If no fit was made (see components 1a and 1b in the example above), the Gaussian parameters are taken from the initial estimate, while those parameters relating to the quality of the fit are set to zero (for RMS, Nfree etc) or 999 (chisq).
 
-A VOTable version of the fit results is also produced, with a .xml suffix. This is always produced whenever the fit results file is produced.
+A VOTable version of the fit results is also produced, with a `.xml` suffix. This is always produced whenever the fit results file is produced.
 
-As well as the “best” fit catalogue, a catalogue of fit results is written for each fitType considered (out of ‘full’,’psf’,’shape’ and ‘height’). These will be named, for instance, selavy-results.fitResults.full.txt.
+As well as the “best” fit catalogue, a catalogue of fit results is written for each `fitType` considered (out of `full`,`psf`,`shape` and `height`). These will be named, for instance, `selavy-results.fitResults.full.txt`.
 
 Two types of annotation files will also be produced:
 
-Fitted components - a Karma/CASA/DS9 annotation (region) file showing the fitting results (each Gaussian component is indicated by an ellipse given by the major & minor axes and position angle of the component). These are named in the same way as the fit results file, but with a .ann/.crf/.reg extension respectively. Whether these are produced is governed by the flagKarma/flagCasa/flagDS9 parameters (see Selavy Basics for details).
-fitBoxAnnotationFile [selavy-fitResults.boxes.ann] - an annotation file showing the boxes used for the Gaussian fitting (if boxes were not used, ie. fitJustDetection=true, this file is not created).
+Fitted components - a Karma/CASA/DS9 annotation (region) file showing the fitting results (each Gaussian component is indicated by an ellipse given by the major & minor axes and position angle of the component). These are named in the same way as the fit results file, but with a `.ann`/`.crf`/`.reg` extension respectively. Whether these are produced is governed by the `flagKarma`/`flagCasa`/`flagDS9` parameters (see Selavy Basics for details).
+`fitBoxAnnotationFile` [selavy-fitResults.boxes.ann] - an annotation file showing the boxes used for the Gaussian fitting (if boxes were not used, ie. `fitJustDetection=true`, this file is not created).
 
 [Jump to top](#)
 
 ### Component parset
 
-The user can request that a component parset be created, showing the fitted components. Such a file could be used in tasks such as ccalibrator, for self-calibration, or csimulator. This file is created by providing a filename with the Selavy.outputComponentParset parameter. By default, all components are written, but you can specify a maximum number to be included using the Selavy.outputComponentParset.maxNumComponents parameter (the list is ordered by flux, so that the brightest ones are written first). The shape of the components is included by default, but you can force them to be point sources by setting Selavy.outputComponentParset.reportSize=false. See csimulator for details on how components should be specified.
+The user can request that a component parset be created, showing the fitted components. Such a file could be used in tasks such as ccalibrator, for self-calibration, or csimulator. This file is created by providing a filename with the `Selavy.outputComponentParset` parameter. By default, all components are written, but you can specify a maximum number to be included using the `Selavy.outputComponentParset.maxNumComponents` parameter (the list is ordered by flux, so that the brightest ones are written first). The shape of the components is included by default, but you can force them to be point sources by setting `Selavy.outputComponentParset.reportSize=false`. See csimulator for details on how components should be specified.
 
 [Jump to top](#)
 
 ## Parameters for fitting
 
-Parameter	Type	Default	Description
-Basic control parameters	 	 	 
+| Parameter | Type | Default | Explanation |
+|-----------|------|---------|-------------|
+| Basic control parameters	 	 	 |
 Selavy.distribFit	bool	true	If true, the edge sources are distributed by the master node to the workers for fitting. If false, the master node does all the fitting.
 Selavy.Fitter.doFit	bool	false	Whether to fit Gaussian components to the detections
 Selavy.Fitter.fitJustDetection	bool	true	Whether to use just the detected pixels in finding the fit. If false, a rectangular box is used.
