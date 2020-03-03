@@ -191,33 +191,33 @@ Several files are produced to show the results of the Gaussian fitting. The firs
 ```
 The columns are:
 
-island_ID and component_ID are the unique identifiers of the component, and the island from which it comes. These are of the form “SB<SBID>_island_<NUM>” and “SB<SBID>_component_<NUM><CMP>”, where <SBID> is the numerical scheduling block ID provided by Selavy.sbid, <NUM> is the island numerical identifier, and <CMP> is one or more characters indicating the order of components for that island. These will be a-z for the first 26, then aa-zz, then aaa-zzz and so forth. If no scheduling block ID is provided, the “SB<SBID>_” prefix will be omitted.
-The position is indicated by the component_name (J2000 IAU format), as well as HMS/DMS-format strings and decimal degree values for both RA and DEC. Errors in the position are also given, derived from the errors in the fitting.
-freq shows the frequency of the image.
-The peak and integrated fluxes are shown, with their errors.
-The size and orientation of the fitted Gaussian is shown by the major and minor axes (FWHM) and the position angle of the major axis. This is shown for the fitted values (maj_axis et al), their errors (maj_axis_err et al), and their deconvolved values given the image’s restoring beam (maj_axis_deconv et al) along with errors.
-The quality of the fit is shown by chi_squared_fit and rms_fit_gauss.
-The fitted spectral index and spectral curvature are shown when calculated. This is only done when the appropriate flags are set - see Spectral Terms. Errors are given for these as well. If a value is not given - either the fitting failed, or it falls below one of the thresholds for the spectral terms - then the value in this column will be -99, with a zero error.
-rms_image shows the measurement of the local noise.
-Several flags are reported:
-has_siblings is true if the component is one of many fitted to the same island
-fit_is_estimate is true if the fit failed for some reason - the reported values for the component parameters come from the initial estimate
-spectral_index_from_TT shows that the spectral index & curvature were calculated from Taylor-term images (if true) or the continuum cube (if false).
-The as-yet unnamed flag_c4 indicates that the fitted component is formally bad - it doesn’t meet the chi-squared criterion, but is the best fit possible.
+* `island_ID` and `component_ID` are the unique identifiers of the component, and the island from which it comes. These are of the form `SB<SBID>_island_<NUM>` and `SB<SBID>_component_<NUM><CMP>`, where `<SBID>` is the numerical scheduling block ID provided by `Selavy.sbid`, `<NUM>` is the island numerical identifier, and `<CMP>` is one or more characters indicating the order of components for that island. These will be a-z for the first 26, then aa-zz, then aaa-zzz and so forth. If no scheduling block ID is provided, the `SB<SBID>_` prefix will be omitted.
+* The position is indicated by the `component_name` (J2000 IAU format), as well as HMS/DMS-format strings and decimal degree values for both RA and DEC. Errors in the position are also given, derived from the errors in the fitting.
+* `freq` shows the frequency of the image.
+* The peak and integrated fluxes are shown, with their errors.
+* The size and orientation of the fitted Gaussian is shown by the major and minor axes (FWHM) and the position angle of the major axis. This is shown for the fitted values (`maj_axis` et al), their errors (`maj_axis_err` et al), and their deconvolved values given the image’s restoring beam (`maj_axis_deconv` et al) along with errors.
+* The quality of the fit is shown by `chi_squared_fit` and `rms_fit_gauss`.
+* The fitted spectral index and spectral curvature are shown when calculated. This is only done when the appropriate flags are set - see Spectral Terms. Errors are given for these as well. If a value is not given - either the fitting failed, or it falls below one of the thresholds for the spectral terms - then the value in this column will be -99, with a zero error.
+* `rms_image` shows the measurement of the local noise.
+* Several flags are reported:
+    * `has_siblings` is true if the component is one of many fitted to the same island.
+    * `fit_is_estimate` is true if the fit failed for some reason - the reported values for the component parameters come from the initial estimate.
+    * `spectral_index_from_TT` shows that the spectral index & curvature were calculated from Taylor-term images (if true) or the continuum cube (if false).
+    * The as-yet unnamed `flag_c4` indicates that the fitted component is formally bad - it doesn’t meet the chi-squared criterion, but is the best fit possible.
 
 [Jump to top](#)
 
 ### Annotation files & maps of components
 
-Along with the components catalogue, a matching Karma/CASA/DS9 annotation (region) file will be produced showing the location & size of the components (each Gaussian component is indicated by an ellipse given by the major & minor axes and position angle of the component). These are named in the same way as the catalogue file, but with a .ann/.crf/.reg extension respectively. Whether these are produced is governed by the flagKarma/flagCasa/flagDS9 parameters (see Selavy Basics for details).
+Along with the components catalogue, a matching Karma/CASA/DS9 annotation (region) file will be produced showing the location & size of the components (each Gaussian component is indicated by an ellipse given by the major & minor axes and position angle of the component). These are named in the same way as the catalogue file, but with a .ann/.crf/.reg extension respectively. Whether these are produced is governed by the `flagKarma`/`flagCasa`/`flagDS9` parameters (see Selavy Basics for details).
 
-By setting Fitter.writeComponentMap=true (the default), an image is made showing just the fitted Gaussian components. This is the “component map”. At the same time, a residual map (input image with the component map subtracted) is created. These default to being FITS files, unless Fitter.imagetype=casa is given. If imagename is the input image given to Selavy, the name of these images will be componentMap_*imagename*.fits and componentResidual_*imagename*.fits (with no ”.fits” extension for casa images),
+By setting `Fitter.writeComponentMap=true` (the default), an image is made showing just the fitted Gaussian components. This is the “component map”. At the same time, a residual map (input image with the component map subtracted) is created. These default to being FITS files, unless `Fitter.imagetype=casa` is given. If `imagename` is the input image given to Selavy, the name of these images will be `componentMap_*imagename*.fits` and `componentResidual_*imagename*.fits` (with no `.fits` extension for casa images),
 
 [Jump to top](#)
 
 ### General fit results catalogue
 
-A similar output file is the fit Results catalogue. This is only produced when writeFitResults=true. This shows the fit results with a different emphasis (this is the original method of showing the fit results in Selavy). This too takes its name from the Selavy.resultsFile parameter, replacing the .txt extension with .fitResults.txt. An example start for the file is as follows below.
+A similar output file is the fit Results catalogue. This is only produced when `writeFitResults=true`. This shows the fit results with a different emphasis (this is the original method of showing the fit results in Selavy). This too takes its name from the `Selavy.resultsFile` parameter, replacing the `.txt` extension with `.fitResults.txt`. An example start for the file is as follows below.
 ```
 #    ID           Name         RA        DEC       X       Y    F_int     F_peak F_int(fit)  F_pk(fit) Maj(fit) Min(fit) PA(fit) maj_axis_err min_axis_err  pos_ang_err Maj(fit_deconv) Min(fit_deconv) PA(fit_deconv) maj_axis_deconv_err min_axis_deconv_err pos_ang_deconv_err   Alpha    Beta spectral_index_err spectral_curvature_err Chisq(fit) RMS(image)   RMS(fit) Nfree(fit) NDoF(fit) NPix(fit) NPix(obj) fit_is_estimate
 #    --             --      [deg]      [deg]   [pix]   [pix]    [mJy] [mJy/beam]      [mJy] [mJy/beam] [arcsec] [arcsec]   [deg]     [arcsec]     [arcsec]        [deg]        [arcsec]        [arcsec]          [deg]            [arcsec]            [arcsec]              [deg]      --      --                 --                     --         -- [mJy/beam] [mJy/beam]         --        --        --        --
@@ -232,17 +232,18 @@ A similar output file is the fit Results catalogue. This is only produced when w
 ```
 The columns provided are:
 
-ID is a unique ID for the component. It comprises the ID number of the island, plus one or more characters indicating the order of components for that island. These will be a-z for the first 26, then aa-zz, then aaa-zzz and so forth.
-Name is the name taken from the island.
-RA, Dec, X and Y are the world and pixel locations of the component.
-F_int and F_peak are values for the island as calculated by the Duchamp code, and reported in the Duchamp results file given by Selavy.outFile. These are the same for each comonent of that island.
-F_int(fit) and F_pk(fit) are the integrated & peak fluxes from the fitted Gaussians.
-Alpha and Beta are the spectral index and spectral curvature terms (with associated errors). These are only provided when the appropriate flags are set - see Spectral Terms.
-Maj, Min and P.A. are the major and minor FWHMs and the position angle of the fitted Gaussian, quoted for both the fit and the fit deconvolved by the beam, with errors for each version.
-The goodness of fit is indicated by the Chisq(fit) and RMS(fit) values, while RMS(image) gives the local noise surrounding the object.
-Nfree(fit) is the number of free parameters in the fit, and NDoF(fit) is the number of degrees of freedom.
-Npix(fit) is the number of pixels used in doing the fit, and Npix(obj) is the number of pixels in the object itself (ie. detected pixels).
-A value of 1 in the fit_is_estimate column indicates that the “fitted” parameters come from the initial estimate (the fitting procedure failed for some reason).
+* `ID` is a unique ID for the component. It comprises the ID number of the island, plus one or more characters indicating the order of components for that island. These will be a-z for the first 26, then aa-zz, then aaa-zzz and so forth.
+* `Name` is the name taken from the island.
+* `RA`, `Dec`, `X` and `Y` are the world and pixel locations of the component.
+* `F_int` and `F_peak` are values for the island as calculated by the Duchamp code, and reported in the Duchamp results file given by `Selavy.outFile`. These are the same for each component of that island.
+* `F_int(fit)` and `F_pk(fit)` are the integrated & peak fluxes from the fitted Gaussians.
+* `Alpha` and `Beta` are the spectral index and spectral curvature terms (with associated errors). These are only provided when the appropriate flags are set - see Spectral Terms.
+* `Maj`, `Min` and `P.A.` are the major and minor FWHMs and the position angle of the fitted Gaussian, quoted for both the fit and the fit deconvolved by the beam, with errors for each version.
+* The goodness of fit is indicated by the `Chisq(fit)` and `RMS(fit)` values, while RMS(image) gives the local noise surrounding the object.
+* `Nfree(fit)` is the number of free parameters in the fit, and `NDoF(fit)` is the number of degrees of freedom.
+* `Npix(fit)` is the number of pixels used in doing the fit, and `Npix(obj)` is the number of pixels in the object itself (ie. detected pixels).
+* A value of 1 in the `fit_is_estimate` column indicates that the “fitted” parameters come from the initial estimate (the fitting procedure failed for some reason).
+
 If no fit was made (see components 1a and 1b in the example above), the Gaussian parameters are taken from the initial estimate, while those parameters relating to the quality of the fit are set to zero (for RMS, Nfree etc) or 999 (chisq).
 
 A VOTable version of the fit results is also produced, with a .xml suffix. This is always produced whenever the fit results file is produced.
