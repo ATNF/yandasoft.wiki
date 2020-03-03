@@ -42,7 +42,4 @@ There are 2 ways to get Yandasoft:
 # About us
 [ASKAP (Australian Square Kilometre Array Pathfinder)](https://www.csiro.au/en/Research/Facilities/ATNF/ASKAP) is one of the telescopes managed by [ATNF (Australia Telescope National Facility)](https://www.csiro.au/en/Research/Facilities/ATNF/About-ATNF), which is part of [CSIRO (The Commonwealth Scientific and Industrial Research Organisation)](https://www.csiro.au/), an Australian federal government agency responsible for scientific research.
 
-# Acknowledgement
-TODO: Add info on funding
-
 [Jump to top](#)
