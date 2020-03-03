@@ -271,7 +271,7 @@ The user can request that a component parset be created, showing the fitted comp
 | Selavy.distribFit | bool | true | If true, the edge sources are distributed by the master node to the workers for fitting. If false, the master node does all the fitting. |
 | Selavy.Fitter.<br>doFit | bool | false | Whether to fit Gaussian components to the detections. |
 | Selavy.Fitter.<br>fitJustDetection | bool | true | Whether to use just the detected pixels in finding the fit. If false, a rectangular box is used. |
-| Selavy.Fitter.<br>fitTypes | vector\<string\> | [full,psf] | A vector of labels for the types of fit to be done. The input format needs to be a comma-separated list enclosed by square brackets (as in the default). The possible options are `full`, `psf`, `shape`, or `height`. See text above for details. |
+| Selavy.Fitter.<br>fitTypes | vector<br>\<string\> | [full,psf] | A vector of labels for the types of fit to be done. The input format needs to be a comma-separated list enclosed by square brackets (as in the default). The possible options are `full`, `psf`, `shape`, or `height`. See text above for details. |
 | Selavy.Fitter.<br>maxNumGauss | int | 4 | The maximum number of Gaussians to fit to a single detection. Ignored if `numGaussFromGuess=true`. |
 | Selavy.Fitter.<br>boxPadSize | int | 3 | When `fitJustDetection=false`, a border of at least this size is added around the detection to create a rectangular box in which the fitting is done. |
 | Selavy.Fitter.<br>stopAfterFirstGoodFit | bool | true | Whether to stop the fitting when an acceptable fit is found, without considering fits with more Gaussian components. Ignored if `numGaussFromGuess=true`. |
