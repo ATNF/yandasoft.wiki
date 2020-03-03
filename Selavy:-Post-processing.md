@@ -368,42 +368,39 @@ In both the taylor-term and cube-based methods, a threshold can be applied to ei
 
 Selavy can be used to perform Rotation Measure Synthesis on the full-Stokes spectra of continuum components identified from a continuum map. The procedure follows that specified by the POSSUM survey science team, and can be described as follows:
 
-A continuum component is found in a continuum image, and fitted with a 2D Gaussian (as described above).
-Spectra are extracted from the corresponding location in Stokes I, Q, and U continuum cubes. The spectra are extracted from an NxN pixel box centred on the peak of the Gaussian (where N defaults to 5, as per the POSSUM specification). See Extraction of Spectra, Images and Cubelets for details on the method used.
-The noise spectra in Q & U are extracted and averaged together to form the QU noise spectrum. This is used for weighting (if the “variance” weightType is selected).
-The Q and U spectra are normalised by a model spectrum of Stokes I - we use either the Taylor-term expansion from the Stokes-I imaging or a low-order polynomial fit. They are then used to generate a Faraday Dispersion function (FDF) as a function of lambda-squared. The FDF is then multiplied by the model I flux at the reference wavelength.
-The location of the peak of the FDF is recorded as the rotation measure of the component, with the peak value of the FDF (multiplied again by the Stokes I model spectrum) giving the polarised intensity.
-The peak is also fitted with a three-point quadratic function, yielding a better estimate of the peak (avoiding the sampling of the Faraday depth function).
-These and other quantities are written to a polarisation catalogue, that is named in the same way as the component and island catalogues - see the description above.
-The extracted spectra of I, Q & U can also be written out to individual files, along with the FDF and RMSF arrays. These files can be either CASA or FITS format, selectable via the RMSynthesis.imagetype parameter. Unlike elsewhere, this defaults to fits. The FDF and RMSF files can each be written as either single complex-valued spectra, or separate spectra for the phase & amplitude. If FITS output is being used, the complex-valued option is not available. These files are not written for components with the polarised SNR below RMSynthesis.writeSpectra.polSNRthreshold.
+* A continuum component is found in a continuum image, and fitted with a 2D Gaussian (as described above).
+* Spectra are extracted from the corresponding location in Stokes I, Q, and U continuum cubes. The spectra are extracted from an NxN pixel box centred on the peak of the Gaussian (where N defaults to 5, as per the POSSUM specification). See Extraction of Spectra, Images and Cubelets for details on the method used.
+* The noise spectra in Q & U are extracted and averaged together to form the QU noise spectrum. This is used for weighting (if the “variance” `weightType` is selected).
+* The Q and U spectra are normalised by a model spectrum of Stokes I - we use either the Taylor-term expansion from the Stokes-I imaging or a low-order polynomial fit. They are then used to generate a **Faraday Dispersion function (FDF)** as a function of lambda-squared. The FDF is then multiplied by the model I flux at the reference wavelength.
+* The location of the peak of the FDF is recorded as the rotation measure of the component, with the peak value of the FDF (multiplied again by the Stokes I model spectrum) giving the polarised intensity.
+* The peak is also fitted with a three-point quadratic function, yielding a better estimate of the peak (avoiding the sampling of the Faraday depth function).
+* These and other quantities are written to a polarisation catalogue, that is named in the same way as the component and island catalogues - see the description above.
+* The extracted spectra of I, Q & U can also be written out to individual files, along with the FDF and RMSF arrays. These files can be either CASA or FITS format, selectable via the `RMSynthesis.imagetype` parameter. Unlike elsewhere, this defaults to `fits`. The FDF and RMSF files can each be written as either single complex-valued spectra, or separate spectra for the phase & amplitude. If FITS output is being used, the complex-valued option is not available. These files are not written for components with the polarised SNR below `RMSynthesis.writeSpectra.polSNRthreshold`.
 
 [Jump to top](#)
 
 ## Parameters for Rotation Measure Synthesis
 
-Parameter	Type	Default	Explanation
-Selavy.RMSynthesis	bool	false	Whether to run Rotation Measure Synthesis
-Selavy.RMSynthesis.cube	string or vector<string>	“”	The name of the input cube to read the continuum spectra from. This can take wildcards (“%p”) for the polarisation or be a list of cubes corresponding to at least I,Q,U. See Extraction of Spectra, Images and Cubelets for more details.
-Selavy.RMSynthesis.beamLog	string	“”	The filename of a beam log file (see Extraction of Spectra, Images and Cubelets) that can be used to correct the extracted fluxes with a channel-dependent beam. This can incorporate the “%p” wildcard.
-Selavy.RMSynthesis.boxWidth	int	5	The width (N) of the NxN box to be applied in the extraction of Stokes spectra.
-Selavy.RMSynthesis.noiseArea	float	50	The number of beam areas over which to measure the noise.
-Selavy.RMSynthesis.robust	bool	true	Whether to use robust statistics in measuring the noise.
-Selavy.RMSynthesis.writeSpectra	bool	true	Whether to write out the extracted spectra to image files on disk. This will also write out the FDF and RMSF determined from the RM Synthesis. The filenames are of the form [outputbase]_spec_[Stokes]_[objectID] for the spectra, [outputbase]_FDF_[objectID] for the FDF, and [outputbase]_RMSF_[objectID] for the RMSF.
-Selavy.RMSynthesis.writeSpectra.polSNRthreshold	float	5	Threshold on the fitted polarised flux signal-to-noise ratio, below which the spectra listed above are not written.
-Selavy.RMSynthesis.imagetype	string	casa	Type of image to create when extracting. Can be either “casa” or “fits” - anything else will throw an error.
-Selavy.RMSynthesis.outputBase	string	“”	The base name for the output files - a front-end to extractSpectra.spectralOutputBase (Extraction of Spectra, Images and Cubelets).
-Selavy.RMSynthesis.writeComplexFDF	bool	true	If true, write the FDF and RMSF spectra as single complex-valued image files. If false, the amplitude and phase of each are writtedn as separate files.
-Selavy.RMSynthesis.weightType	string	variance	The type of weighting to be used in the RM Synthesis. Can be either “variance” (each channel is weighted by the inverse square of its noise), or “uniform” (each channel has a weight of 1). Anything else defaults to “variance”.
-Selavy.RMSynthesis.modelType	string	taylor	The type of model used to represent the Stokes-I spectrum. This can be either “taylor”, in which case the Taylor-term parameters from the imaging & component fitting are used, or “poly”, in which case a low-order polynomial is used to model the spectrum.
-Selavy.RMSynthesis.modelPolyOrder	int	3	The order of the polynomial to use in the Stokes-I model fit. Only used if modelType=poly.
-Selavy.RMSynthesis.numPhiChan	int	40	Number of channels in the Faraday depth sampling vector.
-Selavy.RMSynthesis.deltaPhi	float	
-Spacing between the Faraday depth channels [rad/m2].
-Selavy.RMSynthesis.phiZero	float	
-Centre RM of the Faraday depth vector, [rad/m2].
-Selavy.RMSynthesis.polThresholdSNR	float	
-Signal-to-noise threshold (in the FDF) for a valid detection.
-Selavy.RMSynthesis.polThresholdDebias	float	
-Signal-to-noise threshold (in the FDF) above which to perform debiasing.
+| Parameter | Type | Default | Explanation |
+|-----------|------|---------|-------------|
+| Selavy.<br>RMSynthesis | bool | false | Whether to run Rotation Measure Synthesis. |
+| Selavy.<br>RMSynthesis.<br>cube | string or vector\<string\> | “” | The name of the input cube to read the continuum spectra from. This can take wildcards (“%p”) for the polarisation or be a list of cubes corresponding to at least I, Q, U. See Extraction of Spectra, Images and Cubelets for more details. |
+| Selavy.<br>RMSynthesis.<br>beamLog | string | “” | The filename of a beam log file (see Extraction of Spectra, Images and Cubelets) that can be used to correct the extracted fluxes with a channel-dependent beam. This can incorporate the “%p” wildcard. |
+| Selavy.<br>RMSynthesis.<br>boxWidth | int | 5 | The width (N) of the NxN box to be applied in the extraction of Stokes spectra. |
+| Selavy.<br>RMSynthesis.<br>noiseArea | float | 50 | The number of beam areas over which to measure the noise. |
+| Selavy.<br>RMSynthesis.<br>robust | bool | true | Whether to use robust statistics in measuring the noise. |
+| Selavy.<br>RMSynthesis.<br>writeSpectra | bool | true | Whether to write out the extracted spectra to image files on disk. This will also write out the FDF and RMSF determined from the RM Synthesis. The filenames are of the form `[outputbase]_spec_[Stokes]_[objectID]` for the spectra, `[outputbase]_FDF_[objectID]` for the FDF, and `[outputbase]_RMSF_[objectID]` for the RMSF. |
+| Selavy.<br>RMSynthesis.<br>writeSpectra.<br>polSNRthreshold | float | 5 | Threshold on the fitted polarised flux signal-to-noise ratio, below which the spectra listed above are not written. |
+| Selavy.<br>RMSynthesis.<br>imagetype | string | casa | Type of image to create when extracting. Can be either `casa` or `fits` - anything else will throw an error. |
+| Selavy.<br>RMSynthesis.<br>outputBase | string | “” | The base name for the output files - a front-end to `extractSpectra.spectralOutputBase` (Extraction of Spectra, Images and Cubelets). |
+| Selavy.<br> RMSynthesis.<br>writeComplexFDF | bool | true | If true, write the FDF and RMSF spectra as single complex-valued image files. If false, the amplitude and phase of each are writtedn as separate files. |
+| Selavy.<br>RMSynthesis.<br>weightType | string | variance | The type of weighting to be used in the RM Synthesis. Can be either `variance` (each channel is weighted by the inverse square of its noise), or `uniform` (each channel has a weight of 1). Anything else defaults to `variance`. |
+| Selavy.<br>RMSynthesis.<br>modelType | string | taylor | The type of model used to represent the Stokes-I spectrum. This can be either `taylor`, in which case the Taylor-term parameters from the imaging & component fitting are used, or `poly`, in which case a low-order polynomial is used to model the spectrum. |
+| Selavy.<br>RMSynthesis.<br>modelPolyOrder | int | 3 | The order of the polynomial to use in the Stokes-I model fit. Only used if `modelType=poly`. |
+| Selavy.<br>RMSynthesis.<br>numPhiChan | int | 40 | Number of channels in the Faraday depth sampling vector. |
+| Selavy.<br>RMSynthesis.<br>deltaPhi | float | 30 | Spacing between the Faraday depth channels [rad/m2]. |
+| Selavy.<br>RMSynthesis.<br>phiZero | float | 0 | Centre RM of the Faraday depth vector, [rad/m2]. |
+| Selavy.<br>RMSynthesis.<br>polThresholdSNR | float | 8 | Signal-to-noise threshold (in the FDF) for a valid detection. |
+| Selavy.<br>RMSynthesis.<br>polThresholdDebias | float	| 5 | Signal-to-noise threshold (in the FDF) above which to perform debiasing. |
 
 [Jump to top](#)
