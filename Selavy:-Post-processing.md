@@ -313,17 +313,19 @@ The user can request that a component parset be created, showing the fitted comp
 Selavy is designed to work in conjunction with the ASKAPsoft pipeline. For continuum data, a common processing mode will be multi-frequency synthesis, where the output will be a series of “Taylor-term” images, being the coefficients of a Taylor-expansion of the frequency spectrum at each pixel. The equations governing this expansion are indicated here
 
 TODO: Add image of equation here: /images/spectralEquations.png
-![\Large](https://latex.codecogs.com/svg.latex?x%3D%5Cfrac%7B-b%5Cpm%5Csqrt%7Bb%5E2-4ac%7D%7D%7B2a%7D)
 
-Equation 1 and 2 show the assumed spectral shape (in linear and log space respectively), while Equation 3 shows the Taylor expansion about the reference frequency (nu_0) for 3 terms. The coefficients of these terms are the quantities in the Taylor-term images: taylor 0 - a total intensity (I) image (at a fiducial frequency); taylor 1 - the alpha * I map, where alpha is the spectral index; taylor 2 - I * (beta + 0.5*alpha*(alpha-1)), where beta is the spectral curvature.
+Equation 1 and 2 show the assumed spectral shape (in linear and log space respectively), while Equation 3 shows the Taylor expansion about the reference frequency (nu_0) for 3 terms. The coefficients of these terms are the quantities in the Taylor-term images: 
+* `taylor 0` - a total intensity (I) image (at a fiducial frequency); 
+* `taylor 1` - the alpha * I map, where alpha is the spectral index; 
+* `taylor 2` - I * (beta + 0.5*alpha*(alpha-1)), where beta is the spectral curvature.
 
 We want to extract a value for alpha & beta for each component. We do this by fitting to the total intensity image, as described above. Each resulting component is then fitted to the taylor 1 & 2 images, keeping the shape and location constant. This just fits the normalisation of the Gaussian. The total flux of the Gaussian is then extracted and used in the above relations.
 
 The measurement of the spectral information in this way is dependent on the fitting, so one needs to request Gaussian fitting via the above parameters. The measurement of spectral index and spectral curvature can be requested independently (if, for instance, you have only a spectral index map).
 
-Selavy defaults to assuming the images have been produced in the ASKAPsoft pipeline, and are thus named in a specific way. It is possible, however, to specify alternative names for the spectral index & curvature images (ie. Taylor 1 & 2 maps), although the data they hold must be formed in the same way (ie. conform to the above relationships). The image names are specified via the spectralTermImages input parameter. If this is not given, the names are derived, if possible, from the image name, assuming a standard format: if the total intensity image is named XXX.taylor.0.YYY, then the spectral index map will be XXX.taylor.1.YYY and the spectral curvature map will be XXX.taylor.2.YYY.
+Selavy defaults to assuming the images have been produced in the ASKAPsoft pipeline, and are thus named in a specific way. It is possible, however, to specify alternative names for the spectral index & curvature images (ie. Taylor 1 & 2 maps), although the data they hold must be formed in the same way (ie. conform to the above relationships). The image names are specified via the `spectralTermImages` input parameter. If this is not given, the names are derived, if possible, from the image name, assuming a standard format: if the total intensity image is named `XXX.taylor.0.YYY`, then the spectral index map will be `XXX.taylor.1.YYY` and the spectral curvature map will be `XXX.taylor.2.YYY`.
 
-If the additional Taylor maps are not available, or the findSpectralTerms parameters are set to false, then the values for spectral-index and spectral-curvature will be set to the special value of -99.
+If the additional Taylor maps are not available, or the `findSpectralTerms` parameters are set to false, then the values for spectral-index and spectral-curvature will be set to the special value of -99.
 
 [Jump to top](#)
 
