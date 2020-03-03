@@ -69,7 +69,7 @@ To aid evaluation of this algorithm, the mask FITS output of Duchamp has been en
 |-----------|------|---------|-------------|
 | optimiseMask | bool | false | Whether to use the mask optimisation algorithm. |
 | optimiseMask.maxIter | int | 10 | The maximum number of iterations to do. The growing process stops if this is reached, or if the flux of the annulus is negative. |
-| optimiseMask.clobberPrevious | bool | true | If true, the algorithm starts with only the central pixel and grows out from there, after fitting an ellipse to the input detection. If false, the algorithm starts with the input mask already determined by the Duchamp algorithms. |
+| optimiseMask.<br>clobberPrevious | bool | true | If true, the algorithm starts with only the central pixel and grows out from there, after fitting an ellipse to the input detection. If false, the algorithm starts with the input mask already determined by the Duchamp algorithms. |
 
 [Jump to top](#)
 
