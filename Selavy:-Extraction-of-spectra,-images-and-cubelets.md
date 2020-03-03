@@ -74,18 +74,24 @@ The same algorithms can be applied to extract noise spectra for each object. In 
 
 As for the source spectrum, a polarisation can be indicated as the Stokes parameter from which to measure the noise. Only one Stokes parameter is used - if more than one is provided, only the first is used. The same rules for accessing the spectral cube are applied as described above.
 
-The objectList parameter applies to the noise spectra as well.
+The `objectList` parameter applies to the noise spectra as well.
 
-Parameters for noise spectra extraction
-Parameter	Type	Default	Explanation
-extractNoiseSpectra	bool	false	Whether to extract a noise spectrum from around each detected source
-extractNoiseSpectra.imagetype	string	casa	Type of image to create when extracting. Can be either “casa” or “fits” - anything else will throw an error.
-extractNoiseSpectra.spectralCube	vector<string>	[]	As above. If more than one cube is given, only the first is used.
-extractNoiseSpectra.spectralOutputBase	string	“”	As above.
-extractNoiseSpectra.polarisation	vector<string>	I	As above. If more than one is provided, only the first is used.
-extractNoiseSpectra.noiseArea	float	50.0	The number of beam areas over which to measure the noise.
-extractNoiseSpectra.robust	bool	true	Whether to use robust methods to estimate the noise.
-Moment-map extraction
+## Parameters for noise spectra extraction
+
+| Parameter | Type | Default | Explanation |
+|-----------|------|---------|-------------|
+| extractNoiseSpectra | bool | false | Whether to extract a noise spectrum from around each detected source. |
+| extractNoiseSpectra.<br>imagetype | string | casa | Type of image to create when extracting. Can be either `casa` or `fits` - anything else will throw an error. |
+| extractNoiseSpectra.<br>spectralCube | vector<br>\<string\> | [] | As above. If more than one cube is given, only the first is used. |
+| extractNoiseSpectra.<br>spectralOutputBase | string | “” | As above. |
+| extractNoiseSpectra.<br>polarisation | vector<br>\<string\> | I | As above. If more than one is provided, only the first is used. |
+| extractNoiseSpectra.<br>noiseArea | float | 50.0 | The number of beam areas over which to measure the noise. |
+| extractNoiseSpectra.<br>robust | bool | true | Whether to use robust methods to estimate the noise. |
+
+[Jump to top](#)
+
+# Moment-map extraction
+
 Similar facilities exist for creating and extracting moment maps for spectral-line detections. This is capable of creating the total intensity (moment-0) map, the intensity-weighted mean velocity field (moment-1 map) and the intensity-weighted velocity dispersion (moment-2 map). The default behaviour is to produce all three, although one may use the moments parameter to select individual maps (e.g. moments=[0,1] to select just the total intensity and mean velocity field maps).
 
 There is one key choice to be made that affects the appearance of these maps, and that is what voxels to include in the calculations. By setting useDetectedPixels=true, the only pixels included in the calculations will be those that actually form part of the detected object. Pixels that do not form part of the object are masked in the final images. If useDetectedPixels=false, then the moment maps will be made with all pixels within the channel range of the detected object, whether or now they formed part of that object.
