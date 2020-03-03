@@ -302,7 +302,7 @@ The user can request that a component parset be created, showing the fitted comp
 | Selavy.<br>outputComponentParset | bool | false | Whether to write out a component parset. |
 | Selavy.<br>outputComponentParset.<br>filename | string | \<No default\> | The name of the file to which the component parset should be written. |
 | Selavy.<br>outputComponentParset.<br>maxNumComponents | int | -1 | The maximum number of components to be written to the parset. If negative (the default), all will be written. |
-| Selavy.<br>outputComponentParset.<br>referenceDirection | vector\<string\> | “” | The direction that is used as the reference (tangent point), from which the positions are calculated as l & m coordinates. If left blank, the image centre position will be used. This should be in the same format as given for the direction parameters in (cimager) (ie. a 3-element vector). |
+| Selavy.<br>outputComponentParset.<br>referenceDirection | vector<br>\<string\> | “” | The direction that is used as the reference (tangent point), from which the positions are calculated as l & m coordinates. If left blank, the image centre position will be used. This should be in the same format as given for the direction parameters in (cimager) (ie. a 3-element vector). |
 | Selavy.<br>outputComponentParset.<br>reportSize | bool | true | If true, the fitted shape of the components is written to the parset. If false, they are written as point sources. |
 
 [Jump to top](#)
@@ -353,8 +353,8 @@ In both the taylor-term and cube-based methods, a threshold can be applied to ei
 | Selavy.<br>spectralTerms.<br>threshold | float | none | Peak flux threshold for components, above which we report the spectral terms in the component catalogue. If not given, then the `thresholdSNR` parameter will be used instead. |
 | Selavy.<br>spectralTerms.<br>thresholdSNR | float | 0.0 | Peak signal-to-noise threshold for components, above which we report the spectral terms in the component catalogue. The noise level here is the image noise. |
 | **Taylor-term images** |
-| Selavy.<br>findSpectralTerms | vector\<bool\> | 2 terms, same as `Fitter.doFit` | A vector of 2 terms, indicating whether to find the spectral index (first term) and the spectral curvature (2nd term). It is possible to give only one term (e.g. `findSpectralTerms = true`) - then the second term will be set to false. To request both, put `findSpectralTerms = [true,true]`. |
-| Selavy.<br>spectralTermImages | vector\<string\> | Derived from image name - see text | You can explicitly set the images for each term like so: `spectralTermImages = [image1, image2]`. |
+| Selavy.<br>findSpectralTerms | vector<br>\<bool\> | 2 terms, same as `Fitter.doFit` | A vector of 2 terms, indicating whether to find the spectral index (first term) and the spectral curvature (2nd term). It is possible to give only one term (e.g. `findSpectralTerms = true`) - then the second term will be set to false. To request both, put `findSpectralTerms = [true,true]`. |
+| Selavy.<br>spectralTermImages | vector<br>\<string\> | Derived from image name - see text | You can explicitly set the images for each term like so: `spectralTermImages = [image1, image2]`. |
 | **Cube-based extraction** |
 | Selavy.<br>spectralTerms.cube | string | “” | The name of the cube from which spectra should be extracted. |
 | Selavy.<br>spectralTerms.beamlog | string | “” | The name of the beamlog file, that describes how the PSF changes as a function of spectral channel. |
@@ -384,7 +384,7 @@ Selavy can be used to perform Rotation Measure Synthesis on the full-Stokes spec
 | Parameter | Type | Default | Explanation |
 |-----------|------|---------|-------------|
 | Selavy.<br>RMSynthesis | bool | false | Whether to run Rotation Measure Synthesis. |
-| Selavy.<br>RMSynthesis.<br>cube | string or vector\<string\> | “” | The name of the input cube to read the continuum spectra from. This can take wildcards (“%p”) for the polarisation or be a list of cubes corresponding to at least I, Q, U. See Extraction of Spectra, Images and Cubelets for more details. |
+| Selavy.<br>RMSynthesis.<br>cube | string or vector<br>\<string\> | “” | The name of the input cube to read the continuum spectra from. This can take wildcards (“%p”) for the polarisation or be a list of cubes corresponding to at least I, Q, U. See Extraction of Spectra, Images and Cubelets for more details. |
 | Selavy.<br>RMSynthesis.<br>beamLog | string | “” | The filename of a beam log file (see Extraction of Spectra, Images and Cubelets) that can be used to correct the extracted fluxes with a channel-dependent beam. This can incorporate the “%p” wildcard. |
 | Selavy.<br>RMSynthesis.<br>boxWidth | int | 5 | The width (N) of the NxN box to be applied in the extraction of Stokes spectra. |
 | Selavy.<br>RMSynthesis.<br>noiseArea | float | 50 | The number of beam areas over which to measure the noise. |
