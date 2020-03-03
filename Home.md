@@ -31,11 +31,8 @@ Its main functionalities are listed below. Please click the link to read more ab
 * [`cmodel`: Generate model images from component lists.](https://github.com/ATNF/yandasoft/wiki/cmodel)
 * [`selavy`: Source detection tools.](https://github.com/ATNF/yandasoft/wiki/selavy)
 
-# License
+# License and dislaimer
 [CSIRO Open Source Software Licence Agreement](https://github.com/ATNF/yandasoft/blob/master/LICENSE.txt)
-
-# Disclaimer
-TODO: Add disclaimer here
 
 # How to get Yandasoft?
 There are 2 ways to get Yandasoft:
