@@ -140,26 +140,28 @@ When `numGaussFromGuess=true` and the fit converges but is poor, we test to see 
 
 The default tests to accept a fit result are the following:
 
-The fit must have converged.
-The chi-squared value is examined in one of two ways. The second method is used provided the chisqConfidence parameter is between 0 and 1. Otherwise (the default case), the first method is used.
-The reduced chi-squared is compared to the maxReducedChisq parameter, and accepted if smaller. (Here we define rchisq = chisq / (npix - numGauss*nfree - 1), where nfree is the number of free parameters : See below for discussion)
-The chi-squared value and the number of degrees of freedom are used to calculate the probability of a chi-squared-distributed parameter having the given value or less, and compared to the chisqConfidence level. For numbers of degrees of freedom greater than 343, computational requirements mean this is approximated by requiring the reduced chi-squared to be less than 1.2.
-The peak flux of each component must be positive, unless negativeFluxPossible=true is set.
-The centre of each component must be inside the box
-If applyAcceptanceCriteria=true, we then apply a further set of criteria, that follow those used in the FIRST survey (Becker, White & Helfand 1995). These are:
+* The fit must have converged.
+* The chi-squared value is examined in one of two ways. The second method is used provided the `chisqConfidence` parameter is between 0 and 1. Otherwise (the default case), the first method is used.
+    * The reduced chi-squared is compared to the `maxReducedChisq` parameter, and accepted if smaller. (Here we define `rchisq = chisq / (npix - numGauss*nfree - 1)`, where `nfree` is the number of free parameters : See below for discussion)
+    * The chi-squared value and the number of degrees of freedom are used to calculate the probability of a chi-squared-distributed parameter having the given value or less, and compared to the `chisqConfidence` level. For numbers of degrees of freedom greater than 343, computational requirements mean this is approximated by requiring the reduced chi-squared to be less than 1.2.
+* The peak flux of each component must be positive, unless `negativeFluxPossible=true` is set.
+* The centre of each component must be inside the box.
 
-The separation between any pair of components must be more than 2 pixels
-The flux of each component must be positive and more than half the detection threshold
-No component’s peak flux can exceed twice the highest pixel in the box.
-The sum of the integrated fluxes of all components must not be more than twice the total flux in the box.
+If `applyAcceptanceCriteria=true`, we then apply a further set of criteria, that follow those used in the FIRST survey ([Becker, White & Helfand 1995](https://ui.adsabs.harvard.edu/abs/1995ApJ...450..559B/abstract)). These are:
+
+* The separation between any pair of components must be more than 2 pixels.
+* The flux of each component must be positive and more than half the detection threshold.
+* No component’s peak flux can exceed twice the highest pixel in the box.
+* The sum of the integrated fluxes of all components must not be more than twice the total flux in the box.
+
 The results of each of these tests is printed to the log as a 1 (pass) or a 0 (fail).
 
-If numGaussFromGuess=true, then we only use the same number of Gaussians as the number of components in the initial estimate. If this is false, the the behaviour is governed by the stopAfterFirstGoodFit parameter. If stopAfterFirstGoodFit=true, once the first acceptable fit is found (starting with a single Gaussian), the fitting is stopped. Multiple Gaussians are fitted only if fewer Gaussians do not give an acceptable fit. If stopAfterFirstGoodFit=false then the fitting using one through to the maximum number of Gaussians, and the best fit is chosen to be the one that passes all the above criteria and has the lowest reduced chi-squared value.
+If `numGaussFromGuess=true`, then we only use the same number of Gaussians as the number of components in the initial estimate. If this is false, the the behaviour is governed by the `stopAfterFirstGoodFit` parameter. If `stopAfterFirstGoodFit=true`, once the first acceptable fit is found (starting with a single Gaussian), the fitting is stopped. Multiple Gaussians are fitted only if fewer Gaussians do not give an acceptable fit. If `stopAfterFirstGoodFit=false` then the fitting using one through to the maximum number of Gaussians, and the best fit is chosen to be the one that passes all the above criteria and has the lowest reduced chi-squared value.
 
 Given the above, however, Selavy will react to fits that are unacceptable in the following way:
 
-If the fit fails to converge, and there was more than one Gaussian being fitted, then Selavy will try again with one fewer Gaussian (unless it has already tried that number).
-If the fit converges, but has a high chi-squared value, Selavy will remove the fitted components and search for any further components that may have been missed with the initial search. The brightest of any found is added to the list of initial estimates, and the fit is re-done. This process can recover additional components that do not stand out as separate peaks when all components are present.
+* If the fit fails to converge, and there was more than one Gaussian being fitted, then Selavy will try again with one fewer Gaussian (unless it has already tried that number).
+* If the fit converges, but has a high chi-squared value, Selavy will remove the fitted components and search for any further components that may have been missed with the initial search. The brightest of any found is added to the list of initial estimates, and the fit is re-done. This process can recover additional components that do not stand out as separate peaks when all components are present.
 
 [Jump to top](#)
 
@@ -174,7 +176,7 @@ Note that, leaving aside the formal requirements of the statistical test, this i
 ## Output files
 ### Component Catalogue
 
-Several files are produced to show the results of the Gaussian fitting. The first is a CASDA-compliant components catalogue. In pipeline operation, this would be the catalogue sent to CASDA, the CSIRO ASKAP Science Data Archive. This takes its name from the Selavy.resultsFile parameter, replacing the .txt extension with .components.txt. An XML/VOTable version is also produced (always), with a .xml extension. An example of the text version of this catalogue is shown here:
+Several files are produced to show the results of the Gaussian fitting. The first is a CASDA-compliant components catalogue. In pipeline operation, this would be the catalogue sent to CASDA, the CSIRO ASKAP Science Data Archive. This takes its name from the `Selavy.resultsFile` parameter, replacing the `.txt` extension with `.components.txt`. An XML/VOTable version is also produced (always), with a `.xml` extension. An example of the text version of this catalogue is shown here:
 ```
 #         island_id          component_id component_name ra_hms_cont dec_dms_cont ra_deg_cont dec_deg_cont     ra_err    dec_err   freq  flux_peak flux_peak_err flux_int flux_int_err maj_axis min_axis pos_ang maj_axis_err min_axis_err  pos_ang_err maj_axis_deconv min_axis_deconv pos_ang_deconv maj_axis_deconv_err min_axis_deconv_err pos_ang_deconv_err chi_squared_fit rms_fit_gauss spectral_index spectral_curvature spectral_index_err spectral_curvature_err  rms_image has_siblings fit_is_estimate spectral_index_from_TT flag_c4                                                                                             comment
 #                --                    --                                               [deg]        [deg]   [arcsec]   [arcsec]  [MHz] [mJy/beam]    [mJy/beam]    [mJy]        [mJy] [arcsec] [arcsec]   [deg]     [arcsec]     [arcsec]        [deg]        [arcsec]        [arcsec]          [deg]            [arcsec]            [arcsec]              [deg]              --    [mJy/beam]             --                 --                 --                     -- [mJy/beam]
