@@ -267,7 +267,7 @@ The user can request that a component parset be created, showing the fitted comp
 
 | Parameter | Type | Default | Explanation |
 |-----------|------|---------|-------------|
-| Basic control parameters |
+| **Basic control parameters** |
 | Selavy.distribFit | bool | true | If true, the edge sources are distributed by the master node to the workers for fitting. If false, the master node does all the fitting. |
 | Selavy.Fitter.<br>doFit | bool | false | Whether to fit Gaussian components to the detections. |
 | Selavy.Fitter.<br>fitJustDetection | bool | true | Whether to use just the detected pixels in finding the fit. If false, a rectangular box is used. |
@@ -275,14 +275,14 @@ The user can request that a component parset be created, showing the fitted comp
 | Selavy.Fitter.<br>maxNumGauss | int | 4 | The maximum number of Gaussians to fit to a single detection. Ignored if `numGaussFromGuess=true`. |
 | Selavy.Fitter.<br>boxPadSize | int | 3 | When `fitJustDetection=false`, a border of at least this size is added around the detection to create a rectangular box in which the fitting is done. |
 | Selavy.Fitter.<br>stopAfterFirstGoodFit | bool | true | Whether to stop the fitting when an acceptable fit is found, without considering fits with more Gaussian components. Ignored if `numGaussFromGuess=true`. |
-| Initial estimates |
+| **Initial estimates** |
 | Selavy.Fitter.<br>numGaussFromGuess | bool | true | Whether the number of Gaussians fitted should be the same as the number of components in the initial estimate (the “guess”). If false, the maximum number is taken from `maxNumGauss`. |
 | Selavy.Fitter.<br>numSubThresholds | int | 20 | The number of levels between the detection threshold and the peak that is used to search for subcomponents. |
 | Selavy.Fitter.<br>logarithmicThresholds | bool | true | Whether the sub-thresholds should be evenly spaced in log-space (true) or linear-space (false). |
 | Selavy.Fitter.<br>useCurvature | bool | false | Whether to find the initial component estimates from the curvature map instead of the sub-thresholding. |
 | Selavy.Fitter.<br>curvatureImage | string | <No default> | The name of the CASA image in which to write the curvature map. It will be made the same size as the input image. |
 | Selavy.Fitter.<br>useGuessIfBad | bool | true | Whether to print the initial estimates in the case that the fitting fails. |
-| Quality control parameters |
+| **Quality control parameters** |
 | Selavy.Fitter.<br>maxReducedChisq | float | 5.0 | The maximum value for the reduced chi-squared for a fit to be acceptable. |
 | Selavy.Fitter.<br>chisqConfidence | float | -1.0 | A probability value, between 0 and 1, used as a confidence level for accepting the chi-squared value. If outside this range of values (as is the default), the test is done with the reduced chi-squared value, using the `maxReducedChisq` parameter. |
 | Selavy.Fitter.<br>maxRMS | float | 1.0 | The value that is passed to the `FitGaussian::fit()` function. |
@@ -294,7 +294,7 @@ The user can request that a component parset be created, showing the fitted comp
 | Selavy.Fitter.<br>criterium | double | 0.0001 | The convergence criterium for `casa::FitGaussian::fit()` (this does not seem to be used in the fitting). |
 | Selavy.Fitter.<br>negativeFluxPossible | bool | false | Whether we accept negative-flux components. |
 | Selavy.Fitter.<br>applyAcceptanceCriteria | bool | false | Whether to apply the full set of acceptance criteria above. If false, only the limited set will be applied. |
-| Output files |
+| **Output files** |
 | Selavy.Fitter.<br>writeComponentMap | bool | true | Whether to write out an image showing the fitted Gaussian components, as well as a “fit residual” map (the input image with the component map subtracted). |
 | Selavy.Fitter.<br>imagetype | string | fits | Type of image to write - either `casa` or `fits`. |
 | Selavy.writeFitResults | bool | false | Whether to write out the `fitResults` files (catalogues and annotations). |
