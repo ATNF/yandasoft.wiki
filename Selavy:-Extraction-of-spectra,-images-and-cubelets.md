@@ -108,7 +108,7 @@ The output filenames can be specified using a special wildcard: `%m` will be rep
 | extractMomentMap.<br>imagetype | string | casa | Type of image to create when extracting. Can be either `casa` or `fits` - anything else will throw an error. |
 | extractMomentMap.<br>spectralCube | vector<br>\<string\> | [] | As above. If more than one cube is given, only the first is used. |
 | extractMomentMap.<br>momentOutputBase | string | “” | Base name for the moment maps. If more than one moment is being used, use `%m` to represent the moment number. The name is appended with `_ID`, where ID is the object ID number. |
-| extractMomentMap.<br>moments | vector<int> | [0] | Which moment maps to create. |
+| extractMomentMap.<br>moments | vector<br>\<int\> | [0] | Which moment maps to create. |
 | extractMomentMap.<br>spatialMethod | string | box | Either `box` (cutout is restricted to the immediate vicinity of the detection, padded by `padSize`), or `fullfield` (the entire spatial size of the input cube). |
 | extractMomentMap.<br>padSize | int | 5 | When using `spatialMethod=box`, a border of this many pixels is added to the edges of the image, surrounding the spatial extent of the detection. |
 | extractMomentMap.<br>useDetectedPixels | bool | true | Whether to just use the detected pixels in calculating the moment maps (true) or to use all pixels within the detected object’s spectral range. |
@@ -119,16 +119,17 @@ The output filenames can be specified using a special wildcard: `%m` will be rep
 
 The final form of data product extraction is to extract ‘cubelets’ - cutout cubes surrounding the detected object. These have no processing applied to them other than the trimming, and so provide a way of looking at the data directly relevant to the detected object without having to load the entire input image cube.
 
-The cubelet size is taken from the outer dimensions of the detected object, and can be padded by a certain number of pixels in the spatial and spectral directions. To specify the padding amount, use the padSize parameter, giving a vector with two elements. The first is the pad size used in the spatial direction, the second is for the spectral direction. If only one value is given it is applied to both directions.
+The cubelet size is taken from the outer dimensions of the detected object, and can be padded by a certain number of pixels in the spatial and spectral directions. To specify the padding amount, use the `padSize` parameter, giving a vector with two elements. The first is the pad size used in the spatial direction, the second is for the spectral direction. If only one value is given it is applied to both directions.
 
 The input data need not be a cube, of course - it is possible to run this on a continuum image and it will work in the same way.
 
 Parameters for cubelet extraction
-Parameter	Type	Default	Explanation
-extractCubelet	bool	false	Whether to extract cubelets.
-extractCubelet.imagetype	string	casa	Type of image to create when extracting. Can be either “casa” or “fits” - anything else will throw an error.
-extractCubelet.spectralCube	vector<string>	[]	As above. If more than one cube is given, only the first is used.
-extractCubelet.cubeletOutputBase	string	“”	Base name for the cubelet files.
-extractCubelet.padSize	vector<int>	[5,5]	Number of pixels to add to the edge of the detection in the spatial and spectral directions respectively. If a single integer is provided, this is applied to both spatial and spectral directions.
+| Parameter | Type | Default | Explanation |
+|-----------|------|---------|-------------|
+| extractCubelet | bool | false | Whether to extract cubelets. |
+| extractCubelet.<br>imagetype | string | casa | Type of image to create when extracting. Can be either `casa` or `fits` - anything else will throw an error. |
+| extractCubelet.<br>spectralCube | vector<br>\<string\> | [] | As above. If more than one cube is given, only the first is used. |
+| extractCubelet.<br>cubeletOutputBase | string | “” | Base name for the cubelet files. |
+| extractCubelet.<br>padSize | vector<br>\<int\> | [5,5] | Number of pixels to add to the edge of the detection in the spatial and spectral directions respectively. If a single integer is provided, this is applied to both spatial and spectral directions. |
 
 [Jump to top](#)
