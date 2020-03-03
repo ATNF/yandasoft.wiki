@@ -4,7 +4,7 @@
 
 * [Summary](#summary)
 * [Spectral Extraction](#spectral-extraction)
-* [Noise spectra](#noise-spectral)
+* [Noise spectra](#noise-spectra)
 * [Moment-map extraction](#moment-map-extraction)
 * [Cubelet extraction](#cubelet-extraction)
 
