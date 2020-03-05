@@ -13,7 +13,7 @@ The msconcat program is not parallel/distributed, it runs in a single process.
 # Configuration Parameters
 At this time msconcat does not accept a configuration parameter file.
 
-# Example
+# Examples
 ## Example 1:
 ```
 $ msconcat -o combo.ms block_???.ms
