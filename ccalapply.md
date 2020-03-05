@@ -24,8 +24,8 @@ In addition to the below parameters, those described in Access to calibrator sol
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | dataset | string | None | The name of the measurement set to which the calibration parameters will be applied. In the parallel mode with the distribution option is false, usual substitute rules apply. |
-| calibrate.scalenoise | bool | false | If true, the noise estimate will be scaled in accordance with the applied calibrator factor to achieve proper weighting. |
-| calibrate.allowflag | bool | false | If true, corresponding visibilities are flagged if the inversion of Mueller matrix fails. Otherwise, an exception is thrown should the matrix inversion fail. |
+| calibrate.<br>scalenoise | bool | false | If true, the noise estimate will be scaled in accordance with the applied calibrator factor to achieve proper weighting. |
+| calibrate.<br>allowflag | bool | false | If true, corresponding visibilities are flagged if the inversion of Mueller matrix fails. Otherwise, an exception is thrown should the matrix inversion fail. |
 | calibrate.<br>ignorebeam | bool | false | If true, the calibration solution corresponding to beam 0 will be applied to all beams. |
 | calibrate.<br>ignorechannel | bool | false | If true, the same calibration solution will be applied to all channels. Use this to speed up the application of selfcal gains. |
 | freqframe | string | topo | Frequency frame to work in (the frame is converted when the dataset is read). Either lsrk or topo is supported. |
