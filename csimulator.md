@@ -61,7 +61,7 @@ This section describes how the sky model is specified. The parameters can be giv
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| sources.names | vector<string> | None | List of sources (or fields) to simulate. Each field is definded by an image and/or a number of components. The name is used to reference the details on the corresponding sky model given in separate parameters (see below) and can be arbitrary. |
+| sources.names | vector<br>\<string\> | None | List of sources (or fields) to simulate. Each field is definded by an image and/or a number of components. The name is used to reference the details on the corresponding sky model given in separate parameters (see below) and can be arbitrary. |
 | sources.<br>nameOfSource.xxx | | | Additional parameters for the source nameOfSource, specifying either image-based model or component-based model (or both). These are described below. |
 
 All following parameters have `Csimulator.sources.nameOfSource` prefix.
@@ -104,9 +104,9 @@ This section describes how the feed (strictly speaking should call it a syntheti
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| feeds.names | vector<string> | None | List of beams to define (e.g. `[Beam1,Beam2]`), at least one should be defined. The names are used to compose the parameter name (in the form `feeds.beamName`) defining angular offsets from the boresight. |
+| feeds.names | vector<br>\<string\> | None | List of beams to define (e.g. `[Beam1,Beam2]`), at least one should be defined. The names are used to compose the parameter name (in the form `feeds.beamName`) defining angular offsets from the boresight. |
 | feeds.mode | string | “perfect X Y” | Polarisation properties of each beam (assumed the same for all). Any string understood by casacore is supported. Default is perfect (i.e. not sensitive to circular or orthogonal linear polarisation) linears. Note, that although “perfect L R” is supported here, in some other places the linear receptors are implicitly assumed. |
-| feeds.beamName | vector<double> | None | Dimensionless offset of the given beam from the boresight direction (given as [x,y]). Values are multiplied by `feeds.spacing` before being passed to casacore’s `NewMSSimulator`, which does the actual job of simulating the metadata.This also defines the units (assumed the same for all beams) to get a correct angular quantity.If feeds.spacing is not defined, the values in this parameter are treated as angular offsets in radians. The offsets should be defined for every beam listed in feeds.names. Parameters corresponding to beams which are not listed in there are ignored. |
+| feeds.beamName | vector<br>\<double\> | None | Dimensionless offset of the given beam from the boresight direction (given as [x,y]). Values are multiplied by `feeds.spacing` before being passed to casacore’s `NewMSSimulator`, which does the actual job of simulating the metadata.This also defines the units (assumed the same for all beams) to get a correct angular quantity.If feeds.spacing is not defined, the values in this parameter are treated as angular offsets in radians. The offsets should be defined for every beam listed in feeds.names. Parameters corresponding to beams which are not listed in there are ignored. |
 | feeds.spacing | quantity string | None | Optional parameter. If present, it determines the dimension and scaling of the beam layout (see above). If not defined, all beam offsets are assumed to be in radians. |
 
 [Jump to top](#)
@@ -117,8 +117,8 @@ This section describes how the spectral windows (i.e. frequency mapping) is defi
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| spws.names | vector<string> | None | List of names for all spectral windows. Names are used to define parameters for each spectral window (in the form `spws.nameOfWindow`). Spectral windows defined, but not listed here are ignored. |
-| spws.nameOfWindow | vector<string> | None | A 4-element vector describing the actual spectral window (or correlator setup) configuration containing the number of channels, frequency of the first channel (quantity), frequency increment (quantity) and polarisation products required (given as `[1, 1.420GHz, -16MHz, “XX XY YX YY”]`). The current code provides enough flexibility to simulate various polarisation products including mixed ones, i.e “XX RR I”, as long as the inputs are sufficient to make the transformation. |
+| spws.names | vector<br>\<string\> | None | List of names for all spectral windows. Names are used to define parameters for each spectral window (in the form `spws.nameOfWindow`). Spectral windows defined, but not listed here are ignored. |
+| spws.nameOfWindow | vector<br>\<string\> | None | A 4-element vector describing the actual spectral window (or correlator setup) configuration containing the number of channels, frequency of the first channel (quantity), frequency increment (quantity) and polarisation products required (given as `[1, 1.420GHz, -16MHz, “XX XY YX YY”]`). The current code provides enough flexibility to simulate various polarisation products including mixed ones, i.e “XX RR I”, as long as the inputs are sufficient to make the transformation. |
 
 [Jump to top](#)
 
@@ -143,7 +143,7 @@ This section describes how to setup parameters of the observation to be simulate
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | observe.number | int | 0 | Number of scans to simulate (should be non-zero, default value would cause an exception). Parameters describing each scan are given by `observe.scanN`, where `scanN` is zero-based number of the scan. An exception is thrown if such a parameter is missing for any of the simulated scans. |
-| observe.scanN | vector<string> | None | Parameters for the scan N (0..number-1) specified as a 4-element vector (e.g. `[10uJy, Wide0, -0.0416667h, 0.0416667h]`). Usual substitute rules apply for the first two elements of the vector. The first element is the source name (see definition of sources or fields), the second is the spectral window name (see definition of spectral windows). The last two elements are treated as quantities and represent start and stop time (or hour angle if `simulation.usehourangles` is True). |
+| observe.scanN | vector<br>\<string\> | None | Parameters for the scan N (0..number-1) specified as a 4-element vector (e.g. `[10uJy, Wide0, -0.0416667h, 0.0416667h]`). Usual substitute rules apply for the first two elements of the vector. The first element is the source name (see definition of sources or fields), the second is the spectral window name (see definition of spectral windows). The last two elements are treated as quantities and represent start and stop time (or hour angle if `simulation.usehourangles` is True). |
 
 [Jump to top](#)
 
