@@ -29,8 +29,8 @@ The following table contains the configuration parameters to be specified in the
 Note During the BETA campaign there is no default option for weighttype. This option must be set.
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-|names | vector\<string\> | none | Names of the input images. If these images start with “image” and have associated sensitivity images, the latter are integrated into a sensitivity image for the mosaic. |
-| weights | vector\<string\> | null | Optional parameter (required if using weight images). Names of input images containing pixel weights. There must be one weight image for each image, and the size must match. Ignored if `weighttype=FromPrimaryBeamModel` or if `findmosaics=true`.
+|names | vector<br>\<string\> | none | Names of the input images. If these images start with “image” and have associated sensitivity images, the latter are integrated into a sensitivity image for the mosaic. |
+| weights | vector<br>\<string\> | null | Optional parameter (required if using weight images). Names of input images containing pixel weights. There must be one weight image for each image, and the size must match. Ignored if `weighttype=FromPrimaryBeamModel` or if `findmosaics=true`.
 | outname | string | none | Name of the output image. Ignored if `findmosaics=true`. |
 | outweight | string | none | Name of output image containing pixel weights. Ignored if `findmosaics=true`. |
 | weighttype | string | none | How to determine the pixel weights. Options: <br> * `FromWeightImages`: from weight images. Parameter weights must be present and there must be a one-to-one correspondence with the input images. <br> * `FromPrimaryBeamModel`: using a Gaussian primary-beam model. If beam centres are not specified (see below), the reference pixel of each input image is used. <br> * `Combined`: **linmos-mpi only** uses both the weight images and the PB model to form the pixel weight |
@@ -59,12 +59,12 @@ The feeds parameters can be given either in the main linmos parset or a separate
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| feeds.centre | vector\<string\> | none | Optional parameter (it or `feeds.centreref` required when specifying beam offsets). Two-element vector containing the right ascension and declination that all of the offsets are relative to. |
+| feeds.centre | vector<br>\<string\> | none | Optional parameter (it or `feeds.centreref` required when specifying beam offsets). Two-element vector containing the right ascension and declination that all of the offsets are relative to. |
 | feeds.centreref | int | none | Optional parameter (it or feeds.centre required when specifying beam offsets). Which of the input images to use to automatically set feeds.centre. Indices start at 0. If neither of these parameters are set, the reference pixel of each input image is used as the primary-beam centre. |
 | feeds.spacing | string | none | Optional parameter (required when specifying beam offsets in the main linmos parset). Beam/feed spacing when giving offsets in the main linmos parset. If `feeds.offsetsfile` is given, this parameter will be ignored. |
-| feeds.names[i] (one per input image) | vector\<string\> | none | Optional parameter (required when specifying beam offsets in the main linmos parset). Two-element vector containing the beam offset relative to the feeds.centre parameter. Offsets correspond to hour angle and declination. `names[i]` should match the names of the input images, given in `linmos.names` (see above). If `feeds.offsetsfile` is given, these parameters will be ignored. |
+| feeds.names[i] (one per input image) | vector<br>\<string\> | none | Optional parameter (required when specifying beam offsets in the main linmos parset). Two-element vector containing the beam offset relative to the feeds.centre parameter. Offsets correspond to hour angle and declination. `names[i]` should match the names of the input images, given in `linmos.names` (see above). If `feeds.offsetsfile` is given, these parameters will be ignored. |
 | feeds.offsetsfile | string | none | Optional parameter. Name of the optional beam/feed offsets parset. If present, any offsets specified in the main linmos parset will be ignored. |
-| feeds.names | vector\<string\> | none | Optional parameter (required either here or below when specifying a beam offsets parset). The beam offsets parset should have one line per input image, with parameter keys (minus the `feeds.` prefix) specified by this parameter. If the offsets parset also contains a `names` parameter, the main linmos entry will hold, to allow a subset of beams from a general to be chosen. |
+| feeds.names | vector<br>\<string\> | none | Optional parameter (required either here or below when specifying a beam offsets parset). The beam offsets parset should have one line per input image, with parameter keys (minus the `feeds.` prefix) specified by this parameter. If the offsets parset also contains a `names` parameter, the main linmos entry will hold, to allow a subset of beams from a general to be chosen. |
 
 If feed offsets are provided via an additional parset (i.e. not that one passed directly to the linmos program), the file shall have the following format:
 
@@ -72,9 +72,9 @@ Note These parameters, specified in the external file, do not require the `linmo
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| feeds.names | vector\<string\> | null | Optional parameter (required either here or above when specifying a beam offsets parset). The beam offsets parset should have one line per input image, with parameter keys (minus the `feeds.` prefix) specified by this parameter. If the offsets parset also contains a `names` parameter, the main linmos entry will hold, to allow a subset of beams from a general to be chosen. |
+| feeds.names | vector<br>\<string\> | null | Optional parameter (required either here or above when specifying a beam offsets parset). The beam offsets parset should have one line per input image, with parameter keys (minus the `feeds.` prefix) specified by this parameter. If the offsets parset also contains a `names` parameter, the main linmos entry will hold, to allow a subset of beams from a general to be chosen. |
 | feeds.spacing | string | none | Beam/feed spacing. When using this extra offsets parset, the spacing needs to be specified in this parset. |
-| feeds.beamnames[i] (one per input image) | vector\<string\> | none | Two-element vector containing the beam offset relative to the feeds.centre parameter. Offsets correspond to hour angle and declination. `beamnames[i]` should match the names given in `feeds.names*` (see above). |
+| feeds.beamnames[i] (one per input image) | vector<br>\<string\> | none | Two-element vector containing the beam offset relative to the feeds.centre parameter. Offsets correspond to hour angle and declination. `beamnames[i]` should match the names given in `feeds.names*` (see above). |
 
 [Jump to top](#)
 
