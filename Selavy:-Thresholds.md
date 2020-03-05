@@ -46,12 +46,12 @@ A final option for varying the threshold spatially is to use a different thresho
 | Selavy.Weights | bool | false | Whether to scale the fluxes by the weights for the purposes of source detection. |
 | Selavy.Weights.<br>weightsimage | string | “” | The filename of the weights image to be used to scale the fluxes prior to searching. |
 | Selavy.Weights.<br>weightsCutoff | float | -1 | If positive (not by default), pixels with a weight below this value are set to zero for the searching step. The value provided should be a fraction (between 0 and 1) of the maximum weight value in the image. Note that this is different to the cutoff used by linmos (Linear Mosaic Applicator), which is a cutoff in the gain value. (You need to square the value given to linmos to provide the same value to Selavy). |
-| Selavy.VariableThreshold | bool | false | If true, a sliding box function is used to find the local noise properties, which are used to make a signal-to-noise map that can be used for searching. |
-| Selavy.VariableThreshold.<br>boxSize | int | 50 | The half-width of the box used in the SNR map calculation. The full width of the box is `2*boxSize+1`. |
-| Selavy.VariableThreshold.<br>reuse | bool | false | If true, Selavy will load the signal-to-noise ratio map from the image named by the `SNRimageName` parameter (see table below). If this image does not exist, the calculations will proceed as normal. |
-| Selavy.searchType | string | spatial | In which sense to do the searching: spatial=2D searches, one channel map at a time; spectral=1D searches, one spectrum at a time. The variable searches are affected by this, in that the spatial search uses a 2D box, while the spectral search uses a 1D box. |
-| Selavy.flagRobustStats | bool | true | Whether to calculate the noise properties with robust statistics (that is, the median and the median absolute deviation from the median), or (if false) the mean and standard deviation. |
-| Selavy.thresholdPerWorker | bool | false | If true, each worker’s subimage sets its own threshold. |
+| Selavy.<br>VariableThreshold | bool | false | If true, a sliding box function is used to find the local noise properties, which are used to make a signal-to-noise map that can be used for searching. |
+| Selavy.<br>VariableThreshold.<br>boxSize | int | 50 | The half-width of the box used in the SNR map calculation. The full width of the box is `2*boxSize+1`. |
+| Selavy.<br>VariableThreshold.<br>reuse | bool | false | If true, Selavy will load the signal-to-noise ratio map from the image named by the `SNRimageName` parameter (see table below). If this image does not exist, the calculations will proceed as normal. |
+| Selavy.<br>searchType | string | spatial | In which sense to do the searching: spatial=2D searches, one channel map at a time; spectral=1D searches, one spectrum at a time. The variable searches are affected by this, in that the spatial search uses a 2D box, while the spectral search uses a 1D box. |
+| Selavy.<br>flagRobustStats | bool | true | Whether to calculate the noise properties with robust statistics (that is, the median and the median absolute deviation from the median), or (if false) the mean and standard deviation. |
+| Selavy.<br>thresholdPerWorker | bool | false | If true, each worker’s subimage sets its own threshold. |
 
 [Jump to top](#)
 
