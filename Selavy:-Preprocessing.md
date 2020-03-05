@@ -63,13 +63,13 @@ The version of the algorithm being used is a specially-constructed version provi
 | Parameter | Type | Default | Explanation |
 |-----------|------|---------|-------------|
 | recon2D1D | bool | false | Whether to use the 2D1D algorithm. |
-| recon2D1D.snrRecon | float | 3.0 | The signal-to-noise threshold applied to the wavelet coefficients. |
-| recon2D1D.useDuchampStats | bool | false | Whether to find the stats in the same way as the Duchamp algorithms.If false, the rms of the wavelet array is used in combination with snrRecon. |
-| recon2D1D.minXYscale | int | 1 | The minimum spatial scale to be considered in the reconstruction. |
-| recon2D1D.maxXYscale | int | -1 | The maximum spatial scale to be considered in the reconstruction. If negative, the maximum possible is used - `ln_2(min(xdim,ydim))`. |
-| recon2D1D.minZscale | int | 1 | The minimum spectral scale to be considered in the reconstruction. |
-| recon2D1D.maxZscale | int | -1 | The maximum spectral scale to be considered in the reconstruction. If negative, the maximum possible is used - `ln_2(zdim)`. |
-| recon2D1D.enforcePositivity | bool | true | Whether to set negative values in the output result to zero. |
-| recon2D1D.maxIter | int | 1 | The maximum number of iterations of the algorithm. |
+| recon2D1D.<br>snrRecon | float | 3.0 | The signal-to-noise threshold applied to the wavelet coefficients. |
+| recon2D1D.<br>useDuchampStats | bool | false | Whether to find the stats in the same way as the Duchamp algorithms.If false, the rms of the wavelet array is used in combination with snrRecon. |
+| recon2D1D.<br>minXYscale | int | 1 | The minimum spatial scale to be considered in the reconstruction. |
+| recon2D1D.<br>maxXYscale | int | -1 | The maximum spatial scale to be considered in the reconstruction. If negative, the maximum possible is used - `ln_2(min(xdim,ydim))`. |
+| recon2D1D.<br>minZscale | int | 1 | The minimum spectral scale to be considered in the reconstruction. |
+| recon2D1D.<br>maxZscale | int | -1 | The maximum spectral scale to be considered in the reconstruction. If negative, the maximum possible is used - `ln_2(zdim)`. |
+| recon2D1D.<br>enforcePositivity | bool | true | Whether to set negative values in the output result to zero. |
+| recon2D1D.<br>maxIter | int | 1 | The maximum number of iterations of the algorithm. |
 
 [Jump to top](#)
