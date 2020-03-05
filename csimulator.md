@@ -118,7 +118,7 @@ This section describes how the spectral windows (i.e. frequency mapping) is defi
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | spws.names | vector<br>\<string\> | None | List of names for all spectral windows. Names are used to define parameters for each spectral window (in the form `spws.nameOfWindow`). Spectral windows defined, but not listed here are ignored. |
-| spws.nameOfWindow | vector<br>\<string\> | None | A 4-element vector describing the actual spectral window (or correlator setup) configuration containing the number of channels, frequency of the first channel (quantity), frequency increment (quantity) and polarisation products required (given as `[1, 1.420GHz, -16MHz, “XX XY YX YY”]`). The current code provides enough flexibility to simulate various polarisation products including mixed ones, i.e “XX RR I”, as long as the inputs are sufficient to make the transformation. |
+| spws.<br>nameOfWindow | vector<br>\<string\> | None | A 4-element vector describing the actual spectral window (or correlator setup) configuration containing the number of channels, frequency of the first channel (quantity), frequency increment (quantity) and polarisation products required (given as `[1, 1.420GHz, -16MHz, “XX XY YX YY”]`). The current code provides enough flexibility to simulate various polarisation products including mixed ones, i.e “XX RR I”, as long as the inputs are sufficient to make the transformation. |
 
 [Jump to top](#)
 
