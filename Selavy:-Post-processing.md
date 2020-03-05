@@ -298,7 +298,7 @@ The user can request that a component parset be created, showing the fitted comp
 | Selavy.Fitter.<br>writeComponentMap | bool | true | Whether to write out an image showing the fitted Gaussian components, as well as a “fit residual” map (the input image with the component map subtracted). |
 | Selavy.Fitter.<br>imagetype | string | fits | Type of image to write - either `casa` or `fits`. |
 | Selavy.writeFitResults | bool | false | Whether to write out the `fitResults` files (catalogues and annotations). |
-| Selavy.fitBoxAnnotationFile | string | selavy-fitResults.<br>boxes.ann | A Karma annoation file showing the location and size of boxes used in the Gaussian fitting (only produced if `Fitter.fitJustDetection = false`). |
+| Selavy.<br>fitBoxAnnotationFile | string | selavy-fitResults.<br>boxes.ann | A Karma annoation file showing the location and size of boxes used in the Gaussian fitting (only produced if `Fitter.fitJustDetection = false`). |
 | Selavy.<br>outputComponentParset | bool | false | Whether to write out a component parset. |
 | Selavy.<br>outputComponentParset.<br>filename | string | \<No default\> | The name of the file to which the component parset should be written. |
 | Selavy.<br>outputComponentParset.<br>maxNumComponents | int | -1 | The maximum number of components to be written to the parset. If negative (the default), all will be written. |
