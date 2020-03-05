@@ -104,7 +104,7 @@ Processing is performed under a master-worker framework, where a single master p
 | overlapx | int | 0 | The number of pixels of overlap between neighbouring subimages in the x-direction. |
 | overlapy | int | 0 | The number of pixels of overlap between neighbouring subimages in the y-direction. |
 | overlapz | int | 0 | The number of pixels of overlap between neighbouring subimages in the z-direction. |
-| subimageAnnotationFile | string | selavy-SubimageLocations.ann | The filename of a Karma annotation file that is created to show the boundaries of the subimages (see description below). If empty, no such file is created. |
+| subimageAnnotationFile | string | selavy-SubimageLocations.<br>ann | The filename of a Karma annotation file that is created to show the boundaries of the subimages (see description below). If empty, no such file is created. |
 
 [Jump to top](#)
 
