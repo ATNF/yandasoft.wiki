@@ -63,10 +63,10 @@ The parameters controlling this behaviour are listed below.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| Selavy.VariableThreshold.imagetype | string | fits | The image format for the ouptut images - either `fits` or `casa`. |
-| Selavy.VariableThreshold.SNRimageName | string | “” | The name of the CASA image containing the SNR map. |
-| Selavy.VariableThreshold.ThresholdImageName | string | “” | The name of the CASA image containing the threshold map. |
-| Selavy.VariableThreshold.NoiseImageName | string | “” | The name of the CASA image containing the noise map. |
-| Selavy.VariableThreshold.AverageImageName | string | “” | The name of the CASA image containing the background average map. |
+| Selavy.VariableThreshold.<br>imagetype | string | fits | The image format for the ouptut images - either `fits` or `casa`. |
+| Selavy.VariableThreshold.<br>SNRimageName | string | “” | The name of the CASA image containing the SNR map. |
+| Selavy.VariableThreshold.<br>ThresholdImageName | string | “” | The name of the CASA image containing the threshold map. |
+| Selavy.VariableThreshold.<br>NoiseImageName | string | “” | The name of the CASA image containing the noise map. |
+| Selavy.VariableThreshold.<br>AverageImageName | string | “” | The name of the CASA image containing the background average map. |
 
 [Jump to top](#)
