@@ -36,8 +36,8 @@ The -n and -N parameters to the aprun application launcher specify 40 MPI proces
 
 | Parameter | Default | Example | Description |
 |-----------|---------|---------|-------------|
-| Cmodel.gsm.database | None | dataservice | Either `dataservice`, `votable` or `asciitable`.See below for additional related options. |
-| Cmodel.gsm.ref_freq | None | 1.4GHz | The reference frequency for the base flux quantity stored in the GSM. Note: Eventually this will just be obtained from the Sky Model Service. |
+| Cmodel.gsm.<br>database | None | dataservice | Either `dataservice`, `votable` or `asciitable`.See below for additional related options. |
+| Cmodel.gsm.<br>ref_freq | None | 1.4GHz | The reference frequency for the base flux quantity stored in the GSM. Note: Eventually this will just be obtained from the Sky Model Service. |
 | Cmodel.bunit | None | Jy/pixel | Brightness unit. |
 | Cmodel.frequency | None | 1.420GHz | Reference frequency for the spectral coordinate system. |
 | Cmodel.increment | None | 304MHz | Channel increment for the spectral coordinate system (the example shows an image covering 304MHz with 1 channel). |
@@ -69,20 +69,20 @@ If `Cmodel.gsm.database` is set to `asciitable` then a row/column (space separat
 
 | Parameter | Default | Example | Description |
 |-----------|---------|---------|-------------|
-| Cmodel.tablespec.ra.col | None | 3 | Column (zero based) containing the RA. |
-| Cmodel.tablespec.ra.units | None | deg | RA units (Must confirm to degrees). |
-| Cmodel.tablespec.dec.col | None | 4 | Column (zero based) containing the Declination. |
-| Cmodel.tablespec.dec.units | None | deg | Declination units (Must confirm to degrees). |
-| Cmodel.tablespec.flux.col | None | 10 | Column (zero based) containing the flux. |
-| Cmodel.tablespec.flux.units | None | Jy | Flux units (Must conform to Jy). |
-| Cmodel.tablespec.majoraxis.col | None | 6 | Column (zero based) containing the major axis. |
-| Cmodel.tablespec.majoraxis.units | None | arcsec | Major axis units (must confirm to degrees). |
-| Cmodel.tablespec.minoraxis.col | None | 7 | Column (zero based) containing the minor axis. |
-| Cmodel.tablespec.minoraxis.units | None | arcsec | Major axis units (must conform to degrees). |
-| Cmodel.tablespec.posangle.col | None | 5 | Column (zero based) containing the position angle. |
-| Cmodel.tablespec.posangle.units | None | rad | Position angle units (must confirm to degrees). |
-| Cmodel.tablespec.spectralindex.col | None | 12 | Column (zero based) containing the spectral index. |
-| Cmodel.tablespec.spectralcurvature.col | None | 13 | Column (zero based) containing the spectral curvature. |
+| Cmodel.tablespec.<br>ra.col | None | 3 | Column (zero based) containing the RA. |
+| Cmodel.tablespec.<br>ra.units | None | deg | RA units (Must confirm to degrees). |
+| Cmodel.tablespec.<br>dec.col | None | 4 | Column (zero based) containing the Declination. |
+| Cmodel.tablespec.<br>dec.units | None | deg | Declination units (Must confirm to degrees). |
+| Cmodel.tablespec.<br>flux.col | None | 10 | Column (zero based) containing the flux. |
+| Cmodel.tablespec.<br>flux.units | None | Jy | Flux units (Must conform to Jy). |
+| Cmodel.tablespec.<br>majoraxis.col | None | 6 | Column (zero based) containing the major axis. |
+| Cmodel.tablespec.<br>majoraxis.units | None | arcsec | Major axis units (must confirm to degrees). |
+| Cmodel.tablespec.<br>minoraxis.col | None | 7 | Column (zero based) containing the minor axis. |
+| Cmodel.tablespec.<br>minoraxis.units | None | arcsec | Major axis units (must conform to degrees). |
+| Cmodel.tablespec.<br>posangle.col | None | 5 | Column (zero based) containing the position angle. |
+| Cmodel.tablespec.<br>posangle.units | None | rad | Position angle units (must confirm to degrees). |
+| Cmodel.tablespec.<br>spectralindex.col | None | 12 | Column (zero based) containing the spectral index. |
+| Cmodel.tablespec.<br>spectralcurvature.col | None | 13 | Column (zero based) containing the spectral curvature. |
 
 Note: Neither spectral index or curvature require units.
 
