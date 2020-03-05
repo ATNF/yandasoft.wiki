@@ -47,7 +47,7 @@ The -n and -N parameters to the aprun application launcher specify 40 MPI proces
 | Cmodel.direction | None | [12h30m00.00, -45.00.00.00, J2000] | Image center. Must be `J2000`. |
 | Cmodel.stokes | [I] | [I,Q,U,V] | Stokes parameters in the output image. |
 | Cmodel.output | casa | casa | Currently only support casa output. |
-| Cmodel.filename | None | image_10uJy.skymodel | Name of image file created. |
+| Cmodel.filename | None | image_10uJy.<br>skymodel | Name of image file created. |
 | Cmodel.batchsize | 100 | 100 | Number of components to send worker when worker requests more work. |
 | Cmodel.nterms | 1 | 1 | Number of taylor term images to produce. Valid inputs are 1, 2 and 3. |
 
