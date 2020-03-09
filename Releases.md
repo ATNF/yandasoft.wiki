@@ -2,7 +2,7 @@
 
 # History
 
-Yandasoft started its life as ASKAPsoft, which was used internally by ASKAP project. The code repository was managed using Subversion (instead of Yandasoft's Git), which resides in CSIRO's internal server. However, starting from version 0.15.0, the code is also stored in CSIRO Data Access Portal (DAP). The latest version of ASKAPsoft is the following:
+Yandasoft started its life as ASKAPsoft, which was used internally by ASKAP project. The code repository of ASKAPsoft was managed using Subversion (instead of Yandasoft's Git), which resides in CSIRO's internal server. However, starting from version 0.15.0, the snapshots of released code is also stored in CSIRO Data Access Portal (DAP). The latest version of ASKAPsoft is the following:
 
 [ASKAPsoft 0.24.0](https://doi.org/10.25919/5cca37c2a6f9d)
 
