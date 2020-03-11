@@ -32,7 +32,7 @@ Its main functionalities are listed below. Please click the link to read more ab
 * [`selavy`: Source detection tools.](https://github.com/ATNF/yandasoft/wiki/selavy)
 
 # License and dislaimer
-[CSIRO Open Source Software Licence Agreement](https://github.com/ATNF/yandasoft/blob/master/LICENSE.txt)
+Please see this file: [CSIRO Open Source Software Licence Agreement](https://github.com/ATNF/yandasoft/blob/master/LICENSE.txt)
 
 # How to get Yandasoft?
 There are 2 ways to get Yandasoft:
