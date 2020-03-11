@@ -9,9 +9,9 @@
 
 Container is a software packaging method that allows the software to run on various OS. Yandasoft comes both as source code in this GitHub project, and as pre-built packages that can be downloaded from [our account in DockerHub](https://hub.docker.com/u/csirocass). The packaging technology that we use is Docker. The package is called an **image**. A **container** is an instance built from the image. The container has Yandasoft inside it, complete with all dependencies that it requires to run. Installing the software this way is far simpler than building it from source code, so this is the method that we recommend.
 
-If you are installing Yandasoft on your own computer, you can use either Docker or Singularity. They both works for the same Docker image.
+If you are installing Yandasoft on your own computer, you can use either [Docker](#docker) or [Singularity](#singularity). They both works for the same Docker image.
 
-**If you are installing on shared computer (HPC), please use Singularity**. Using container on HPC is a rather complicated matter, because of these reasons:
+**If you are installing on shared computer (HPC), please use [Singularity](#singularity)**. Using container on HPC is a rather complicated matter, because of these reasons:
 * User privilege. This is directly related to security. Running Docker daemon requires root privilege, whereas Singularity can be used as an ordinary user.
 * Job scheduling
 * Parallel computation, in particular MPI implementation. 
