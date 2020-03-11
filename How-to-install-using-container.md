@@ -14,7 +14,7 @@ If you are installing Yandasoft on your own computer, you can use either [Docker
 **If you are installing on shared computer (HPC), please use [Singularity](#singularity)**. Using container on HPC is a rather complicated matter, because of these reasons:
 * User privilege. This is directly related to security. Running Docker daemon requires root privilege, whereas Singularity can be used as an ordinary user.
 * Job scheduling
-* Parallel computation, in particular MPI implementation. 
+* Parallel computation, in particular MPI implementation. More discussion can be found [in this section](#about-mpi).
 
 Singularity was designed to tackle these issues. Jump to [Singularity section using this link](https://github.com/ATNF/yandasoft/wiki/How-to-install-using-container#singularity).
 
