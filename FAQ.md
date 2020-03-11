@@ -5,7 +5,7 @@
 # Installation
 
 ## Why do you use Docker/Singularity for installation?
-
+Please see this link: [How to install using container](How-to-install-using-container)
 
 # Usage
 TODO: subdivide this by functionality
