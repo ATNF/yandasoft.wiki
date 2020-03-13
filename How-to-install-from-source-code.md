@@ -20,3 +20,23 @@ git checkout develop
 sudo ./build_all.sh -c -a -y -r -s ubuntu -d
 ```
 The `sudo` is to install this in the default location `/usr/local`.
+This is the full usage of the command:
+```
+Usage: ./build_all.sh [options]
+
+Options:
+ -s <system>   Target system, supported values are osx (default), centos, ubuntu
+ -x <compiler> Compiler suite to use, supported values are gcc (default) and clang
+ -m <cmake>    Cmake binary to use, must be >= 3.1, defaults to cmake
+ -j <jobs>     Number of parallel compilation jobs, defaults to 1
+ -p <prefix>   Prefix for installation, defaults to /usr/local
+ -w <workdir>  Working directory, defaults to .
+ -S 	       Install system dependencies. 
+ -W            Remove the working directory at the end of the build
+ -C <opts      Install Casacore + cmake options
+ -A <opts>     Install ASKAP dependencies + cmake options
+ -R <opts>     Install casarest + cmake options
+ -Y <opts>     Install YandaSoft + cmake options
+ -U 	       Clean and uninstall yandasoft and dependencies (except casacore/casarest)
+ -P            Use Python 3 
+```
