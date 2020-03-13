@@ -8,14 +8,14 @@ Installing from source code is a much more involved process, and at this point w
 TODO: Fill in prerequisites
 
 # Steps
-1. Change Git branch to `develop`
+## 1. Change Git branch to `develop`
 ```
 git checkout develop
 ```
 
-2. Go to directory `/deploy/general`
+## 2. Go to directory `/deploy/general`
 
-3. Execute `build_all.sh`
+## 3. Execute `build_all.sh`
 ```
 sudo ./build_all.sh -c -a -y -r -s ubuntu -d
 ```
