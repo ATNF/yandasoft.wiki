@@ -4,8 +4,34 @@ Before you decides to install Yandasoft from source code, please make sure that 
 
 Installing from source code is a much more involved process, and at this point we are still working out the details so that the procedure can be carried out by external users.
 
+Note that the information below is for Ubuntu 18.04. Other OS will follow later.
+
 # Prerequisites
-TODO: Fill in prerequisites
+* Ubuntu 18.04, with its upgrades
+* cmake
+* flex 
+* bison
+* gfortran 
+* git 
+* g++ 
+* libboost-dev 
+* libboost-filesystem-dev 
+* libboost-program-options-dev 
+* libboost-signals-dev 
+* libboost-system-dev 
+* libboost-thread-dev 
+* libcfitsio-dev 
+* libfftw3-dev 
+* libgsl-dev 
+* liblog4cxx-dev 
+* libopenblas-dev 
+* libopenmpi-dev 
+* libpython-dev 
+* make 
+* patch 
+* python-pip 
+* subversion 
+* wcslib-dev 
 
 # Steps
 ## 1. Change Git branch to `develop`
