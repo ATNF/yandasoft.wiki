@@ -155,7 +155,7 @@ module load singularity
 ```
 
 ## Step 2. Pull Docker image from DockerHub
-Note that, in case this takes a long time, it's better to perform this on compute node rather than login node (using "salloc").
+This may take a long time, so it's better to pull the image from compute node rather than from login node, for example by doing this first:
 ```
 salloc -t 60
 ```
@@ -177,6 +177,10 @@ whereas previous versions will create file with `simg` extension:
 yandasoft-mpich_latest.simg
 ```
 From users' point of view, there is no difference between the two formats.
+Note that, when the pull is incomplete, you will get corrupted image error or image partition error later. When this happens, repeat the pull after clearing the cache using this command:
+```
+singularity cache clean
+```
 
 ## Step 3. Execute Yandasoft commands
 Running the image as interactive shell is even simpler than equivalent Docker's command. Again, it's better to do this on compute node rather than login node (using "salloc").
