@@ -9,7 +9,9 @@ Please see this link: [How to install using container](How-to-install-using-cont
 
 ## "Partition error" or "corrupted image error" when running Singularity container
 Singularity failed to pull the complete image. Clean its cache by doing this:
-`singulariy clean cache`
+```
+singulariy clean cache
+```
 and repeat the pull.
 
 # Usage
