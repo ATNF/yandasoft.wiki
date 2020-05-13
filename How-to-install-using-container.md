@@ -164,7 +164,7 @@ Note that a number of Docker images with specific MPI implementation are availab
 |-----|--------------|------|
 | OpenMPI-4.0.2 | `singularity pull docker://csirocass/yandasoft-openmpi-4.0.2` | The latest OpenMPI |
 | OpenMPI-3.1.4 | `singularity pull docker://csirocass/yandasoft-openmpi-3.1.4` | Still supported by OpenMPI |
-| OpenMPI-2.1.6 | `singularity pull docker://csirocass/yandasoft-openmpi-2.1.6` | No longer supported by OpenMPI |
+| OpenMPI-2.1.6 | `singularity pull docker://csirocass/yandasoft-openmpi-2.1.6` | No longer supported by OpenMPI, but still popular |
 | Generic MPICH | `singularity pull docker://csirocass/yandasoft-mpich`         | For all MPICH|
 | Cray MPICH    | `singularity pull docker://csirocass/yandasoft-galaxy`        | Only for Galaxy HPC |
 
