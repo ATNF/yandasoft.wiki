@@ -6,6 +6,9 @@ Thank you for visiting. Some info here is still **under construction**.
 # What is Yandasoft?
 Yandasoft is a suite of applications and software developed by CSIRO for the calibration and imaging of Interferometric Radio Telescope data.
 
+# How to get Yandasoft?
+Use Docker/Singularity container. Detailed information can be found on the page ["How to install using container"](https://github.com/ATNF/yandasoft/wiki/How-to-install-using-container).
+
 # What can Yandasoft do?
 Its main functionalities are listed below. Please click the link to read more about how to use a functionality. Note that, at this time, some of them might still be incomplete.
 
@@ -33,11 +36,6 @@ Its main functionalities are listed below. Please click the link to read more ab
 
 # License and dislaimer
 Please see this file: [CSIRO Open Source Software Licence Agreement](https://github.com/ATNF/yandasoft/blob/master/LICENSE.txt)
-
-# How to get Yandasoft?
-There are 2 ways to get Yandasoft:
-1. Use Docker/Singularity container. If you just want to use Yandasoft, this is the simple and quick way. Detailed info can be found on the page ["How to install using container"](https://github.com/ATNF/yandasoft/wiki/How-to-install-using-container).
-2. Build from source. Expect a lot of bumps along the road. Detailed info will be available later.
 
 # About us
 [ASKAP (Australian Square Kilometre Array Pathfinder)](https://www.csiro.au/en/Research/Facilities/ATNF/ASKAP) is one of the telescopes managed by [ATNF (Australia Telescope National Facility)](https://www.csiro.au/en/Research/Facilities/ATNF/About-ATNF), which is part of [CSIRO (The Commonwealth Scientific and Industrial Research Organisation)](https://www.csiro.au/), an Australian federal government agency responsible for scientific research.
