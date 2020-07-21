@@ -149,17 +149,17 @@ The steps in this section have been tested on these HPC:
 Note that Singularity uses the same Docker image hosted in DockerHub.
 
 ## Step 1. Prepare Singularity
-Note that, Singularity and its ecosystem must be installed and set by administrator of HPC. Usually the only prerequisite that a user needs to do is to load Singularity module.
+Note that, Singularity and its ecosystem must be installed and set by administrator of HPC. User then loads the Singularity module.
 ```
 module load singularity
 ```
-Remember to set ownership and permission for Singularity cache. For example, in Pawsey's HPC you need to do this once at the very beginning:
+User also needs to set ownership and permission for Singularity cache. For example, in Pawsey's HPC, you need to do this once at the very beginning:
 ```
 mkdir -p $MYGROUP/.singularity
 chown -hR $USER:$PAWSEY_PROJECT $MYGROUP/.singularity
 find $MYGROUP/.singularity -type d -exec chmod g+s {} \;
 ```
-Further reading for Pawsey's HPC: https://support.pawsey.org.au/portal/servicedesk/customer/kb/view/54101621?applicationId=55104cc9-1bb8-35a8-87c6-7ce4f8b9b6a8&portalId=5&pageNumber=1&resultNumber=1&q=singularity&q_time=1595335258790
+[Further reading for Pawsey's HPC can be found here](https://support.pawsey.org.au/portal/servicedesk/customer/kb/view/54101621?applicationId=55104cc9-1bb8-35a8-87c6-7ce4f8b9b6a8&portalId=5&pageNumber=1&resultNumber=1&q=singularity&q_time=1595335258790)
 
 ## Step 2. Pull Docker image from DockerHub
 This may take a long time, so it's better to pull the image from compute node rather than from login node, for example by doing this first:
