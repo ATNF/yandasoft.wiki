@@ -189,7 +189,7 @@ This is because the pull process is incomplete. Unfortunately, this happens sile
 ```
 singularity cache clean
 ```
-Remember to check that you actually enough disk space for the image. 
+Remember to check that you actually have enough disk space for the image. 
 
 ## Step 3. Execute Yandasoft commands
 Running the image as interactive shell is even simpler than equivalent Docker's command. Again, it's better to do this on compute node rather than login node (using "salloc").
