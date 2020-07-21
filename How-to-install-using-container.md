@@ -148,11 +148,18 @@ The steps in this section have been tested on these HPC:
 
 Note that Singularity uses the same Docker image hosted in DockerHub.
 
-## Step 1. Make sure Singularity is loaded
+## Step 1. Prepare Singularity
 Note that, Singularity and its ecosystem must be installed and set by administrator of HPC. Usually the only prerequisite that a user needs to do is to load Singularity module.
 ```
 module load singularity
 ```
+Remember to set ownership and permission for Singularity cache. For example, in Pawsey's HPC you need to do this once at the very beginning:
+```
+mkdir -p $MYGROUP/.singularity
+chown -hR $USER:$PAWSEY_PROJECT $MYGROUP/.singularity
+find $MYGROUP/.singularity -type d -exec chmod g+s {} \;
+```
+Further reading for Pawsey's HPC: https://support.pawsey.org.au/portal/servicedesk/customer/kb/view/54101621?applicationId=55104cc9-1bb8-35a8-87c6-7ce4f8b9b6a8&portalId=5&pageNumber=1&resultNumber=1&q=singularity&q_time=1595335258790
 
 ## Step 2. Pull Docker image from DockerHub
 This may take a long time, so it's better to pull the image from compute node rather than from login node, for example by doing this first:
@@ -177,10 +184,12 @@ whereas previous versions will create file with `simg` extension:
 yandasoft-mpich_latest.simg
 ```
 From users' point of view, there is no difference between the two formats.
-Note that, when the pull is incomplete, you will get corrupted image error or image partition error later. When this happens, repeat the pull after clearing the cache using this command:
+### Common error: corrupted image or image partition error
+This is because the pull process is incomplete. Unfortunately, this happens silently, so the error appears at later stage. When this happens, repeat the pull after clearing the cache using this command:
 ```
 singularity cache clean
 ```
+Remember to check that you actually enough disk space for the image. 
 
 ## Step 3. Execute Yandasoft commands
 Running the image as interactive shell is even simpler than equivalent Docker's command. Again, it's better to do this on compute node rather than login node (using "salloc").
