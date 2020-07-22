@@ -193,12 +193,15 @@ singularity cache clean
 Remember to check that you actually have enough disk space for the image!
 
 ## Step 3. Execute Yandasoft commands
+
+### Interactive mode
 Running the image as interactive shell is even simpler than equivalent Docker's command. Again, it's better to do this on compute node rather than login node (using "salloc").
 ```
 singularity shell yandasoft-mpich_latest.sif
 ```
-Note that local directory is automatically mounted, whereas in Docker, this must be explicitly stated in "-v" option. 
+Note that local directory is automatically mounted in Singularity, whereas in Docker, this must be explicitly stated in "-v" option. 
 
+### Batch mode
 Complexity when running executable within Singularity container arises due to job scheduler (eg. SLURM) and MPI implementation for parallel computation (eg. MPICH). Each HPC system has its own job scheduler and MPI implementation. For example, to run [this basic Yandasoft tutorial](https://www.atnf.csiro.au/computing/software/askapsoft/sdp/docs/nightly/tutorials/intro.html) on HPC called Galaxy, we would need the following batch file (called "dirty.sbatch" in the tutorial). 
 ```
 #!/bin/bash -l
