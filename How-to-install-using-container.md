@@ -149,7 +149,7 @@ The steps in this section have been tested on these HPC:
 Note that Singularity uses the same Docker image hosted in DockerHub.
 
 ## Step 1. Prepare Singularity
-Note that, Singularity and its ecosystem must be installed and set by administrator of HPC. User then loads the Singularity module.
+Note that, Singularity and its ecosystem must be installed and set up by the administrators of HPC. User then simply loads the Singularity module.
 ```
 module load singularity
 ```
@@ -184,12 +184,13 @@ whereas previous versions will create file with `simg` extension:
 yandasoft-mpich_latest.simg
 ```
 From users' point of view, there is no difference between the two formats.
+
 ### Common error: corrupted image or image partition error
 This is because the pull process is incomplete. Unfortunately, this happens silently, so the error appears at later stage. When this happens, repeat the pull after clearing the cache using this command:
 ```
 singularity cache clean
 ```
-Remember to check that you actually have enough disk space for the image. 
+Remember to check that you actually have enough disk space for the image!
 
 ## Step 3. Execute Yandasoft commands
 Running the image as interactive shell is even simpler than equivalent Docker's command. Again, it's better to do this on compute node rather than login node (using "salloc").
