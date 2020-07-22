@@ -153,7 +153,7 @@ Note that, Singularity and its ecosystem must be installed and set by administra
 ```
 module load singularity
 ```
-User also needs to set ownership and permission for Singularity cache. For example, in Pawsey's HPC, you need to do this once at the very beginning:
+User also needs to set ownership and permission for Singularity cache. For example, in Pawsey's HPC, you need to do this once at the very beginning of Singularity set up (note that there is no need to do this again for subsequent use of Singularity).
 ```
 mkdir -p $MYGROUP/.singularity
 chown -hR $USER:$PAWSEY_PROJECT $MYGROUP/.singularity
