@@ -142,11 +142,10 @@ Note that the directory that was mounted at the beginning (by "docker run" comma
 
 # Singularity
 
+Singularity uses the same Docker image hosted in DockerHub, but it converts it into Singularity container.
 The steps in this section have been tested on these HPC:
 * Pearcey: generic MPICH, OpenMPI-4.0.2, OpenMPI-3.1.4, and OpenMPI-2.1.6
 * Galaxy: Cray MPICH
-
-Note that Singularity uses the same Docker image hosted in DockerHub.
 
 ## Step 1. Prepare Singularity
 Note that, Singularity and its ecosystem must be installed and set up by the administrators of HPC. User then simply loads the Singularity module.
