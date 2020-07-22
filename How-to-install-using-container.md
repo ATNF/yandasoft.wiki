@@ -166,13 +166,13 @@ This may take a long time, so it's better to pull the image from compute node ra
 salloc -t 60
 ```
 Note that a number of Docker images with specific MPI implementation are available. Please pull the the one that matches your machine.
-| MPI | Pull command | Note |
-|-----|--------------|------|
-| OpenMPI-4.0.2 | `singularity pull docker://csirocass/yandasoft-openmpi-4.0.2` | The latest OpenMPI |
+| MPI | Pull command |
+|-----|--------------|
+| OpenMPI-4.0.2 (the latest OpenMPI) | `singularity pull docker://csirocass/yandasoft-openmpi-4.0.2` |
 | OpenMPI-3.1.4 | `singularity pull docker://csirocass/yandasoft-openmpi-3.1.4` | Still supported by OpenMPI |
-| OpenMPI-2.1.6 | `singularity pull docker://csirocass/yandasoft-openmpi-2.1.6` | No longer supported by OpenMPI, but still popular |
-| Generic MPICH | `singularity pull docker://csirocass/yandasoft-mpich`         | For all MPICH|
-| Cray MPICH    | `singularity pull docker://csirocass/yandasoft-galaxy`        | Only for Galaxy HPC |
+| OpenMPI-2.1.6 (no longer supported by OpenMPI, but popular) | `singularity pull docker://csirocass/yandasoft-openmpi-2.1.6` |
+| Generic MPICH | `singularity pull docker://csirocass/yandasoft-mpich`         |
+| Cray MPICH (for Galaxy and Zeus in Pawsey) | `singularity pull docker://csirocass/yandasoft-galaxy`|
 
 A local Singularity image will then be created. Singularity version 3 and beyond will create file with `sif` extension. For example, if the image is for MPICH, then the file will look like this:
 ```
