@@ -5,7 +5,7 @@ Yandasoft is a suite of applications and software developed by CSIRO for the cal
 Use Docker/Singularity container. Detailed information can be found on the page ["How to install using container"](https://github.com/ATNF/yandasoft/wiki/How-to-install-using-container).
 
 # What can Yandasoft do?
-Its main functionalities are listed below. Please click the link to read more about how to use a functionality. Note that, at this time, some of them might still be incomplete.
+Its main functionalities are listed below. Please click the link to read more about how to use a functionality.
 
 ## Measurement Set creation and manipulation
 * [`csimulator`: simulation of visibilities.](https://github.com/ATNF/yandasoft/wiki/csimulator)
