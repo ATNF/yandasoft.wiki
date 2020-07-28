@@ -1,6 +1,5 @@
 ***
-# Notice
-We are doing our best to make the information here current and accurate, but some might still need updating.
+Notice: We are doing our best to make the information here current and accurate, but some might still need updating.
 ***
 
 # What is Yandasoft?
