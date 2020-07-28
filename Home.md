@@ -1,8 +1,3 @@
-***
-# Notice
-Thank you for visiting. Some info here is still **under construction**.
-***
-
 # What is Yandasoft?
 Yandasoft is a suite of applications and software developed by CSIRO for the calibration and imaging of Interferometric Radio Telescope data.
 
