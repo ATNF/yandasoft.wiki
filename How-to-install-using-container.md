@@ -226,7 +226,7 @@ On another machine, called Pearcey, when MPICH module is loaded, the batch file 
 #SBATCH --export=NONE
 
 module load singularity
-module load mpich
+module load mpich/3.3.0
 
 mpirun -n 5 singularity exec yandasoft-mpich_release.sif cimager -c dirty.in
 ```
@@ -242,6 +242,8 @@ module load openmpi/4.0.2
 
 mpirun -n 5 singularity exec yandasoft-mpich_release.sif cimager -c dirty.in
 ```
+
+Note that the contents of the batch files are provided as a guide only. Please check whether the details are correct. Version numbers will certainly change after a while.
 
 [Jump to top](#)
 
