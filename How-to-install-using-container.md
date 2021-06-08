@@ -73,7 +73,7 @@ csirocass/yandasoft  mpich    3ea2ce3f5de4  4 days ago  1.33GB
 ### Step 2.3. Make Docker container based on the image
 We want interactive Docker session for the container (hence "-it" directive). To be able to access files in the host file system from within the container, we do bind-mounting using the "-v" directive, which maps host directory to container directory. So to map "/my_path/yandasoft" (replace this with your path) in the host to "/home" in the container, do the following.
 ```
-docker run -it -v /my_path/yandasoft:/home csirocass/yandasoft:mpich /bin/bash
+docker run -it -v /my_path/yandasoft:/home csirocass/yandasoft:1.1-mpich /bin/bash
 ```
 This command will create Docker container based on the image mentioned above, and we will be taken into the Docker environment (in this case it's Linux). A bash session from the container will replace our current local session. The meaning of the command options "-it v" is explained below.
 ```
@@ -107,7 +107,7 @@ This will give output that looks like this:
 ```
 CONTAINER ID  IMAGE                        COMMAND      CREATED       STATUS                      PORTS  NAMES
 ...
-5d13369bb11f  csirocass/yandasoft:mpich  "/bin/bash"  27 hours ago  Exited (127) 33 seconds ago        romantic_spence
+5d13369bb11f  csirocass/yandasoft:1.1-mpich  "/bin/bash"  27 hours ago  Exited (127) 33 seconds ago        romantic_spence
 ...
 ```
 After running (and exiting) Docker for a number of times, we might end up with too many containers. For ease of management, we can remove the containers using the following command (replace "container_id" with appropriate number):
