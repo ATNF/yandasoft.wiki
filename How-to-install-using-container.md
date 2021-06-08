@@ -54,9 +54,9 @@ mkdir yandasoft
 ```
 
 ### Step 2.2. Pull pre-built Docker image from DockerHub
-A pre-built image is already stored in DockerHub. Simply pull this image to our computer using this command:
+A pre-built image is already stored in DockerHub. Simply pull one of the images to our computer using this command:
 ```
-docker pull csirocass/yandasoft:mpich
+docker pull csirocass/yandasoft:1.1-mpich
 ```
 The image will be now pulled to our computer. This takes a while, but it's still faster than building everything from scratch. When it's finished, we can see that the image now resides locally by typing this:
 ```
