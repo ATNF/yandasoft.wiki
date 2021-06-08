@@ -66,7 +66,7 @@ The output will be something like this:
 ```
 REPOSITORY           TAG      IMAGE ID      CREATED     SIZE
 ...
-csirocass/yandasoft  mpich    3ea2ce3f5de4  4 days ago  1.33GB
+csirocass/yandasoft  1.1-mpich    3ea2ce3f5de4  4 days ago  1.33GB
 ...
 ```
 
