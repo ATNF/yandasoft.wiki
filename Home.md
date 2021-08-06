@@ -1,5 +1,5 @@
 ***
-Notice: We are doing our best to make the information here current and accurate, but some might still need updating.
+# The latest release is version 1.2.1
 ***
 
 # What is Yandasoft?
