@@ -6,4 +6,6 @@ Yandasoft started its life as ASKAPsoft, which was used internally by ASKAP proj
 
 Historical versions of the original ASKAPsoft work will be published once the associated CSIRO Data Access Portal (DAP) records have been consolidated. 
 
+The latest versions of Yandasoft can be found in this repo under **Code > `tags`**.
+
 [Jump to top](#)
