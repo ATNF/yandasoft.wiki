@@ -1,11 +1,9 @@
-# The current version is 1.1.0
+# The current version is 1.2.0
 
 # History
 
-Yandasoft started its life as ASKAPsoft, which was used internally by ASKAP project. The code repository of ASKAPsoft was managed using Subversion (instead of Yandasoft's Git), which resides in CSIRO's internal server. However, starting from version 0.15.0, the snapshots of released code is also stored in CSIRO Data Access Portal (DAP). The latest version of ASKAPsoft is the following:
+Yandasoft started its life as ASKAPsoft, which was used internally by ASKAP project. The code repository of ASKAPsoft was managed using Subversion (instead of Yandasoft's Git), which resides in CSIRO's internal server. 
 
-[ASKAPsoft 0.24.0](https://doi.org/10.25919/5cca37c2a6f9d)
-
-[All ASKAPsoft versions residing in DAP can be found here.](https://data.csiro.au/collections/#search/SQaskapsoft/RP1/RS25/RORELEVANCE/RF{Collection%20type=Software}/STsearch-by-keyword)
+Historical versions of the original ASKAPsoft work will be published once the associated CSIRO Data Access Portal (DAP) records have been consolidated. 
 
 [Jump to top](#)
