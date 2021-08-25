@@ -1,5 +1,5 @@
 ***
-# The latest release is version 1.2.1
+# The latest release is version 1.2.2
 ***
 
 # What is Yandasoft?
