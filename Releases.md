@@ -1,4 +1,4 @@
-# The current version is 1.2.0
+# The current version is 1.3.0
 
 # History
 
